@@ -107,7 +107,7 @@ CREATE INDEX IF NOT EXISTS order_events_order_idx ON order_events(order_id, crea
 
 INSERT INTO store_settings (key, value, is_public) VALUES
   ('brand', '{"name":"Ramat Essence Luxe","tagline":"Discover your signature. Define your presence."}'::jsonb, TRUE),
-  ('contact', '{"email":"Kadriramat44@gmail.com","whatsapp":"09066197997"}'::jsonb, TRUE),
+  ('contact', '{"email":"Kadriramat44@gmail.com","whatsapp":""}'::jsonb, TRUE),
   ('social', '{"instagram":"","facebook":"","tiktok":""}'::jsonb, TRUE),
   ('payments', '{"currency":"NGN","paystackPublicKey":"","bankName":"","accountName":"","accountNumber":""}'::jsonb, TRUE),
   ('delivery', '{"zones":[]}'::jsonb, TRUE),
