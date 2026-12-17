@@ -108,7 +108,7 @@ CREATE INDEX IF NOT EXISTS order_events_order_idx ON order_events(order_id, crea
 INSERT INTO store_settings (key, value, is_public) VALUES
   ('brand', '{"name":"Ramat Essence Luxe","tagline":"Discover your signature. Define your presence."}'::jsonb, TRUE),
   ('contact', '{"email":"Kadriramat44@gmail.com","whatsapp":""}'::jsonb, TRUE),
-  ('social', '{"instagram":"","facebook":"","tiktok":""}'::jsonb, TRUE),
+  ('social', '{"instagram":"","facebook":"","tiktok":"https://www.tiktok.com/@ramatessenceluxe?_r=1&_t=ZS-9CJ69UiLa0C"}'::jsonb, TRUE),
   ('payments', '{"currency":"NGN","paystackPublicKey":"","bankName":"","accountName":"","accountNumber":""}'::jsonb, TRUE),
   ('delivery', '{"zones":[]}'::jsonb, TRUE),
   ('seo', '{"title":"Ramat Essence Luxe | Luxury fragrance store","description":"Original branded perfumes delivered across supported locations in Nigeria.","keywords":"original perfumes Nigeria, luxury fragrance store, perfume delivery Nigeria"}'::jsonb, TRUE),
