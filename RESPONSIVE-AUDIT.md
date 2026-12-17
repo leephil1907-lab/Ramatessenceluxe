@@ -48,6 +48,12 @@ Using a temporary browser-only product fixture, without adding unverified catalo
 - Private operations workspace opened in local preview mode and its mobile navigation menu opened at 390px.
 - No browser console or page errors were recorded.
 
+## Render service smoke checks
+
+- Public HTML routes and `/api/config` returned HTTP 200 from the local Render-compatible service.
+- `/api/health` returned the expected HTTP 503 while no local `DATABASE_URL` was supplied.
+- Server source and migration files were blocked from static delivery with HTTP 404.
+
 ## Release limitations
 
 - The real product-gallery and product-card data path still requires verified catalogue records supplied through the operations workspace.
