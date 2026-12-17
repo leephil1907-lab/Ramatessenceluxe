@@ -1,0 +1,17 @@
+# Local attachments and scratch previews
+uploads/
+contact.jpg
+
+# Local environment and generated caches
+.env
+.env.*
+!.env.example
+.DS_Store
+node_modules/
+.venv/
+__pycache__/
+
+# Local preview / generated build folders
+.cache/
+dist/
+build/
