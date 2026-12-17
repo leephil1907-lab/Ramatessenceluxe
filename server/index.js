@@ -309,9 +309,11 @@ app.post('/api/payments/paystack/verify', async (req, res) => {
     if (!reference) throw new Error('A Paystack reference is required.');
     const data = await paystackRequest(`transaction/verify/${encodeURIComponent(reference)}`);
     if (data.status !== 'success') throw new Error('Paystack has not confirmed this payment.');
-    const result = await query('SELECT id FROM orders WHERE paystack_reference = $1 OR order_number = $1', [reference]);
+    const result = await query('SELECT * FROM orders WHERE paystack_reference = $1 OR order_number = $1', [reference]);
     if (!result.rowCount) throw new Error('The matching order was not found.');
-    const order = await finalizePaidOrder(result.rows[0].id, reference);
+    const orderRecord = result.rows[0];
+    if (Number(data.amount) !== Number(orderRecord.total_kobo) || data.currency !== 'NGN') throw new Error('Paystack amount or currency does not match this order.');
+    const order = await finalizePaidOrder(orderRecord.id, reference);
     res.json({ ok: true, order });
   } catch (error) { errorResponse(res, error, 400); }
 });
@@ -325,8 +327,12 @@ app.post('/api/webhooks/paystack', async (req, res) => {
     if (!signature || !expected || signature.length !== expected.length || !crypto.timingSafeEqual(Buffer.from(signature), Buffer.from(expected))) return res.status(401).json({ error: 'Invalid webhook signature.' });
     const event = JSON.parse(raw.toString('utf8'));
     if (event.event === 'charge.success' && event.data?.reference) {
-      const result = await query('SELECT id FROM orders WHERE paystack_reference = $1 OR order_number = $1', [event.data.reference]);
-      if (result.rowCount) await finalizePaidOrder(result.rows[0].id, event.data.reference, 'paystack_webhook_payment_verified');
+      const result = await query('SELECT * FROM orders WHERE paystack_reference = $1 OR order_number = $1', [event.data.reference]);
+      if (result.rowCount) {
+        const orderRecord = result.rows[0];
+        if (Number(event.data.amount) !== Number(orderRecord.total_kobo) || event.data.currency !== 'NGN') throw new Error('Paystack webhook amount or currency does not match this order.');
+        await finalizePaidOrder(orderRecord.id, event.data.reference, 'paystack_webhook_payment_verified');
+      }
     }
     res.json({ received: true });
   } catch (error) { errorResponse(res, error, 400); }
