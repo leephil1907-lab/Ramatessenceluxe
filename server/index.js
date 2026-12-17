@@ -418,10 +418,10 @@ app.put('/api/admin/settings', requireAdmin, async (req, res) => {
   } catch (error) { errorResponse(res, error, 400); }
 });
 
-app.get('/api/merchant-feed', async (_req, res) => {
+app.get('/api/merchant-feed', async (req, res) => {
   try {
     const products = databaseReady ? await productRows(false) : [];
-    const site = String(process.env.SITE_URL || '').replace(/\/$/, '');
+    const site = String(process.env.SITE_URL || `${req.protocol}://${req.get('host')}`).replace(/\/$/, '');
     const xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0"><channel>', '<title>Ramat Essence Luxe</title>', `<link>${site}</link>`];
     for (const product of products) xml.push(`<item><g:id>${escapeXml(product.id)}</g:id><g:title>${escapeXml(product.name)}</g:title><g:description>${escapeXml(product.description)}</g:description><g:link>${escapeXml(`${site}/product.html?id=${encodeURIComponent(product.slug)}`)}</g:link><g:image_link>${escapeXml(product.image_url)}</g:image_link><g:price>${(Number(product.price_kobo) / 100).toFixed(2)} NGN</g:price><g:availability>${Number(product.stock_qty) > 0 ? 'in_stock' : 'out_of_stock'}</g:availability><g:brand>${escapeXml(product.brand)}</g:brand><g:condition>new</g:condition></item>`);
     xml.push('</channel></rss>'); res.type('application/xml').send(xml.join(''));
