@@ -12,7 +12,7 @@ window.REL_CONFIG = {
   },
   contact: {
     email: "Kadriramat44@gmail.com",
-    whatsapp: "09066197997"
+    whatsapp: ""
   },
   social: {
     instagram: "",
