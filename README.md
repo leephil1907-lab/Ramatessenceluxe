@@ -29,7 +29,7 @@ python3 -m http.server 4173 --bind 0.0.0.0
 
 Open `http://localhost:4173`.
 
-The site has an empty catalog by design because no verified product names, brands, prices, stock, notes or official contact details were supplied. Do not publish invented product data.
+The site has an empty catalog by design because no verified product names, brands, prices, stock or notes were supplied. The configured support email is `Kadriramat44@gmail.com` and the confirmed WhatsApp number is `09066197997`. Do not publish invented product data.
 
 ## Supabase setup
 
@@ -51,7 +51,7 @@ The browser only receives the Supabase anon key and Paystack public key. The Pay
 
 ## Admin launch sequence
 
-1. Add official support email and WhatsApp number.
+1. Confirm the configured support email and WhatsApp number.
 2. Add Paystack public key and server-side secret.
 3. Add official bank name, account name and account number.
 4. Add supported delivery areas and exact NGN fees.

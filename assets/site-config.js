@@ -1,6 +1,6 @@
 /*
   Public runtime configuration. Keep secrets out of this file.
-  The admin dashboard can persist public configuration to Supabase once connected.
+  The protected operations workspace can persist public configuration to Supabase once connected.
 */
 window.REL_CONFIG = {
   siteUrl: "",
@@ -12,8 +12,13 @@ window.REL_CONFIG = {
     tagline: "Discover your signature. Define your presence."
   },
   contact: {
-    email: "",
-    whatsapp: ""
+    email: "Kadriramat44@gmail.com",
+    whatsapp: "09066197997"
+  },
+  social: {
+    instagram: "",
+    facebook: "",
+    tiktok: ""
   },
   payments: {
     currency: "NGN",

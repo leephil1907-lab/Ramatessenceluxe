@@ -1,6 +1,6 @@
 -- Ramat Essence Luxe commerce schema.
 -- Run this migration in the dedicated Ramat Essence Luxe Supabase project.
--- No product, customer, payment or contact data is seeded.
+-- No product, customer, payment or bank-account data is seeded; confirmed support contact is configured below.
 
 create extension if not exists pgcrypto;
 
@@ -186,7 +186,8 @@ create policy admin_delete_product_images on storage.objects for delete using (b
 
 insert into public.store_settings(key,value,is_public) values
   ('brand','{"name":"Ramat Essence Luxe","tagline":"Discover your signature. Define your presence."}'::jsonb,true),
-  ('contact','{}'::jsonb,true),
+  ('contact','{"email":"Kadriramat44@gmail.com","whatsapp":"09066197997"}'::jsonb,true),
+  ('social','{}'::jsonb,true),
   ('payments','{"currency":"NGN","paystackPublicKey":"","bankName":"","accountName":"","accountNumber":""}'::jsonb,true),
   ('delivery','{"zones":[]}'::jsonb,true),
   ('seo','{"title":"Ramat Essence Luxe | Luxury fragrance store","description":"Original branded perfumes delivered across supported locations in Nigeria.","keywords":"original perfumes Nigeria, luxury fragrance store, perfume delivery Nigeria"}'::jsonb,true),

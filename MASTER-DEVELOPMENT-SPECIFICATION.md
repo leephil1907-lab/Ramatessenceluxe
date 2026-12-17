@@ -11,7 +11,7 @@
 - Payments: Paystack and manual bank transfer.
 - Domain: Not purchased; deploy to the assigned Vercel domain first and support custom-domain migration later.
 - Brand palette: White-dominant layout, champagne gold accents and yellow conversion buttons.
-- Missing launch data must remain configurable and must not be invented: domain, WhatsApp number, email, bank details, Paystack keys, products, prices, stock, photographs, delivery areas, fees, policies and Google IDs.
+- Remaining launch data must remain configurable and must not be invented: domain, bank details, Paystack keys, products, prices, stock, photographs, delivery areas, fees, policies and Google IDs. Confirmed support contact: Kadriramat44@gmail.com and 09066197997.
 
 ## Commerce requirements
 
@@ -41,7 +41,7 @@
 - Paystack secret and Supabase service-role key remain server-side.
 - Merchant Center feed is generated from published, in-stock catalogue data.
 
-# 8. Motion design, transitions, loading experience and performance
+# 8. MOTION DESIGN, TRANSITIONS, LOADING EXPERIENCE AND PERFORMANCE
 
 Create a dynamic, premium user experience throughout Ramat Essence Luxe. The website must never feel static, sluggish or unfinished. Motion must be elegant, purposeful, smooth and optimized for performance.
 
@@ -151,3 +151,40 @@ Never simulate successful payment or order completion before the backend confirm
 Test on Android, iPhone, tablet and desktop browsers, including slow mobile networks. Verify no horizontal overflow, unnecessary flashes, blank loading screens, layout shifts, navigation dead ends, delayed primary shopping actions, excessive CPU/memory use or inaccessible motion-dependent interaction. The final result should feel like a polished premium digital fragrance boutique: responsive, fluid, fast, elegant and effortless.
 
 **Implementation priority:** navigation and perceived loading speed take priority over decorative animation. A customer should be able to open the website, find a perfume, view its price and add it to the cart without unnecessary waiting or complicated navigation.
+
+# 9. MOBILE-FIRST RESPONSIVE SYSTEM
+
+Ramat Essence Luxe must be designed mobile-first and remain usable from a 320px small mobile viewport through large desktop displays. Responsive behavior must be intentional rather than a set of emergency overrides.
+
+## A. Required responsive ranges
+
+Use and validate these ranges:
+
+- 320–374px: small mobile
+- 375–430px: standard and large mobile
+- 431–767px: large mobile / compact tablet
+- 768–1023px: tablet
+- 1024–1439px: laptop and small desktop
+- 1440–1919px: desktop
+- 1920px and above: large desktop
+
+The layout must fluidly interpolate within each range and must not rely on a fixed device width.
+
+## B. Responsive behavior requirements
+
+- Keep the logo, primary navigation, search, account, wishlist, cart and menu controls visible or reachable with large, labelled tap targets.
+- Use a collapsible mobile navigation drawer with grouped categories, keyboard support, focus visibility and a close-after-navigation behavior.
+- Keep product name, price, stock state and Add to Cart action discoverable without hover.
+- Use responsive product grids, cards, galleries and image crops that preserve the product photograph without distortion.
+- Stack checkout fields, payment choices, order summaries and confirmation content in a readable order on narrow screens.
+- Keep customer account, wishlist, order history and empty/error states usable without horizontal page overflow.
+- Make tables inside the private operations workspace horizontally scrollable when their columns cannot be meaningfully collapsed; never clip actions or data.
+- Make the private operations sidebar collapsible on mobile and keep forms, cards, notices and action groups within the viewport.
+- Preserve accessible names, focus states, contrast, keyboard operation and reduced-motion behavior at every width.
+- Avoid fixed-width content, absolute-positioned controls that overlap text, clipped drawers, hidden primary actions, distorted media and accidental horizontal scrolling.
+
+## C. Required viewport audit
+
+Perform genuine browser viewport checks at 320, 375, 390, 430, 768, 1024, 1440 and 1920px for the homepage, shop, product detail/gallery, cart drawer, checkout, customer account, wishlist, order confirmation, navigation drawer and private operations workspace. Repeat representative checks on Android, iPhone, tablet and desktop browsers, including slow mobile network conditions.
+
+Record and correct horizontal overflow, clipping, overlap, unreadable text, unreachable controls, broken focus order, distorted images, layout shifts and delayed primary actions before release. The responsive system must support the performance targets in section 8 without making checkout less reliable or accessible.

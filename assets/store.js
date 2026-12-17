@@ -27,6 +27,7 @@
     siteUrl: "",
     brand: { name: "Ramat Essence Luxe", tagline: "Discover your signature. Define your presence." },
     contact: { email: "", whatsapp: "" },
+    social: { instagram: "", facebook: "", tiktok: "" },
     payments: { currency: "NGN", paystackPublicKey: "", bankName: "", accountName: "", accountNumber: "" },
     delivery: { zones: [] },
     seo: { title: "Ramat Essence Luxe | Luxury fragrance store", description: "Original branded perfumes delivered across supported locations in Nigeria.", keywords: "original perfumes Nigeria, luxury fragrance store, perfume delivery Nigeria" },
@@ -111,7 +112,7 @@
   async function saveConfig(next) {
     setConfig(next);
     if (!isSupabaseConfigured()) return getConfig();
-    const publicKeys = ["siteUrl", "brand", "contact", "payments", "delivery", "seo", "analytics", "returnPolicy"];
+    const publicKeys = ["siteUrl", "brand", "contact", "social", "payments", "delivery", "seo", "analytics", "returnPolicy"];
     const rows = publicKeys.map(key => ({ key, value: config[key] || {}, is_public: true, updated_at: new Date().toISOString() }));
     await rest("store_settings", { method: "POST", auth: true, headers: { Prefer: "resolution=merge-duplicates,return=minimal" }, body: JSON.stringify(rows) });
     return getConfig();
