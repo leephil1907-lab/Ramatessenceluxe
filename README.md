@@ -19,7 +19,8 @@ A configuration-first multi-page ecommerce storefront for **Ramat Essence Luxe**
 - `/order-success.html` — payment confirmation / bank-transfer evidence
 - `/private/admin.html` — private, noindex operations workspace; not linked from the public storefront
 - `/privacy.html`, `/terms.html`, `/returns.html` — policy templates that must be approved before launch
-- `MASTER-DEVELOPMENT-SPECIFICATION.md` — implementation specification, including motion, loading and performance requirements
+- `MASTER-DEVELOPMENT-SPECIFICATION.md` — implementation specification, including motion, loading, responsive and performance requirements
+- `RESPONSIVE-AUDIT.md` — Chromium viewport and interaction audit across the required widths
 
 ## Preview locally
 

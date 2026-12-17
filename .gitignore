@@ -8,6 +8,7 @@ contact.jpg
 !.env.example
 .DS_Store
 node_modules/
+.npm/
 .venv/
 __pycache__/
 
