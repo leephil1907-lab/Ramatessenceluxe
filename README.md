@@ -31,7 +31,7 @@ A configuration-first online fragrance store for **Ramat Essence Luxe**, deploye
 
 The repository includes `render.yaml`, which defines:
 
-1. A Node web service named `ramat-essence-luxe`.
+1. A paid Starter Node web service named `ramat-essence-luxe`.
 2. A paid managed PostgreSQL database named `ramat-essence-db` (`0.1c-256mb`), so the data does not expire after 30 days.
 3. A private `DATABASE_URL` reference from the web service to the database.
 4. A startup migration runner that applies `db/migrations/*.sql` exactly once.
@@ -43,10 +43,10 @@ Create the deployment from the Render Dashboard:
 2. In Render, choose **New → Blueprint**.
 3. Select `leephil1907-lab/Ramatessenceluxe` and the `main` branch.
 4. Use the root `render.yaml` Blueprint.
-5. Enter values for every `sync: false` variable when Render asks for them.
-6. Use a long random `JWT_SECRET` and a strong `ADMIN_PASSWORD`.
-7. Set `SITE_URL`, `FRONTEND_URL` and `CORS_ORIGIN` to the assigned `https://*.onrender.com` service URL after Render assigns it.
-8. Add the Paystack public and secret keys only when the Paystack account is ready.
+5. Enter `ADMIN_EMAIL` and a strong `ADMIN_PASSWORD` when Render asks for them. Render generates `JWT_SECRET` automatically.
+6. Use the correct administrator login email and a strong unique `ADMIN_PASSWORD`. Do not reuse a password from another service.
+7. After Render assigns the service URL, set `SITE_URL` to that URL in the service environment if you want canonical URLs in the Merchant Center feed. The storefront and API are same-origin, so separate CORS configuration is not required.
+8. Add `PUBLIC_PAYSTACK_KEY` and `PAYSTACK_SECRET_KEY` as Render environment variables only when the Paystack account is ready; checkout remains unavailable until then.
 
 Do not put production secrets in Git, `assets/site-config.js`, HTML, or client-side JavaScript.
 
