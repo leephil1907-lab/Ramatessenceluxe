@@ -1,75 +1,114 @@
 # Ramat Essence Luxe commerce platform
 
-A configuration-first multi-page ecommerce storefront for **Ramat Essence Luxe**, built around the confirmed online-only business model:
+A configuration-first online fragrance store for **Ramat Essence Luxe**, deployed as one Render web service with a persistent Render PostgreSQL database.
 
 - Original branded perfumes only
-- Delivery across administrator-defined supported areas in Nigeria
+- Delivery across configured supported areas in Nigeria
 - Nigerian Naira pricing
 - Paystack + manual bank-transfer checkout
-- Supabase data, authentication, storage and Edge Functions
-- Vercel-compatible static deployment
-- Admin dashboard for catalog, inventory, orders, delivery, store settings, SEO and integrations
+- Render Node web service and Render Managed PostgreSQL
+- JWT customer/admin authentication
+- Persistent products, settings, users, orders, order items, payment events and bank-transfer evidence
+- Responsive public storefront and protected operations workspace
 
-## Pages
+## Pages and API
 
 - `/index.html` — branded storefront homepage
-- `/shop.html` — live product catalog and category filters
+- `/shop.html` — product catalogue and category filters
 - `/product.html?id=...` — product detail page
 - `/checkout.html` — delivery and payment checkout
 - `/order-success.html` — payment confirmation / bank-transfer evidence
-- `/private/admin.html` — private, noindex operations workspace; not linked from the public storefront
-- `/privacy.html`, `/terms.html`, `/returns.html` — policy templates that must be approved before launch
-- `MASTER-DEVELOPMENT-SPECIFICATION.md` — implementation specification, including motion, loading, responsive and performance requirements
+- `/account.html` — customer sign-in and order history
+- `/wishlist.html` — saved products
+- `/private/admin.html` — private operations workspace; not linked from the public storefront
+- `/api/health` — Render service and PostgreSQL health check
+- `/api/config` — public store configuration
+- `/api/merchant-feed` — published-product feed for Merchant Center
+- `MASTER-DEVELOPMENT-SPECIFICATION.md` — motion, loading, responsive and performance specification
 - `RESPONSIVE-AUDIT.md` — Chromium viewport and interaction audit across the required widths
 
-## Preview locally
+## Render deployment
+
+The repository includes `render.yaml`, which defines:
+
+1. A Node web service named `ramat-essence-luxe`.
+2. A paid managed PostgreSQL database named `ramat-essence-db` (`0.1c-256mb`), so the data does not expire after 30 days.
+3. A private `DATABASE_URL` reference from the web service to the database.
+4. A startup migration runner that applies `db/migrations/*.sql` exactly once.
+5. A `/api/health` health check for Render.
+
+Create the deployment from the Render Dashboard:
+
+1. Push this repository to GitHub.
+2. In Render, choose **New → Blueprint**.
+3. Select `leephil1907-lab/Ramatessenceluxe` and the `main` branch.
+4. Use the root `render.yaml` Blueprint.
+5. Enter values for every `sync: false` variable when Render asks for them.
+6. Use a long random `JWT_SECRET` and a strong `ADMIN_PASSWORD`.
+7. Set `SITE_URL`, `FRONTEND_URL` and `CORS_ORIGIN` to the assigned `https://*.onrender.com` service URL after Render assigns it.
+8. Add the Paystack public and secret keys only when the Paystack account is ready.
+
+Do not put production secrets in Git, `assets/site-config.js`, HTML, or client-side JavaScript.
+
+## PostgreSQL persistence
+
+The database schema lives in `db/migrations/001_initial.sql`. It persists:
+
+- Store settings and delivery zones
+- Verified product catalogue, stock, prices and product metadata
+- Customer/admin accounts and password hashes
+- Orders, order items and order events
+- Paystack references and payment states
+- Manual bank-transfer evidence
+
+The Render Managed PostgreSQL service is the source of truth. The Git repository contains migrations, not live customer data. Do not use the Render web-service filesystem as the database. Render database backups, retention and plan limits are controlled in the Render Dashboard.
+
+Small admin-only image uploads can be saved as data URLs in PostgreSQL; production catalogue images should use persistent HTTPS image URLs or a dedicated object-storage service. Do not rely on the web-service filesystem for permanent media.
+
+## Local preview and local PostgreSQL
+
+For a frontend-only preview with no database:
 
 ```bash
 python3 -m http.server 4173 --bind 0.0.0.0
 ```
 
-Open `http://localhost:4173`.
+The storefront detects that `/api/config` is unavailable and stays in safe preview mode. Live checkout and authentication remain locked.
 
-The site has an empty catalog by design because no verified product names, brands, prices, stock or notes were supplied. The configured support email is `Kadriramat44@gmail.com` and the confirmed WhatsApp number is `09066197997`. Do not publish invented product data.
+For the actual Node service, provide a local PostgreSQL connection string:
 
-## Supabase setup
+```bash
+cp .env.example .env
+# edit DATABASE_URL, JWT_SECRET, ADMIN_EMAIL and ADMIN_PASSWORD
+npm install
+npm run migrate
+npm start
+```
 
-1. Create or select a **dedicated** Supabase project for Ramat Essence Luxe. Do not use an unrelated existing project.
-2. Run `supabase/migrations/0001_ramat_essence_luxe.sql`.
-3. Enable Supabase email authentication.
-4. Give the approved admin user `{"role":"admin"}` in `app_metadata`.
-5. Deploy the functions in `supabase/functions/` (`create-order`, `paystack-initialize`, `paystack-verify`, `paystack-webhook`, `bank-transfer-evidence`, `verify-bank-transfer`, `paystack-refund`, `merchant-feed`).
-6. Add Edge Function secrets:
-   - `SUPABASE_URL`
-   - `SUPABASE_SERVICE_ROLE_KEY`
-   - `PAYSTACK_SECRET_KEY`
-   - `SITE_URL`
-   - optional `ALLOWED_ORIGIN`
-7. Configure `supabase/config.toml` so public checkout, webhook and Merchant Center feed functions do not require a user JWT.
-8. Add the Supabase URL and anon key to `assets/site-config.js` or through the deployment environment.
-
-The browser only receives the Supabase anon key and Paystack public key. The Paystack secret and service-role key must never be shipped to the browser.
+The service listens on `PORT` (default `10000`) and binds to `0.0.0.0` for Render.
 
 ## Admin launch sequence
 
-1. Confirm the configured support email and WhatsApp number.
-2. Add Paystack public key and server-side secret.
+1. Set Render `ADMIN_EMAIL`, `ADMIN_PASSWORD` and `JWT_SECRET`.
+2. Open `/private/admin.html` after the service is live and sign in.
 3. Add official bank name, account name and account number.
 4. Add supported delivery areas and exact NGN fees.
-5. Upload original product photographs.
-6. Add each product's exact brand, name, category, concentration, size, fragrance notes, NGN price, SKU and stock.
+5. Upload original product photographs or provide persistent HTTPS image URLs.
+6. Add each product's verified brand, name, category, concentration, size, fragrance notes, NGN price, SKU and stock.
 7. Publish products only after verification.
 8. Add approved return/exchange wording and privacy / terms copy.
-9. Add the assigned Vercel URL or purchased custom domain.
-10. Add GA4, Google Ads, Search Console and Merchant Center IDs.
-11. Configure the Merchant Center feed URL as `/functions/v1/merchant-feed` after deploying the function.
+9. Add the assigned Render URL to `SITE_URL` and the public store settings.
+10. Add GA4, Google Ads, Search Console and Merchant Center IDs only when verified.
+
+The admin route is not linked from customer-facing navigation. Store data operations require an admin JWT issued by the Render API.
 
 ## Payment flows
 
-- Paystack: order creation → server-side Paystack initialization → Paystack redirect → webhook and verification → paid order → stock decrement.
-- Manual bank transfer: order creation → unique order number → account details + reference → evidence upload to private storage → admin verifies → paid order.
-- Stock is not decremented from a browser action. The database function `finalize_paid_order` handles payment finalization and stock protection.
+- Paystack: create order in PostgreSQL → server-side Paystack initialization → Paystack redirect → signed webhook / server verification → paid order → transaction-safe stock decrement.
+- Manual bank transfer: create order → unique reference and configured bank details → evidence stored in PostgreSQL → admin verification → paid order → transaction-safe stock decrement.
+- Payment secrets never reach the browser.
+- Browser redirects alone never mark an order as paid.
 
-## Domain and Vercel
+## Domain
 
-No custom domain is assumed. Deploy to the assigned Vercel URL first, set `SITE_URL` to it, then add the purchased domain later. Update the canonical / social metadata after the domain is confirmed.
+No custom domain is assumed. Use the assigned Render hostname first. Add a purchased custom domain later, then update `SITE_URL`, `FRONTEND_URL`, `CORS_ORIGIN` and public SEO/canonical settings.

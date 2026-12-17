@@ -90,7 +90,8 @@
   async function init() {
     /* Render navigation and the page shell immediately. Remote configuration refreshes in the background. */
     renderHeader(); renderFooter(); ensureOverlays(); renderCart(); initPageTransitions(); applyConfigMeta();
-    REL.loadPublicConfig().then(() => { applyConfigMeta(); renderHeader(); renderFooter(); renderCounts(); }).catch(() => {});
+    await REL.loadPublicConfig().catch(() => {});
+    applyConfigMeta(); renderHeader(); renderFooter(); renderCounts();
     REL.track('page_view', { page_path: location.pathname });
     const observer = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('show'); observer.unobserve(entry.target); } }), { threshold: .12 });
     $$('.reveal').forEach(element => observer.observe(element));

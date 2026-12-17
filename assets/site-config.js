@@ -1,12 +1,11 @@
 /*
   Public runtime configuration. Keep secrets out of this file.
-  The protected operations workspace can persist public configuration to Supabase once connected.
+  The Render web service serves the storefront and the PostgreSQL-backed API from one origin.
+  Leave backendUrl empty when the frontend is served by the same Render web service.
 */
 window.REL_CONFIG = {
   siteUrl: "",
-  supabaseUrl: "",
-  supabaseAnonKey: "",
-  supabaseFunctionsUrl: "",
+  backendUrl: "",
   brand: {
     name: "Ramat Essence Luxe",
     tagline: "Discover your signature. Define your presence."

@@ -9,7 +9,7 @@
 - Catalogue: Original branded perfumes only.
 - Currency: Nigerian Naira (NGN).
 - Payments: Paystack and manual bank transfer.
-- Domain: Not purchased; deploy to the assigned Vercel domain first and support custom-domain migration later.
+- Domain: Not purchased; deploy to the assigned Render hostname first and support custom-domain migration later.
 - Brand palette: White-dominant layout, champagne gold accents and yellow conversion buttons.
 - Remaining launch data must remain configurable and must not be invented: domain, bank details, Paystack keys, products, prices, stock, photographs, delivery areas, fees, policies and Google IDs. Confirmed support contact: Kadriramat44@gmail.com and 09066197997.
 
@@ -37,8 +37,9 @@
 ## Private operations
 
 - Private admin workspace for products, inventory, delivery areas, orders, transfer verification, refunds, store settings, policies, SEO and marketing IDs.
-- Supabase RLS and Edge Functions protect private operations.
-- Paystack secret and Supabase service-role key remain server-side.
+- The Render web service, JWT authorization and PostgreSQL constraints protect private operations.
+- Render Managed PostgreSQL is the persistent source of truth; schema changes are versioned under `db/migrations/` and applied idempotently at startup.
+- Paystack secret and JWT/database credentials remain server-side as Render environment variables.
 - Merchant Center feed is generated from published, in-stock catalogue data.
 
 # 8. MOTION DESIGN, TRANSITIONS, LOADING EXPERIENCE AND PERFORMANCE
@@ -113,7 +114,7 @@ Skeletons must prevent layout shifts, use restrained white/gold/ivory shimmer, a
 
 ## F. Speed and performance optimization
 
-Implement code splitting where the deployment architecture supports it, lazy-loaded routes and media, responsive image sizes, WebP/AVIF support where practical, critical hero preloading, efficient caching, optimized Supabase queries, compressed responses, deferred analytics, minimal unnecessary JavaScript and stable dimensions for media.
+Implement code splitting where the deployment architecture supports it, lazy-loaded routes and media, responsive image sizes, WebP/AVIF support where practical, critical hero preloading, efficient caching, optimized PostgreSQL queries, compressed responses, deferred analytics, minimal unnecessary JavaScript and stable dimensions for media.
 
 Use CSS transforms and opacity for animation. Avoid large animation libraries and excessive JavaScript scroll listeners. Honour `prefers-reduced-motion`.
 

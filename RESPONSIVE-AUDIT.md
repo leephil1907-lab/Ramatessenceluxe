@@ -1,7 +1,7 @@
 # Ramat Essence Luxe responsive and interaction audit
 
 **Audit date:** 2026-12-17  
-**Environment:** local Vercel-compatible static preview on port 4173  
+**Environment:** local Render-compatible Node service on port 10000
 **Browser:** Chromium via Playwright headless runtime
 
 ## Viewport matrix
@@ -51,5 +51,6 @@ Using a temporary browser-only product fixture, without adding unverified catalo
 ## Release limitations
 
 - The real product-gallery and product-card data path still requires verified catalogue records supplied through the operations workspace.
-- Live Supabase, Paystack, delivery zones, bank details and production credentials remain unconfigured.
+- Live Render PostgreSQL, Paystack, delivery zones, bank details and production credentials remain unconfigured.
+- The local Render-compatible service was run without `DATABASE_URL`, so it correctly stayed in safe preview mode; PostgreSQL-backed API tests require the Render database or a local PostgreSQL instance.
 - This is a Chromium browser audit; real Android/iPhone hardware, Safari, slow-network traces and Lighthouse field data still require deployment/device testing.

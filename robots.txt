@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /private/
 
-# Add the assigned Vercel URL or purchased custom domain sitemap here before submitting the site to Search Console.
+# Add the assigned Render URL or purchased custom domain sitemap here before submitting the site to Search Console.
