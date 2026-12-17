@@ -17,7 +17,7 @@ window.REL_CONFIG = {
   social: {
     instagram: "",
     facebook: "",
-    tiktok: ""
+    tiktok: "https://www.tiktok.com/@ramatessenceluxe?_r=1&_t=ZS-9CJ69UiLa0C"
   },
   payments: {
     currency: "NGN",
