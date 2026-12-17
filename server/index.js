@@ -47,6 +47,7 @@ function randomOrderNumber() { return `REL-${new Date().toISOString().slice(0, 1
 function email(value) { return String(value || '').trim().toLowerCase(); }
 function publicConfig(config) {
   const result = clone(config);
+  result.social = { ...(result.social || {}), tiktok: result.social?.tiktok || 'https://www.tiktok.com/@ramatessenceluxe?_r=1&_t=ZS-9CJ69UiLa0C' };
   result.backendUrl = '';
   if (!result.payments) result.payments = {};
   result.payments.paystackPublicKey = result.payments.paystackPublicKey || process.env.PUBLIC_PAYSTACK_KEY || '';
