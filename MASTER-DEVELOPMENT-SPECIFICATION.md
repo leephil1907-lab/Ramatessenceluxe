@@ -11,7 +11,7 @@
 - Payments: Paystack and manual bank transfer.
 - Domain: Not purchased; deploy to the assigned Render hostname first and support custom-domain migration later.
 - Brand palette: White-dominant layout, champagne gold accents and yellow conversion buttons.
-- Remaining launch data must remain configurable and must not be invented: domain, bank details, Paystack keys, products, prices, stock, photographs, delivery areas, fees, policies and Google IDs. Confirmed support contact: Kadriramat44@gmail.com and 09066197997.
+- Remaining launch data must remain configurable and must not be invented: domain, bank details, Paystack keys, products, prices, stock, photographs, delivery areas, fees, policies and Google IDs. Confirmed support email: Kadriramat44@gmail.com. WhatsApp contact is pending confirmation.
 
 ## Commerce requirements
 
