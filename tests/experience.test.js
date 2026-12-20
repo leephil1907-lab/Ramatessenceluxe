@@ -57,3 +57,36 @@ test('admin review moderation route is protected by admin middleware', () => {
   const handlers=routes.get('PATCH /api/admin/reviews/:id');
   assert.equal(handlers.length,2);
 });
+
+test('admin email is sent with the Ramat Essence Luxe branded template', async () => {
+  const oldKey = process.env.RESEND_API_KEY;
+  const oldFrom = process.env.EMAIL_FROM;
+  const oldSiteUrl = process.env.SITE_URL;
+  const oldFetch = global.fetch;
+  let sent;
+  process.env.RESEND_API_KEY = 're_test_key';
+  process.env.EMAIL_FROM = 'Ramat Essence Luxe <mail@ramatessenceluxe.com>';
+  process.env.SITE_URL = 'https://ramat-essence-luxe-iilz.onrender.com/';
+  global.fetch = async (_url, options) => {
+    sent = JSON.parse(options.body);
+    return { ok: true, json: async () => ({ id: 'email_test_123' }) };
+  };
+  try {
+    const routes = setup(async () => ({ rows: [{ id: 'email-log-1' }], rowCount: 1 }));
+    const handler = routes.get('POST /api/admin/email/send').at(-1);
+    const res = response();
+    await handler({ body: { to: ' RamatLuxe@example.com ', subject: 'A test message', body: 'Hello <script>\nWelcome.' } }, res);
+    assert.equal(res.statusCode, 201);
+    assert.deepEqual(sent.to, ['ramatluxe@example.com']);
+    assert.match(sent.html, /RAMAT ESSENCE LUXE/);
+    assert.match(sent.html, /https:\/\/ramat-essence-luxe-iilz\.onrender\.com\/assets\/logo\.png/);
+    assert.match(sent.html, /Hello &lt;script&gt;/);
+    assert.doesNotMatch(sent.html, /<script>/);
+    assert.match(sent.text, /Ramat Essence Luxe/);
+  } finally {
+    global.fetch = oldFetch;
+    if (oldKey === undefined) delete process.env.RESEND_API_KEY; else process.env.RESEND_API_KEY = oldKey;
+    if (oldFrom === undefined) delete process.env.EMAIL_FROM; else process.env.EMAIL_FROM = oldFrom;
+    if (oldSiteUrl === undefined) delete process.env.SITE_URL; else process.env.SITE_URL = oldSiteUrl;
+  }
+});
