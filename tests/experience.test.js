@@ -75,7 +75,7 @@ test('admin email is sent with the Ramat Essence Luxe branded template', async (
     const routes = setup(async () => ({ rows: [{ id: 'email-log-1' }], rowCount: 1 }));
     const handler = routes.get('POST /api/admin/email/send').at(-1);
     const res = response();
-    await handler({ body: { to: ' RamatLuxe@example.com ', subject: 'A test message', body: 'Hello <script>\nWelcome.' } }, res);
+    await handler({ body: { to: ' RamatLuxe@example.com ', subject: 'A test message', body: 'Hello <script>Welcome.' } }, res);
     assert.equal(res.statusCode, 201);
     assert.deepEqual(sent.to, ['ramatluxe@example.com']);
     assert.match(sent.html, /RAMAT ESSENCE LUXE/);
