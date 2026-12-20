@@ -1,114 +1,129 @@
-# Ramat Essence Luxe commerce platform
+# Ramat Essence Luxe
 
-A configuration-first online fragrance store for **Ramat Essence Luxe**, deployed as one Render web service with a persistent Render PostgreSQL database.
+A responsive online fragrance store for Ramat Essence Luxe, using the existing brand logo and yellow, white and gold identity. The storefront uses Playfair Display for editorial headings and DM Sans for readable interface text.
 
-- Original branded perfumes only
-- Delivery across configured supported areas in Nigeria
-- Nigerian Naira pricing
-- Paystack + manual bank-transfer checkout
-- Render Node web service and Render Managed PostgreSQL
-- JWT customer/admin authentication
-- Persistent products, settings, users, orders, order items, payment events and bank-transfer evidence
-- Responsive public storefront and protected operations workspace
+## Live project
 
-## Pages and API
+- Render service: https://ramat-essence-luxe-iilz.onrender.com
+- Repository: https://github.com/leephil1907-lab/Ramatessenceluxe
+- Runtime: Node.js + Express
+- Database: Render PostgreSQL
+- Payments: Paystack when configured, plus manual bank transfer with admin verification
+- Customer contact: WhatsApp +234 906 619 7997; Kadriramat44@gmail.com
 
-- `/index.html` — branded storefront homepage
-- `/shop.html` — product catalogue and category filters
-- `/product.html?id=...` — product detail page
-- `/checkout.html` — delivery and payment checkout
-- `/order-success.html` — payment confirmation / bank-transfer evidence
-- `/account.html` — customer sign-in and order history
-- `/wishlist.html` — saved products
-- `/private/admin.html` — private operations workspace; not linked from the public storefront
-- `/api/health` — Render service and PostgreSQL health check
-- `/api/config` — public store configuration
-- `/api/merchant-feed` — published-product feed for Merchant Center
-- `MASTER-DEVELOPMENT-SPECIFICATION.md` — motion, loading, responsive and performance specification
-- `RESPONSIVE-AUDIT.md` — Chromium viewport and interaction audit across the required widths
+## Public pages
 
-## Render deployment
+- `/` or `index.html` — homepage, signature hero carousel, bestsellers, scent families, brand story, gifting and social links
+- `shop.html` — live catalogue, search, scent family, gender, price, size and sort filters
+- `product.html?slug=...` — product details, gallery, notes, cart and WhatsApp order
+- `gift-sets.html` — gifting options and custom gift enquiry
+- `about.html` — brand story, mission and values
+- `how-to-order.html` — ordering steps, payment guidance and FAQ
+- `reviews.html` — genuine review collection page; no sample testimonials
+- `contact.html` — WhatsApp-based contact form and contact methods
+- `blog/` — three search-oriented fragrance articles
+- `privacy.html`, `terms.html`, `delivery-returns.html` — customer policies
+- `404.html` — branded not-found page
+- `/private/admin.html` — private operations workspace
+- `/api/health` — service/database health endpoint
 
-The repository includes `render.yaml`, which defines:
+## Product catalogue management
 
-1. A paid Starter Node web service named `ramat-essence-luxe`.
-2. A paid managed PostgreSQL database named `ramat-essence-db` (`0.1c-256mb`), so the data does not expire after 30 days.
-3. A private `DATABASE_URL` reference from the web service to the database.
-4. A startup migration runner that applies `db/migrations/*.sql` exactly once.
-5. A `/api/health` health check for Render.
+The live store catalogue is served by the PostgreSQL-backed API. Admin users can create and update real products through the private admin workspace. Product publication requires a verified brand, SKU, product image, size, price and fragrance notes.
 
-Create the deployment from the Render Dashboard:
+`products.json` is an owner-facing data template only. It contains eight explicitly marked TODO records with no invented designer names or asserted scent notes. Do not import or publish these records as real products. Replace each TODO with verified data first.
 
-1. Push this repository to GitHub.
-2. In Render, choose **New → Blueprint**.
-3. Select `leephil1907-lab/Ramatessenceluxe` and the `main` branch.
-4. Use the root `render.yaml` Blueprint.
-5. Enter `ADMIN_EMAIL` and a strong `ADMIN_PASSWORD` when Render asks for them. Render generates `JWT_SECRET` automatically.
-6. Use the correct administrator login email and a strong unique `ADMIN_PASSWORD`. Do not reuse a password from another service.
-7. After Render assigns the service URL, set `SITE_URL` to that URL in the service environment if you want canonical URLs in the Merchant Center feed. The storefront and API are same-origin, so separate CORS configuration is not required.
-8. Add `PUBLIC_PAYSTACK_KEY` and `PAYSTACK_SECRET_KEY` as Render environment variables only when the Paystack account is ready; checkout remains unavailable until then.
+Current product image recommendations:
+- Product card: square or 4:5 portrait, ideally 1200 × 1500 px.
+- Product detail primary image: 1600 × 2000 px portrait.
+- Gallery: consistent 4:5 images, ideally 1200 × 1500 px.
+- Homepage hero: 2400 × 1600 px landscape, WebP or AVIF, keep important bottle detail within the centre-safe area.
+- Gift banner: 2400 × 1100 px landscape.
+- Social tiles: 1080 × 1080 px.
+Use compressed WebP/AVIF for the web, descriptive filenames and accurate alt text. The existing logo at `assets/logo.png` is preserved; do not recreate it as text or replace it with a generated mark.
 
-Do not put production secrets in Git, `assets/site-config.js`, HTML, or client-side JavaScript.
+## Change the WhatsApp number
 
-## PostgreSQL persistence
+Edit `assets/site-config.js`:
 
-The database schema lives in `db/migrations/001_initial.sql`. It persists:
-
-- Store settings and delivery zones
-- Verified product catalogue, stock, prices and product metadata
-- Customer/admin accounts and password hashes
-- Orders, order items and order events
-- Paystack references and payment states
-- Manual bank-transfer evidence
-
-The Render Managed PostgreSQL service is the source of truth. The Git repository contains migrations, not live customer data. Do not use the Render web-service filesystem as the database. Render database backups, retention and plan limits are controlled in the Render Dashboard.
-
-Small admin-only image uploads can be saved as data URLs in PostgreSQL; production catalogue images should use persistent HTTPS image URLs or a dedicated object-storage service. Do not rely on the web-service filesystem for permanent media.
-
-## Local preview and local PostgreSQL
-
-For a frontend-only preview with no database:
-
-```bash
-python3 -m http.server 4173 --bind 0.0.0.0
+```js
+contact: {
+  email: "Kadriramat44@gmail.com",
+  whatsapp: "2349066197997"
+}
 ```
 
-The storefront detects that `/api/config` is unavailable and stays in safe preview mode. Live checkout and authentication remain locked.
+Use international digits only (country code, no plus sign or spaces). The site uses this setting for WhatsApp contact links. Check that the number is registered with WhatsApp Business before launch.
 
-For the actual Node service, provide a local PostgreSQL connection string:
+## Add or edit products
 
-```bash
-cp .env.example .env
-# edit DATABASE_URL, JWT_SECRET, ADMIN_EMAIL and ADMIN_PASSWORD
-npm install
-npm run migrate
-npm start
-```
+1. Sign in at `/private/admin.html` using the configured administrator account.
+2. Add the real brand, product name, SKU, category, size in ml, price in kobo, fragrance notes, description, stock and image URL.
+3. Use a persistent HTTPS image URL. Do not rely on the Render service filesystem for permanent image storage.
+4. Verify spelling, product size, current price, stock and all product claims.
+5. Publish only after verification. Do not use the TODO sample records as real inventory.
+6. Check the product page, shop filters, cart and checkout after saving.
 
-The service listens on `PORT` (default `10000`) and binds to `0.0.0.0` for Render.
+The backend currently stores one primary size and price per product record. Multi-size price variants require a corresponding database/API/admin extension before they can be managed as real variants; the JSON template includes a sizes array as the target catalogue format.
 
-## Admin launch sequence
+## Payments and delivery
 
-1. Set Render `ADMIN_EMAIL`, `ADMIN_PASSWORD` and `JWT_SECRET`.
-2. Open `/private/admin.html` after the service is live and sign in.
-3. Add official bank name, account name and account number.
-4. Add supported delivery areas and exact NGN fees.
-5. Upload original product photographs or provide persistent HTTPS image URLs.
-6. Add each product's verified brand, name, category, concentration, size, fragrance notes, NGN price, SKU and stock.
-7. Publish products only after verification.
-8. Add approved return/exchange wording and privacy / terms copy.
-9. Add the assigned Render URL to `SITE_URL` and the public store settings.
-10. Add GA4, Google Ads, Search Console and Merchant Center IDs only when verified.
+- Paystack requires production public and secret keys configured in Render. Secrets must never be placed in browser JavaScript or committed to Git.
+- Manual bank transfer remains pending until an administrator verifies the transfer in the admin workspace.
+- Add bank details, supported delivery zones and exact delivery fees through the admin settings.
+- Confirm delivery estimates by destination before publishing fixed promises. The public pages intentionally do not invent regional delivery times.
+- Do not confirm an order as paid based only on a browser redirect.
 
-The admin route is not linked from customer-facing navigation. Store data operations require an admin JWT issued by the Render API.
+## Analytics and cookie consent
 
-## Payment flows
+The homepage includes a cookie consent prompt. Optional GA4 and Meta Pixel scripts are only loaded after acceptance and only when valid IDs are configured. Add the IDs in the public analytics configuration only after the relevant accounts are ready. Do not insert guessed IDs. Add Search Console verification through the admin/public configuration when the site is verified.
 
-- Paystack: create order in PostgreSQL → server-side Paystack initialization → Paystack redirect → signed webhook / server verification → paid order → transaction-safe stock decrement.
-- Manual bank transfer: create order → unique reference and configured bank details → evidence stored in PostgreSQL → admin verification → paid order → transaction-safe stock decrement.
-- Payment secrets never reach the browser.
-- Browser redirects alone never mark an order as paid.
+## Deploy on Render
 
-## Domain
+The existing Render service is connected to this repository's `main` branch with automatic deploys enabled.
 
-No custom domain is assumed. Use the assigned Render hostname first. Add a purchased custom domain later, then update `SITE_URL`, `FRONTEND_URL`, `CORS_ORIGIN` and public SEO/canonical settings.
+1. Push changes to `main`.
+2. Open the Render service dashboard: https://dashboard.render.com/web/srv-dci0fuk0916s73eq5jvg
+3. Confirm the latest commit is building and then becomes Live.
+4. Check `/api/health`, homepage, shop, product page, contact links and checkout.
+5. Confirm database connection and environment variables without exposing secret values.
+6. Review logs for startup errors and browser console errors.
+
+Do not create a second Render service or database unless intentionally migrating the current production environment.
+
+## Deploy on cPanel
+
+The current application uses Node.js, Express and PostgreSQL. A static-only cPanel upload is not sufficient for live login, admin, checkout and order persistence.
+
+1. Confirm the cPanel host supports a Node.js application and a persistent PostgreSQL database.
+2. Upload or clone the repository into the application directory.
+3. Select the Node version required by `package.json` (Node 20 or newer).
+4. Run `npm ci`.
+5. Configure `DATABASE_URL`, `JWT_SECRET`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` and Paystack secrets in the host's environment settings.
+6. Run `npm run migrate` once against the intended database.
+7. Set the startup file to `server/index.js` or startup command to `npm start`.
+8. Configure the domain document root / reverse proxy to the Node application and enable HTTPS.
+9. Verify health, authentication, payments, admin permissions and order persistence before launch.
+
+If the cPanel plan does not support Node and PostgreSQL, keep the live application on Render or move to a host that supports the complete backend. Uploading HTML files alone will not preserve the commerce features.
+
+## Launch checklist
+
+- [ ] Replace all eight product TODOs with verified catalogue data; publish through admin only.
+- [ ] Add real product photography and gallery images.
+- [ ] Confirm official business WhatsApp number and email.
+- [ ] Add bank account details and verify transfer workflow.
+- [ ] Configure Paystack production keys and test a low-value transaction.
+- [ ] Configure supported delivery areas, fees and realistic delivery estimates.
+- [ ] Add approved founder story and business policy wording.
+- [ ] Add actual Instagram/Facebook URLs if the business uses them.
+- [ ] Complete Google Business Profile: https://www.google.com/business/
+- [ ] Verify the live site in Google Search Console: https://search.google.com/search-console/
+- [ ] Submit `https://ramat-essence-luxe-iilz.onrender.com/sitemap.xml`.
+- [ ] Configure GA4 and Meta Pixel IDs and test consent accept/decline behaviour.
+- [ ] Test keyboard navigation, mobile layouts, product search, cart, checkout and contact forms.
+- [ ] Confirm all public product claims, reviews and imagery are genuine.
+
+## Known implementation boundary
+
+The existing database model supports one size/price per product. The owner-facing JSON template describes the requested multi-size structure, but true multi-size selection with per-size price changes still needs database, API and admin changes. Customer review content remains empty until genuine feedback is collected. A physical store address and map are not shown because no verified public address has been supplied.
