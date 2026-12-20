@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 Disallow: /private/
-
-# Add the assigned Render URL or purchased custom domain sitemap here before submitting the site to Search Console.
+Sitemap: https://ramat-essence-luxe-iilz.onrender.com/sitemap.xml
