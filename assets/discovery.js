@@ -17,7 +17,7 @@
       const hay=text(p);
       const price=Number(p.price_kobo||0)/100;
       const category=String(p.category||'').toLowerCase();
-      return (!budget||price<=budget)&&(!gender||category.includes(gender)||hay.includes(gender));
+      const genderMatch=!gender||(gender==='men'?/^(men|mens|men's|male)$/.test(category):gender==='women'?/^(women|womens|women's|female)$/.test(category):/unisex/.test(category));return (!budget||price<=budget)&&genderMatch;
     }).map(p=>{
       const hay=text(p);
       let score=0;
