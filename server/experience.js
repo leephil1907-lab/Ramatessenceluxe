@@ -178,7 +178,7 @@ function mountExperienceRoutes(app, { query, requireAdmin, optionalUser }) {
       const response = await fetch('https://api.resend.com/emails', {
         method: 'POST',
         headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ from, to: [recipient], subject, text: `${body}\\n\\nRamat Essence Luxe\\nDiscover your signature. Define your presence.`, html: brandedEmailHtml(subject, body) })
+        body: JSON.stringify({ from, to: [recipient], subject, text: [body, 'Ramat Essence Luxe', 'Discover your signature. Define your presence.'].join(String.fromCharCode(10)), html: brandedEmailHtml(subject, body) })
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(data.message || 'Email provider rejected the message.');
