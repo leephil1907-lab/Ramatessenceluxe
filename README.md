@@ -117,7 +117,7 @@ If the cPanel plan does not support Node and PostgreSQL, keep the live applicati
 - [ ] Configure supported delivery areas, fees and realistic delivery estimates.
 - [ ] Add approved founder story and business policy wording.
 - [ ] Add actual Instagram/Facebook URLs if the business uses them.
-- [ ] Do not create a Google Business Profile for this online-only store. Verify the website in Search Console instead: https://search.google.com/search-console/
+- [ ] Do not create a Google Business Profile for this online-only store.
 - [ ] Verify the live site in Google Search Console: https://search.google.com/search-console/
 - [ ] Submit `https://ramat-essence-luxe-iilz.onrender.com/sitemap.xml`.
 - [ ] Configure GA4 and Meta Pixel IDs and test consent accept/decline behaviour.
