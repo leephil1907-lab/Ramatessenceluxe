@@ -1,9 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Replace the placeholder URL with the assigned Render URL or purchased custom domain before launch. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://YOUR-SERVICE.onrender.com/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
+  <url><loc>https://ramat-essence-luxe-iilz.onrender.com/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://ramat-essence-luxe-iilz.onrender.com/shop.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://ramat-essence-luxe-iilz.onrender.com/about.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://ramat-essence-luxe-iilz.onrender.com/gift-sets.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://ramat-essence-luxe-iilz.onrender.com/how-to-order.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://ramat-essence-luxe-iilz.onrender.com/reviews.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://ramat-essence-luxe-iilz.onrender.com/contact.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://ramat-essence-luxe-iilz.onrender.com/privacy.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://ramat-essence-luxe-iilz.onrender.com/terms.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://ramat-essence-luxe-iilz.onrender.com/delivery-returns.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://ramat-essence-luxe-iilz.onrender.com/blog/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://ramat-essence-luxe-iilz.onrender.com/blog/nigerian-weather-perfume.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://ramat-essence-luxe-iilz.onrender.com/blog/oud-musk-amber.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://ramat-essence-luxe-iilz.onrender.com/blog/perfume-gifts.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>
