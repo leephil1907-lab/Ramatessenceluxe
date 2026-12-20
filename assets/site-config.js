@@ -11,7 +11,8 @@ window.REL_CONFIG = {
     tagline: "Discover your signature. Define your presence."
   },
   contact: {
-    email: "Kadriramat44@gmail.com",
+    email: "ramatluxeessence44@gmail.com",
+    secondaryEmail: "Kadriramat44@gmail.com",
     whatsapp: "2349066197997"
   },
   social: {
