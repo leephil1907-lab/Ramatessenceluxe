@@ -49,6 +49,7 @@ function email(value) { return String(value || '').trim().toLowerCase(); }
 function publicConfig(config) {
   const result = clone(config);
   result.social = { ...(result.social || {}), tiktok: result.social?.tiktok || 'https://www.tiktok.com/@ramatessenceluxe?_r=1&_t=ZS-9CJ69UiLa0C' };
+  result.contact = { ...(result.contact || {}), email: 'ramatluxeessence44@gmail.com', secondaryEmail: 'Kadriramat44@gmail.com' };
   result.backendUrl = '';
   if (!result.payments) result.payments = {};
   result.payments.paystackPublicKey = result.payments.paystackPublicKey || process.env.PUBLIC_PAYSTACK_KEY || '';
