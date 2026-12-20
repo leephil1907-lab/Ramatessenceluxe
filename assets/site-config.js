@@ -4,7 +4,7 @@
   Leave backendUrl empty when the frontend is served by the same Render web service.
 */
 window.REL_CONFIG = {
-  siteUrl: "",
+  siteUrl: "https://ramat-essence-luxe-iilz.onrender.com",
   backendUrl: "",
   brand: {
     name: "Ramat Essence Luxe",
@@ -12,7 +12,7 @@ window.REL_CONFIG = {
   },
   contact: {
     email: "Kadriramat44@gmail.com",
-    whatsapp: ""
+    whatsapp: "2349066197997"
   },
   social: {
     instagram: "",
