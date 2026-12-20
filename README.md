@@ -110,14 +110,14 @@ If the cPanel plan does not support Node and PostgreSQL, keep the live applicati
 ## Launch checklist
 
 - [ ] Replace all eight product TODOs with verified catalogue data; publish through admin only.
-- [ ] Add real product photography and gallery images.
+- [ ] Add real product photography and gallery images.\n- [ ] Verify a Ramat Essence Luxe sender domain in Resend, then configure `RESEND_API_KEY` and `EMAIL_FROM` on Render.
 - [ ] Confirm official business WhatsApp number and email.
 - [ ] Add bank account details and verify transfer workflow.
 - [ ] Configure Paystack production keys and test a low-value transaction.
 - [ ] Configure supported delivery areas, fees and realistic delivery estimates.
 - [ ] Add approved founder story and business policy wording.
 - [ ] Add actual Instagram/Facebook URLs if the business uses them.
-- [ ] Complete Google Business Profile: https://www.google.com/business/
+- [ ] Do not create a Google Business Profile for this online-only store. Verify the website in Search Console instead: https://search.google.com/search-console/
 - [ ] Verify the live site in Google Search Console: https://search.google.com/search-console/
 - [ ] Submit `https://ramat-essence-luxe-iilz.onrender.com/sitemap.xml`.
 - [ ] Configure GA4 and Meta Pixel IDs and test consent accept/decline behaviour.
