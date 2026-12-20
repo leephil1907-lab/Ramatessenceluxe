@@ -9,6 +9,16 @@ function normalizedEmail(value) {
 function validEmail(value) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 }
+
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>'"]/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[character]));
+}
+function brandedEmailHtml(subject, body) {
+  const siteUrl = String(process.env.SITE_URL || 'https://ramat-essence-luxe-iilz.onrender.com').replace(/\\/+$/, '');
+  const safeSubject = escapeHtml(subject);
+  const safeBody = escapeHtml(body).replace(/\\r?\\n/g, '<br>');
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;padding:32px 12px;background:#f7f4ed;color:#292116;font-family:Arial,Helvetica,sans-serif"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:620px;margin:0 auto;background:#fffdfa;border:1px solid #e9e1d5"><tr><td style="padding:28px 32px 20px;text-align:center;border-bottom:1px solid #e9e1d5"><img src="${siteUrl}/assets/logo.png" width="76" height="76" alt="Ramat Essence Luxe" style="display:block;width:76px;height:76px;object-fit:contain;margin:0 auto 12px"><div style="font-family:Georgia,serif;font-size:22px;letter-spacing:2px;color:#292116">RAMAT ESSENCE LUXE</div><div style="margin-top:7px;font-size:10px;letter-spacing:2px;color:#a47b2d;text-transform:uppercase">Discover your signature. Define your presence.</div></td></tr><tr><td style="padding:34px 32px"><h1 style="margin:0 0 20px;font-family:Georgia,serif;font-size:25px;font-weight:400;color:#292116">${safeSubject}</h1><div style="font-size:15px;line-height:1.8;color:#51483c">${safeBody}</div><div style="margin-top:30px;padding-top:18px;border-top:1px solid #eee5d8;font-size:12px;line-height:1.7;color:#766b5e">Thank you for choosing Ramat Essence Luxe.<br><a href="${siteUrl}" style="color:#9a7028;text-decoration:none">Visit our fragrance boutique</a></div></td></tr><tr><td style="padding:15px 24px;background:#211b14;text-align:center;color:#e9d7b0;font-size:10px;letter-spacing:1.5px">RAMAT ESSENCE LUXE · LUXURY FRAGRANCE</td></tr></table></body></html>`;
+}
 function invoiceNumber() {
   const day = new Date().toISOString().slice(0, 10).replace(/-/g, '');
   return `REL-${day}-${crypto.randomBytes(3).toString('hex').toUpperCase()}`;
