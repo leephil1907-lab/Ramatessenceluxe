@@ -7,6 +7,7 @@ const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const { migrate } = require('./migrate');
 const { query, withTransaction, databaseUrl } = require('./db');
+const { mountExperienceRoutes } = require('./experience');
 
 const app = express();
 const ROOT = path.resolve(__dirname, '..');
@@ -418,6 +419,8 @@ app.put('/api/admin/settings', requireAdmin, async (req, res) => {
     res.json(await getSettings());
   } catch (error) { errorResponse(res, error, 400); }
 });
+
+mountExperienceRoutes(app, { query, requireAdmin, optionalUser });
 
 app.get('/api/merchant-feed', async (req, res) => {
   try {
