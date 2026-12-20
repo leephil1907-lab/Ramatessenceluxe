@@ -36,6 +36,7 @@ window.REL_CONFIG = {
   },
   analytics: {
     ga4MeasurementId: "",
+    metaPixelId: "",
     googleAdsId: "",
     googleAdsConversionLabel: "",
     googleSearchConsoleVerification: "",
