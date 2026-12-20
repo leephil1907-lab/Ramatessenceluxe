@@ -110,7 +110,8 @@ If the cPanel plan does not support Node and PostgreSQL, keep the live applicati
 ## Launch checklist
 
 - [ ] Replace all eight product TODOs with verified catalogue data; publish through admin only.
-- [ ] Add real product photography and gallery images.\n- [ ] Verify a Ramat Essence Luxe sender domain in Resend, then configure `RESEND_API_KEY` and `EMAIL_FROM` on Render.
+- [ ] Add real product photography and gallery images.
+- [ ] Verify a Ramat Essence Luxe sender domain in Resend, then configure `RESEND_API_KEY` and `EMAIL_FROM` on Render.
 - [ ] Confirm official business WhatsApp number and email.
 - [ ] Add bank account details and verify transfer workflow.
 - [ ] Configure Paystack production keys and test a low-value transaction.
