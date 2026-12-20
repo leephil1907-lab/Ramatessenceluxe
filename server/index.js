@@ -20,7 +20,7 @@ let databaseReady = false;
 const DEFAULT_CONFIG = {
   siteUrl: process.env.SITE_URL || '',
   brand: { name: 'Ramat Essence Luxe', tagline: 'Discover your signature. Define your presence.' },
-  contact: { email: 'Kadriramat44@gmail.com', whatsapp: '' },
+  contact: { email: 'ramatluxeessence44@gmail.com', secondaryEmail: 'Kadriramat44@gmail.com', whatsapp: '' },
   social: { instagram: '', facebook: '', tiktok: '' },
   payments: { currency: 'NGN', paystackPublicKey: process.env.PUBLIC_PAYSTACK_KEY || '', bankName: '', accountName: '', accountNumber: '' },
   delivery: { zones: [] },
