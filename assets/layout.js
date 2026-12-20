@@ -16,7 +16,8 @@
   function renderFooter() {
     const root = $('[data-site-footer]'); if (!root) return;
     const c = config();
-    const email = c.contact?.email ? `<a class="footer-contact-link" href="mailto:${REL.escapeHtml(c.contact.email)}">${REL_ICON('email',15)}${REL.escapeHtml(c.contact.email)}</a>` : '';
+    const gmailIcon = '<svg class="gmail-icon" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M2.5 6.5v11A2.5 2.5 0 0 0 5 20h2V9.1L4.1 6.8A1 1 0 0 0 2.5 7.6Z"/><path fill="#34A853" d="M17 20h2a2.5 2.5 0 0 0 2.5-2.5v-10a1 1 0 0 0-1.6-.8L17 9.1Z"/><path fill="#EA4335" d="m2.5 7.6 9.5 7.1 9.5-7.1a2.5 2.5 0 0 0-3.5-2.2L12 10.1 6 5.4a2.5 2.5 0 0 0-3.5 2.2Z"/><path fill="#C5221F" d="M7 9.1v10.9h10V9.1l-5 3.7Z"/></svg>';
+    const email = [c.contact?.email, c.contact?.secondaryEmail].filter(Boolean).map((address,index) => `<a class="footer-contact-link footer-email-icon" href="mailto:${REL.escapeHtml(address)}" aria-label="${index ? 'Business enquiries' : 'Email support'}" title="${index ? 'Business enquiries' : 'Email support'}">${gmailIcon}</a>`).join('');
     const waDigits = String(c.contact?.whatsapp || '').replace(/\D/g, '');
     const waInternational = waDigits.startsWith('0') ? `234${waDigits.slice(1)}` : waDigits;
     const wa = waDigits ? `<a class="footer-contact-link" href="https://wa.me/${waInternational}" target="_blank" rel="noopener" aria-label="Contact Ramat Essence Luxe on WhatsApp">${REL_ICON('whatsapp',15)}WhatsApp support</a>` : '';
