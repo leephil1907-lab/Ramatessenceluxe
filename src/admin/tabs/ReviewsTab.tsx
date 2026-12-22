@@ -79,7 +79,7 @@ export const ReviewsTab: React.FC = () => {
             key={s}
             type="button"
             onClick={() => setFilter(s)}
-            className={`px-4 py-2 text-xs font-bold capitalize transition ${filter === s ? 'bg-[#f7bf17] text-ink' : 'border border-sand bg-white text-stone-700 hover:border-gold'}`}
+            className={`px-4 py-2 text-xs font-bold capitalize transition ${filter === s ? 'bg-[#d3b677] text-ink' : 'border border-sand bg-white text-stone-700 hover:border-gold'}`}
           >
             {s} ({counts[s as keyof typeof counts]})
           </button>

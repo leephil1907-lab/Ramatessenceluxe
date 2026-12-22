@@ -149,7 +149,7 @@ export const WhatsAppGallery: React.FC<Props> = ({ limit, layout = 'full', showH
                   type="button"
                   onClick={() => setActiveIdx(null)}
                   aria-label="Close image preview"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-amber px-4 py-2 text-xs font-bold text-obsidian transition hover:bg-gold-soft"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-bold text-ink transition hover:bg-cream"
                 >
                   <X size={15} /> Close
                 </button>

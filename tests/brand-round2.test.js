@@ -11,13 +11,14 @@ describe('Round 2 luxury brand defaults & settings persistence', { concurrency: 
       assert.equal(cfg.brand.cacRegNumber, '8147467');
       assert.equal(cfg.brand.cacBusinessName, 'RAMAT_ESSENCE-LUXE');
       assert.ok(!JSON.stringify(cfg).includes('32627683'), 'Private TIN never exposed in public config');
-      assert.ok(Array.isArray(cfg.brand.heroSlides) && cfg.brand.heroSlides.length === 3, '3 default hero slides');
+      assert.ok(Array.isArray(cfg.brand.heroSlides) && cfg.brand.heroSlides.length === 4, '4 default hero slides');
       const imgs = cfg.brand.heroSlides.map((s) => s.image);
       assert.deepEqual(imgs, [
         '/assets/brand/hero-lady-yellow.webp',
+        '/assets/brand/hero-golden-morning.webp',
         '/assets/brand/hero-gold-signature.webp',
         '/assets/products/mixed-fragrance-quilted-crystal.webp',
-      ], 'Hero slides lead with yellow-sweater lady + clean golden products');
+      ], 'Hero slides lead with yellow-sweater lady, golden morning bottle and clean golden products');
       assert.ok(!imgs.some((u) => u.includes('aistudio') || u.includes('wa-review') || u.includes('pov') || u.includes('gift-luxury') || u.includes('gift-bags')), 'No shopping-bag/POV/WhatsApp text shots in hero defaults');
 
       assert.ok(Array.isArray(cfg.reviewsGallery), 'reviewsGallery is a plain string array');

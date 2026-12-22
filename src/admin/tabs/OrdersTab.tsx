@@ -435,7 +435,7 @@ export const OrdersTab: React.FC<{ focus: NavigateOptions | null; onClearFocus: 
                       type="button"
                       disabled={actionBusy === 'inv-' + detail.id}
                       onClick={() => openInvoiceForOrder(detail)}
-                      className="inline-flex items-center gap-1.5 bg-[#f7bf17] px-3.5 py-2 text-xs font-bold text-ink hover:bg-[#f0b40c]"
+                      className="inline-flex items-center gap-1.5 bg-[#d3b677] px-3.5 py-2 text-xs font-bold text-ink hover:bg-[#c4a15d]"
                     >
                       <FileText size={13} /> View / Print Invoice
                     </button>
@@ -541,7 +541,7 @@ export const OrdersTab: React.FC<{ focus: NavigateOptions | null; onClearFocus: 
       {lightboxSrc && (
         <div className="fixed inset-0 z-[200] flex flex-col bg-[#14100d]/92 p-4">
           <div className="mx-auto mb-4 flex w-full max-w-4xl items-center justify-between text-white">
-            <p className="flex items-center gap-2 text-xs font-semibold"><CreditCard size={15} className="text-amber" /> Bank Transfer Receipt — inspect details before verifying payment</p>
+            <p className="flex items-center gap-2 text-xs font-semibold"><CreditCard size={15} className="text-gold" /> Bank Transfer Receipt — inspect details before verifying payment</p>
             <button type="button" onClick={() => setLightboxSrc(null)} className="flex items-center gap-1 bg-white/10 px-3 py-2 text-xs font-bold hover:bg-white/20">
               <X size={16} /> Close
             </button>
@@ -561,7 +561,7 @@ export const OrdersTab: React.FC<{ focus: NavigateOptions | null; onClearFocus: 
         footer={
           <div className="flex justify-end gap-2">
             <button type="button" onClick={() => setPendingConfirm(null)} className="border border-sand bg-white px-4 py-2 text-xs font-semibold">Cancel</button>
-            <button type="button" onClick={() => pendingConfirm?.onConfirm()} className="bg-[#f7bf17] px-5 py-2 text-xs font-bold text-ink">Confirm</button>
+            <button type="button" onClick={() => pendingConfirm?.onConfirm()} className="bg-[#d3b677] px-5 py-2 text-xs font-bold text-ink">Confirm</button>
           </div>
         }
       >

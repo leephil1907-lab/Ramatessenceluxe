@@ -52,7 +52,7 @@ export function StatusBadge({ tone = 'neutral', children }: { tone?: 'green' | '
     amber: 'bg-amber-100 text-amber-900 ring-amber-200',
     red: 'bg-red-100 text-red-800 ring-red-200',
     blue: 'bg-sky-100 text-sky-900 ring-sky-200',
-    dark: 'bg-[#f7bf17] text-ink ring-[#e5b321]',
+    dark: 'bg-[#d3b677] text-ink ring-[#c4a15d]',
     neutral: 'bg-stone-200 text-stone-700 ring-stone-300',
   };
   return (

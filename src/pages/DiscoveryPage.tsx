@@ -77,10 +77,10 @@ export const DiscoveryPage: React.FC = () => {
   return (
     <div>
       {/* Bright editorial hero */}
-      <section className="bg-gradient-to-br from-[#fff4cf] via-[#fffaf0] to-white text-ink border-b border-[#efdfba]">
-        <div className="mx-auto max-w-[1360px] px-5 py-16 sm:px-8 lg:px-10 lg:py-20">
+      <section className="bg-[#faf7f1] text-ink border-b border-[#ebe2d0]">
+        <div className="mx-auto max-w-[1360px] px-4 py-11 sm:px-8 sm:py-14 lg:px-10">
           <p className="text-xs font-semibold uppercase tracking-[0.26em] text-gold">Gifting · Discovery Sets · Bulk Supply</p>
-          <h1 className="mt-5 max-w-3xl font-editorial text-5xl leading-[1.04] font-bold sm:text-6xl lg:text-[72px]">
+          <h1 className="mt-3.5 max-w-3xl font-editorial text-[34px] leading-[1.06] font-bold sm:text-5xl lg:text-[60px]">
             Curated Gift Boxes &amp; Scent Discovery
           </h1>
           <p className="mt-5 max-w-xl text-sm leading-relaxed text-stone-600 sm:text-base">
@@ -92,13 +92,13 @@ export const DiscoveryPage: React.FC = () => {
                 href={waLink(config.contact.whatsappDigits, 'Hello Ramat Essence Luxe, please share your latest wholesale / bulk price sheet and available gift sets.')}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 bg-emerald-500 px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-emerald-600"
+                className="inline-flex items-center gap-2 bg-[#1d8a54] rounded-full px-6 py-3 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-[#167246]"
               >
                 <MessageCircle size={15} /> Request Price Sheet on WhatsApp
               </a>
             )}
             {config.contact.email && (
-              <a href={`mailto:${config.contact.email}?subject=${encodeURIComponent('Wholesale & Gift Pricing Enquiry')}`} className="inline-flex items-center gap-2 rounded-full border border-[#dfc584] bg-white px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-ink transition hover:border-gold hover:bg-[#fff8e2]">
+              <a href={`mailto:${config.contact.email}?subject=${encodeURIComponent('Wholesale & Gift Pricing Enquiry')}`} className="inline-flex items-center gap-2 rounded-full border border-[#ddd0b5] bg-white px-6 py-3 text-xs font-bold uppercase tracking-wider text-ink transition hover:border-gold hover:bg-[#f7f2e8]">
                 <Mail size={15} /> Email Our Team
               </a>
             )}
@@ -108,7 +108,7 @@ export const DiscoveryPage: React.FC = () => {
 
       {/* Scent Family Explorer */}
       <section className="border-b border-sand bg-cream">
-        <div className="mx-auto max-w-[1360px] px-5 py-14 sm:px-8 lg:px-10 lg:py-16">
+        <div className="mx-auto max-w-[1360px] px-4 py-10 sm:px-8 sm:py-12 lg:px-10">
           <div className="max-w-2xl">
             <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-gold">Find Your Scent Mood</p>
             <h2 className="mt-2 font-editorial text-4xl font-bold text-ink sm:text-5xl">Which Scent World Calls to You?</h2>
@@ -125,11 +125,11 @@ export const DiscoveryPage: React.FC = () => {
                   type="button"
                   onClick={() => setActiveFamily(f.name)}
                   className={`border px-5 py-3 text-left text-xs font-bold transition sm:text-sm ${
-                    active ? 'border-gold bg-[#f7bf17] text-ink shadow-sm' : 'border-[#ead7ad] bg-white text-ink hover:border-gold'
+                    active ? 'border-ink bg-ink text-white shadow-sm' : 'border-[#e5dac4] bg-white text-ink hover:border-gold'
                   }`}
                 >
-                  {f.name} <span className={`ml-1.5 text-[11px] font-normal ${active ? 'text-ink' : 'text-stone-400'}`}>({f.count})</span>
-                  {guide ? <span className={`block text-[11px] font-normal ${active ? 'text-ink/80' : 'text-stone-500'}`}>{guide.mood}</span> : null}
+                  {f.name} <span className={`ml-1.5 text-[11px] font-normal ${active ? 'text-white/85' : 'text-stone-400'}`}>({f.count})</span>
+                  {guide ? <span className={`block text-[11px] font-normal ${active ? 'text-white/80' : 'text-stone-500'}`}>{guide.mood}</span> : null}
                 </button>
               );
             })}
@@ -158,7 +158,7 @@ export const DiscoveryPage: React.FC = () => {
       </section>
 
       {/* Ready-to-gift Discovery Boxes */}
-      <section className="mx-auto max-w-[1360px] px-5 py-14 sm:px-8 lg:px-10 lg:py-16">
+      <section className="mx-auto max-w-[1360px] px-4 py-10 sm:px-8 sm:py-12 lg:px-10">
         <div className="mb-8 flex items-end justify-between">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-gold">Ready-to-Gift Editions</p>
@@ -187,7 +187,7 @@ export const DiscoveryPage: React.FC = () => {
             <Gift size={22} className="mt-0.5 shrink-0 text-gold" />
             <div>
               <h3 className="font-editorial text-xl font-bold text-ink">Signature Gift Presentation</h3>
-              <p className="mt-1 text-xs leading-relaxed text-stone-600">Add one of our white-and-gold braided gift bags to make any order celebration-ready.</p>
+              <p className="mt-1 text-xs leading-relaxed text-stone-600">Beautifully packed with care so every Ramat Essence Luxe order feels special on arrival.</p>
             </div>
           </div>
           <div className="flex items-start gap-3.5">
@@ -201,25 +201,25 @@ export const DiscoveryPage: React.FC = () => {
             <Building2 size={22} className="mt-0.5 shrink-0 text-gold" />
             <div>
               <h3 className="font-editorial text-xl font-bold text-ink">Wholesale &amp; Reseller Support</h3>
-              <p className="mt-1 text-xs leading-relaxed text-stone-600">Bulk refill bottles and branded sets available for boutiques, resellers and event planners.</p>
+              <p className="mt-1 text-xs leading-relaxed text-stone-600">Perfume oils and signature blends in wholesale quantities for boutiques, resellers and gift planners.</p>
             </div>
           </div>
         </div>
       </section>
 
       {/* Wholesale form */}
-      <section id="wholesale" className="bg-gradient-to-br from-[#fff3c7] via-[#fffaf0] to-white py-16 text-ink border-t border-[#efdfba] scroll-mt-24">
+      <section id="wholesale" className="bg-[#faf7f1] py-12 text-ink border-t border-[#ebe2d0] sm:py-14 scroll-mt-24">
         <div className="mx-auto grid max-w-[1360px] items-start gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:px-10">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.26em] text-gold">Direct Bulk Supply</p>
             <h2 className="mt-3 font-editorial text-4xl font-bold sm:text-5xl">Launch or Restock Your Fragrance Boutique</h2>
             <p className="mt-5 max-w-lg text-sm leading-relaxed text-stone-600">
-              Tell us what you need — bulk concentrated perfume oils, unbranded gift sets, or souvenir bundles for weddings and corporate events. Submit the form and our team will respond with current availability and pricing.
+              Tell us what you need — Ramat Essence Luxe perfume oils in larger quantities for your boutique, reseller business, customers or events. Submit the form or chat with us on WhatsApp and we will share current availability and wholesale pricing.
             </p>
             <ul className="mt-7 space-y-3 text-xs font-medium text-stone-700 sm:text-sm">
-              <li>• 100ml sealed refill bottles &amp; multi-size gift editions</li>
+              <li>• Concentrated perfume oils &amp; signature blends for retail and resale</li>
               <li>• Flexible unit quantities tailored to your order size</li>
-              <li>• Nationwide shipping arranged for wholesale buyers</li>
+              <li>• Delivery options confirmed with you on WhatsApp</li>
             </ul>
           </div>
 
@@ -244,7 +244,7 @@ export const DiscoveryPage: React.FC = () => {
               </label>
               <label className="block text-xs font-semibold text-ink sm:col-span-2">
                 What scents or products are you interested in? *
-                <textarea required rows={4} minLength={10} value={wsForm.message} onChange={(e) => setWsForm({ ...wsForm, message: e.target.value })} placeholder="E.g. 100ml refill bottles of oud and vanilla blends, plus branded gift bags..." className="mt-1.5 w-full rounded-xl border border-[#e4d2a4] bg-[#fffdf8] px-3.5 py-3 text-sm text-ink outline-none focus:border-gold focus:bg-white" />
+                <textarea required rows={4} minLength={10} value={wsForm.message} onChange={(e) => setWsForm({ ...wsForm, message: e.target.value })} placeholder="E.g. Wholesale quantities of oud, vanilla and sweet perfume oil blends for resale..." className="mt-1.5 w-full rounded-xl border border-[#e4d2a4] bg-[#fffdf8] px-3.5 py-3 text-sm text-ink outline-none focus:border-gold focus:bg-white" />
               </label>
             </div>
             {wsState.result && (

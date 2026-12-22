@@ -171,7 +171,7 @@ export const ProductPage: React.FC<{ slug: string }> = ({ slug }) => {
       <div className="mt-7 grid items-start gap-10 lg:grid-cols-12 lg:gap-14">
         {/* Image gallery */}
         <div className="lg:col-span-6">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-[#efe4cd] bg-cream shadow-sm">
+          <div className="relative aspect-square sm:aspect-[4/5] overflow-hidden rounded-2xl sm:rounded-3xl border border-[#e9dfca] bg-[#faf7f1] shadow-sm">
             <img
               src={mainImgErr ? PLACEHOLDER : (activeImage || product.imageUrl || PLACEHOLDER)}
               alt={product.name}
@@ -179,7 +179,7 @@ export const ProductPage: React.FC<{ slug: string }> = ({ slug }) => {
               className="h-full w-full object-cover"
             />
             {(product.badge || product.bestseller) && (
-              <span className="absolute top-4 left-4 rounded-full border border-[#ead294] bg-[#fff9e8]/95 px-3 py-1.5 text-xs font-bold tracking-wide text-[#865d16] shadow-sm">
+              <span className="absolute top-4 left-4 rounded-full border border-[#e6dcc8] bg-white/95 px-3 py-1.5 text-xs font-semibold tracking-wide text-gold shadow-sm">
                 {product.badge || 'Bestseller'}
               </span>
             )}
@@ -191,7 +191,7 @@ export const ProductPage: React.FC<{ slug: string }> = ({ slug }) => {
                   key={`${img}-${i}`}
                   type="button"
                   onClick={() => { setActiveImage(img); setMainImgErr(false); }}
-                  className={`aspect-[4/5] overflow-hidden border-2 transition ${activeImage === img ? 'border-gold' : 'border-transparent opacity-75 hover:opacity-100'}`}
+                  className={`aspect-square overflow-hidden border-2 rounded-lg transition ${activeImage === img ? 'border-gold' : 'border-transparent opacity-75 hover:opacity-100'}`}
                 >
                   <img src={img} alt={`${product.name} view ${i + 1}`} className="h-full w-full object-cover" />
                 </button>
@@ -284,14 +284,14 @@ export const ProductPage: React.FC<{ slug: string }> = ({ slug }) => {
                     disabled={soldOut}
                     className={`flex flex-col items-start border px-4 py-3 text-left transition ${
                       active
-                        ? 'border-gold bg-[#f7bf17] text-ink shadow-sm'
+                        ? 'border-ink bg-ink text-white shadow-sm'
                         : soldOut
                           ? 'cursor-not-allowed border-sand bg-stone-50 text-stone-300'
                           : 'border-[#dfd5c3] bg-paper text-ink hover:border-gold'
                     }`}
                   >
                     <span className="text-xs font-bold">{v.size}</span>
-                    <span className={`mt-0.5 text-[11px] ${active ? 'text-ink' : soldOut ? 'text-stone-300' : 'text-stone-500'}`}>
+                    <span className={`mt-0.5 text-[11px] ${active ? 'text-white/85' : soldOut ? 'text-stone-300' : 'text-stone-500'}`}>
                       {soldOut ? 'Sold out' : formatNgn(v.priceNgn)}
                     </span>
                   </button>
@@ -350,8 +350,8 @@ export const ProductPage: React.FC<{ slug: string }> = ({ slug }) => {
             <div className="flex items-start gap-2.5">
               <ShieldCheck size={16} className="mt-0.5 shrink-0 text-gold" />
               <span>Guest checkout · Bank transfer, Paystack (when enabled) or WhatsApp.</span>
-            <div className="sm:col-span-3 pt-2"><CacBadge compact tone="cream" /></div>
             </div>
+            <div className="pt-1 sm:col-span-3"><CacBadge compact tone="cream" /></div>
             <div className="flex items-start gap-2.5">
               <RotateCcw size={16} className="mt-0.5 shrink-0 text-gold" />
               <span><Link to="/delivery-returns" className="underline underline-offset-2 hover:text-gold">View delivery &amp; return policy</Link></span>

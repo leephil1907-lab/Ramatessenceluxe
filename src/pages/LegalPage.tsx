@@ -9,7 +9,7 @@ export const LegalPage: React.FC<{ kind: 'privacy' | 'terms' | 'delivery-returns
   const meta = {
     privacy: { title: 'Privacy Policy', kicker: 'Your Data & Your Trust' },
     terms: { title: 'Terms of Service', kicker: 'Store Policies' },
-    'delivery-returns': { title: 'Delivery & Returns', kicker: 'Nationwide Delivery & Care' },
+    'delivery-returns': { title: 'Delivery & Returns', kicker: 'Delivery in Nigeria & Care' },
   }[kind];
 
   usePageMeta(`${meta.title} — Ramat Essence Luxe`);

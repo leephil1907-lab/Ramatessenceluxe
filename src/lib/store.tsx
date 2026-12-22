@@ -11,7 +11,7 @@ const FALLBACK_CONFIG: PublicConfig = {
     tagline: 'Smell Like Luxury. Feel Like Royalty.',
     slogan: 'Evoke the essence of uniqueness',
     heroTitle: 'Smell Like Luxury. Feel Like Royalty.',
-    heroSubtitle: 'A proudly CAC-registered Nigerian fragrance house creating rich concentrated perfume oils, signature sprays and luxury gift sets — made to linger beautifully and delivered to your doorstep across Nigeria.',
+    heroSubtitle: 'A proudly CAC-registered Nigerian fragrance house — Ramat Essence Luxe perfume oils for retail and wholesale. Order on WhatsApp for delivery in Nigeria.',
     heroSlides: DEFAULT_HERO_SLIDES,
     cacLabel: 'CAC Registered Business',
     cacRegNumber: '8147467',

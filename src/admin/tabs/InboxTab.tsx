@@ -106,13 +106,13 @@ export const InboxTab: React.FC<{ initialSubTab?: InboxSubTab }> = ({ initialSub
 
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-sand">
         <div className="flex flex-wrap gap-2">
-          <button type="button" onClick={() => setSubTab('customers')} className={`px-4 py-2.5 text-xs font-bold transition ${subTab === 'customers' ? 'bg-[#f7bf17] text-ink' : 'bg-white text-stone-700 ring-1 ring-sand'}`}>
+          <button type="button" onClick={() => setSubTab('customers')} className={`px-4 py-2.5 text-xs font-bold transition ${subTab === 'customers' ? 'bg-[#d3b677] text-ink' : 'bg-white text-stone-700 ring-1 ring-sand'}`}>
             Customers ({customers.length})
           </button>
-          <button type="button" onClick={() => setSubTab('messages')} className={`px-4 py-2.5 text-xs font-bold transition ${subTab === 'messages' ? 'bg-[#f7bf17] text-ink' : 'bg-white text-stone-700 ring-1 ring-sand'}`}>
+          <button type="button" onClick={() => setSubTab('messages')} className={`px-4 py-2.5 text-xs font-bold transition ${subTab === 'messages' ? 'bg-[#d3b677] text-ink' : 'bg-white text-stone-700 ring-1 ring-sand'}`}>
             Messages ({messages.filter((m) => m.status === 'new').length} new / {messages.length})
           </button>
-          <button type="button" onClick={() => setSubTab('wholesale')} className={`px-4 py-2.5 text-xs font-bold transition ${subTab === 'wholesale' ? 'bg-[#f7bf17] text-ink' : 'bg-white text-stone-700 ring-1 ring-sand'}`}>
+          <button type="button" onClick={() => setSubTab('wholesale')} className={`px-4 py-2.5 text-xs font-bold transition ${subTab === 'wholesale' ? 'bg-[#d3b677] text-ink' : 'bg-white text-stone-700 ring-1 ring-sand'}`}>
             Wholesale ({wholesale.filter((w) => w.status === 'new').length} new / {wholesale.length})
           </button>
         </div>
@@ -191,7 +191,7 @@ export const InboxTab: React.FC<{ initialSubTab?: InboxSubTab }> = ({ initialSub
                         message: `Hello ${m.name},\n\nThank you for reaching out to us.\n\n[Write your reply here]\n\nBest regards,\nRamat Essence Luxe\n\n---\nYour message:\n${m.message}`,
                       });
                     }}
-                    className="inline-flex items-center gap-1.5 bg-[#f7bf17] px-4 py-2 text-xs font-bold text-ink"
+                    className="inline-flex items-center gap-1.5 bg-[#d3b677] px-4 py-2 text-xs font-bold text-ink"
                   >
                     <Send size={12} /> Reply by Email
                   </button>
@@ -224,7 +224,7 @@ export const InboxTab: React.FC<{ initialSubTab?: InboxSubTab }> = ({ initialSub
                         subject: 'Your Wholesale Enquiry — Ramat Essence Luxe',
                         message: `Hello ${w.customerName},\n\nThank you for your interest in stocking Ramat Essence Luxe! Please find details regarding your enquiry below:\n\n[Add your wholesale price sheet / details here]\n\nWarm regards,\nRamat Essence Luxe`,
                       })}
-                      className="inline-flex items-center gap-1.5 bg-[#f7bf17] px-3.5 py-2 text-xs font-bold text-ink"
+                      className="inline-flex items-center gap-1.5 bg-[#d3b677] px-3.5 py-2 text-xs font-bold text-ink"
                     >
                       <Mail size={12} /> Reply
                     </button>

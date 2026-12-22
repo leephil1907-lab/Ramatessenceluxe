@@ -50,7 +50,7 @@ export const AboutPage: React.FC = () => {
               Ramat Essence Luxe is an online-first luxury fragrance house inspired by warmth, royalty and unmistakable presence. We curate long-wearing perfume extraits, concentrated alcohol-free perfume oils and thoughtfully designed gift sets — made to shine in Nigeria’s vibrant, tropical climate.
             </p>
             <p className="mt-4 text-sm leading-[1.9] text-stone-700">
-              Every order is packed with care and delivered nationwide through trusted logistics partners. Shop online in Naira with transparent pricing, and reach our team directly on WhatsApp for personal scent advice.
+              Every order is packed with care — Ramat Essence Luxe perfume oils for retail and wholesale, with delivery in Nigeria. Order on WhatsApp or online in Naira and reach our team directly for personal scent advice.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <CacBadge tone="white" />
@@ -68,7 +68,7 @@ export const AboutPage: React.FC = () => {
             <img
               src="/assets/brand/hero-lady-yellow.webp"
               alt="Ramat Essence Luxe muse in a signature mustard-yellow sweater — real brand portrait"
-              className="aspect-[4/5] w-full rounded-3xl border border-gold/30 object-cover object-[center_12%] shadow-2xl"
+              className="mx-auto aspect-[4/5] w-full max-w-[280px] rounded-2xl border border-[#e5dac4] object-cover object-[center_12%] shadow-lg sm:max-w-[340px] lg:max-w-none lg:rounded-3xl"
             />
             <div className="mt-4 overflow-hidden rounded-2xl border border-[#ead49b] bg-white shadow-sm">
               <img
@@ -90,7 +90,7 @@ export const AboutPage: React.FC = () => {
               <p className="text-xs font-bold uppercase tracking-[0.26em] text-gold">The Ramat Signature</p>
               <h2 className="mt-3 font-editorial text-3xl font-bold text-ink sm:text-4xl">Your Presence Deserves a Signature Scent</h2>
               <p className="mt-4 text-sm leading-relaxed text-stone-700">
-                From signature eau de parfums to rich concentrated perfume oils and curated gift sets, every bottle is crafted to leave a lasting impression. Chat with us on WhatsApp to discover your blend and arrange doorstep delivery nationwide.
+                From signature eau de parfums to rich concentrated perfume oils and curated gift sets, every bottle is crafted to leave a lasting impression. Chat with us on WhatsApp to discover your blend and arrange delivery in Nigeria.
               </p>
               <div className="mt-6 space-y-3 text-sm">
                 <a href={`mailto:${email}`} className="flex items-center gap-2.5 font-semibold text-ink transition hover:text-gold">
@@ -115,7 +115,7 @@ export const AboutPage: React.FC = () => {
                   { src: '/assets/products/yum-boujee-marshmallow-81-50ml.webp', alt: 'Yum Boujee Marshmallow pink perfume bottle on white marble', label: 'Yum Boujee · 50ml' },
                 ].map((item) => (
                   <Link key={item.src} to="/shop" className="group overflow-hidden rounded-2xl border border-[#ecd698] bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
-                    <img src={item.src} alt={item.alt} className="aspect-[4/5] w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy" />
+                    <img src={item.src} alt={item.alt} className="aspect-square sm:aspect-[4/5] w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy" />
                     <p className="px-3 py-2.5 text-center text-[11px] font-bold uppercase tracking-wider text-gold sm:text-xs">{item.label}</p>
                   </Link>
                 ))}
@@ -147,7 +147,7 @@ export const AboutPage: React.FC = () => {
         </div>
 
         {/* Verified socials, single Gmail, CAC trust — no Maps embed or fake Google links */}
-        <div className="mt-12 grid gap-6 rounded-3xl border border-[#ecd9a8] bg-gradient-to-br from-[#fff7dc] via-[#fffdf7] to-white p-7 text-ink shadow-sm sm:p-10 lg:grid-cols-12 lg:items-center">
+        <div className="mt-12 grid gap-6 rounded-3xl border border-[#e8dfcd] bg-gradient-to-br from-[#f6f1e6] via-white to-white p-7 text-ink shadow-sm sm:p-10 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-7">
             <p className="text-xs font-semibold uppercase tracking-[0.24em] text-gold">Verified Business Profiles</p>
             <h3 className="mt-3 font-editorial text-3xl font-bold text-ink sm:text-4xl">Follow the House of Ramat Essence Luxe</h3>
@@ -161,7 +161,7 @@ export const AboutPage: React.FC = () => {
                   href={s.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2.5 rounded-full border border-[#e8d19b] bg-white px-4 py-3 text-xs font-semibold text-ink transition hover:border-gold hover:bg-amber/20"
+                  className="inline-flex items-center gap-2.5 rounded-full border border-[#e8d19b] bg-white px-4 py-3 text-xs font-semibold text-ink transition hover:border-gold hover:bg-[#f5efe2]"
                 >
                   <SocialMark name={s.key} />
                   <span>{s.label} <span className="font-normal text-stone-500">· {s.handle}</span></span>
@@ -172,7 +172,7 @@ export const AboutPage: React.FC = () => {
           <div className="flex flex-col items-center rounded-2xl border border-[#e8d19b] bg-white p-6 text-center shadow-sm lg:col-span-5">
             <img src="/assets/brand/medallion.png" alt="Ramat Essence Luxe gold seal" className="mx-auto h-24 w-24 object-contain sm:h-28 sm:w-28" />
             <div className="mt-3 flex justify-center"><CacBadge tone="cream" /></div>
-            <p className="mt-3 text-xs leading-relaxed text-stone-600">Priced transparently in Naira (₦) · Nationwide delivery across Nigeria</p>
+            <p className="mt-3 text-xs leading-relaxed text-stone-600">Perfume oils, retail & wholesale · Priced transparently in Naira (₦)</p>
           </div>
         </div>
       </section>

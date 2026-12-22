@@ -3,6 +3,7 @@ import { Heart, Search, SlidersHorizontal, X } from 'lucide-react';
 import { Link, useRouteLocation } from '../lib/router';
 import { usePageMeta, useStore } from '../lib/store';
 import { ProductCard } from '../components/ProductCard';
+import { SelectDropdown } from '../components/SelectDropdown';
 import { ProductGridSkeleton } from '../components/Skeletons';
 
 function readFiltersFromSearch(search: string) {
@@ -29,7 +30,7 @@ export const ShopPage: React.FC = () => {
   const [savedOnly, setSavedOnly] = useState(initial.saved);
   const [sort, setSort] = useState(initial.sort);
 
-  usePageMeta('Shop Luxury Fragrances & Perfume Oils — Ramat Essence Luxe', 'Browse Ramat Essence Luxe eau de parfums, concentrated perfume oils and discovery gift sets — priced in Naira with nationwide delivery.');
+  usePageMeta('Shop Perfume Oils & Fragrances — Ramat Essence Luxe', 'Ramat Essence Luxe perfume oils, retail and wholesale. Order on WhatsApp for delivery in Nigeria.');
 
   // Sync filters when user clicks category links while already on /shop (URL search string changes).
   useEffect(() => {
@@ -102,7 +103,7 @@ export const ShopPage: React.FC = () => {
   };
 
   return (
-    <div className="bg-gradient-to-b from-[#fffaf0] via-white to-white pb-16">
+    <div className="bg-gradient-to-b from-[#faf7f0] via-white to-white pb-16">
       <div className="mx-auto max-w-[1360px] px-4 pt-6 sm:px-8 sm:pt-10 lg:px-10">
       <div className="text-xs text-stone-500">
         <Link to="/" className="hover:text-gold">Home</Link>
@@ -115,13 +116,13 @@ export const ShopPage: React.FC = () => {
           <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-gold">
             {savedOnly ? 'YOUR SAVED SCENTS' : 'RAMAT ESSENCE LUXE COLLECTION'} · {productsLoading ? '...' : `${filtered.length} ${filtered.length === 1 ? 'Item' : 'Items'}`}
           </p>
-          <h1 className="mt-2 font-editorial text-[42px] font-bold leading-[1.05] tracking-tight text-ink sm:text-[58px]">
+          <h1 className="mt-2 font-editorial text-[34px] font-bold leading-[1.05] sm:text-[52px] tracking-tight text-ink sm:text-[58px]">
             {savedOnly ? 'Your Wishlist' : 'Smell Like Luxury'}
           </h1>
           <p className="mt-3 max-w-xl text-sm leading-relaxed text-stone-600">
             {savedOnly
               ? 'Scents you have bookmarked, ready to explore and order whenever you are.'
-              : 'Single signature bottles, concentrated pure perfume oils and curated discovery sets — clear ml sizes, honest Naira prices and delivery nationwide.'}
+              : 'Concentrated perfume oils, signature scents and discovery sets — clear sizes and honest Naira prices. Order on WhatsApp for delivery in Nigeria.'}
           </p>
         </div>
 
@@ -157,8 +158,8 @@ export const ShopPage: React.FC = () => {
                 onClick={() => { setCategory(cat); setSavedOnly(false); }}
                 className={`shrink-0 rounded-full px-3.5 py-2 text-xs font-semibold transition sm:text-sm ${
                   active
-                    ? 'bg-[#f7bf17] text-ink shadow-sm'
-                    : 'bg-cream text-stone-600 hover:bg-[#fff2c9] hover:text-ink'
+                    ? 'bg-ink text-white shadow-sm'
+                    : 'bg-[#f6f2e9] text-stone-700 hover:bg-[#eee6d5] hover:text-ink'
                 }`}
               >
                 {cat}
@@ -169,51 +170,49 @@ export const ShopPage: React.FC = () => {
             <button
               type="button"
               onClick={() => { setSavedOnly(true); setCategory('All'); }}
-              className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold transition sm:text-sm ${savedOnly ? 'bg-amber text-ink' : 'bg-cream text-stone-600 hover:text-ink'}`}
+              className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold transition sm:text-sm ${savedOnly ? 'bg-ink text-white' : 'bg-[#f6f2e9] text-stone-600 hover:text-ink'}`}
             >
               <Heart size={13} className={savedOnly ? 'fill-ink text-ink' : ''} /> Saved ({wishlist.length})
             </button>
           )}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:justify-end">
           <div className="hidden items-center gap-1 text-xs text-stone-500 sm:flex">
             <SlidersHorizontal size={14} />
           </div>
-          <select
+          <SelectDropdown
+            ariaLabel="Filter by scent family"
             value={family}
-            onChange={(e) => setFamily(e.target.value)}
-            aria-label="Filter by scent family"
-            className="max-w-[48%] shrink-0 rounded-full border border-[#e8d6ad] bg-[#fffdf7] px-2.5 py-2 text-[11px] font-semibold text-ink outline-none focus:border-gold sm:max-w-none sm:px-3.5 sm:py-2.5 sm:text-xs"
-          >
-            <option value="All">All Scent Families</option>
-            {families.map((f) => <option key={f} value={f}>{f}</option>)}
-          </select>
-
-          <select
+            onChange={setFamily}
+            className="col-span-2 w-full sm:w-auto sm:min-w-[185px]"
+            options={[{ value: 'All', label: 'All Scent Families' }, ...families.map((f) => ({ value: f, label: f }))]}
+          />
+          <SelectDropdown
+            ariaLabel="Filter by gender"
             value={gender}
-            onChange={(e) => setGender(e.target.value)}
-            aria-label="Filter by gender"
-            className="max-w-[48%] shrink-0 rounded-full border border-[#e8d6ad] bg-[#fffdf7] px-2.5 py-2 text-[11px] font-semibold text-ink outline-none focus:border-gold sm:max-w-none sm:px-3.5 sm:py-2.5 sm:text-xs"
-          >
-            <option value="All">All Styles</option>
-            <option value="Women">For Her</option>
-            <option value="Men">For Him</option>
-            <option value="Unisex">Unisex</option>
-          </select>
-
-          <select
+            onChange={setGender}
+            className="w-full sm:w-auto sm:min-w-[135px]"
+            options={[
+              { value: 'All', label: 'All Styles' },
+              { value: 'Women', label: 'For Her' },
+              { value: 'Men', label: 'For Him' },
+              { value: 'Unisex', label: 'Unisex' },
+            ]}
+          />
+          <SelectDropdown
+            ariaLabel="Sort products"
             value={sort}
-            onChange={(e) => setSort(e.target.value)}
-            aria-label="Sort products"
-            className="max-w-[48%] shrink-0 rounded-full border border-[#e8d6ad] bg-[#fffdf7] px-2.5 py-2 text-[11px] font-semibold text-ink outline-none focus:border-gold sm:max-w-none sm:px-3.5 sm:py-2.5 sm:text-xs"
-          >
-            <option value="featured">Sort: Featured</option>
-            <option value="bestsellers">Sort: Bestsellers</option>
-            <option value="price-asc">Price: Low to High</option>
-            <option value="price-desc">Price: High to Low</option>
-            <option value="name">Name: A to Z</option>
-          </select>
+            onChange={setSort}
+            className="w-full sm:w-auto sm:min-w-[175px]"
+            options={[
+              { value: 'featured', label: 'Sort: Featured' },
+              { value: 'bestsellers', label: 'Sort: Bestsellers' },
+              { value: 'price-asc', label: 'Price: Low to High' },
+              { value: 'price-desc', label: 'Price: High to Low' },
+              { value: 'name', label: 'Name: A to Z' },
+            ]}
+          />
         </div>
       </div>
 

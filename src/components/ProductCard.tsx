@@ -26,9 +26,9 @@ export const ProductCard: React.FC<{ product: Product; compact?: boolean }> = ({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-30px' }}
       transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-      className="group flex flex-col overflow-hidden rounded-2xl border border-[#efe5d0] bg-white transition duration-300 hover:-translate-y-1 hover:border-gold/60 hover:shadow-[0_22px_46px_-20px_rgba(185,138,47,0.38)]"
+      className="group flex flex-col overflow-hidden rounded-xl sm:rounded-2xl border border-[#ebe3d2] bg-white transition duration-300 hover:-translate-y-0.5 hover:border-gold/50 hover:shadow-[0_18px_38px_-22px_rgba(45,34,16,0.25)]"
     >
-      <div className="relative aspect-[4/5] overflow-hidden bg-cream">
+      <div className="relative aspect-square sm:aspect-[4/5] overflow-hidden bg-[#f7f4ee]">
         <Link to={`/product/${encodeURIComponent(product.slug)}`} className="block h-full w-full" aria-label={product.name}>
           <img
             src={imgSrc}
@@ -39,7 +39,7 @@ export const ProductCard: React.FC<{ product: Product; compact?: boolean }> = ({
           />
         </Link>
         {label && (
-          <span className="pointer-events-none absolute top-2.5 left-2.5 max-w-[72%] truncate rounded-full border border-[#ecd59d] bg-[#fff9e8]/95 px-2.5 py-1 text-[9.5px] font-bold tracking-wide text-[#855c15] shadow-sm sm:top-3 sm:left-3 sm:text-[11px]">
+          <span className="pointer-events-none absolute top-2.5 left-2.5 max-w-[72%] truncate rounded-full border border-[#e6dcc8] bg-white/95 px-2.5 py-1 text-[9.5px] font-semibold tracking-wide text-gold shadow-sm sm:top-3 sm:left-3 sm:text-[11px]">
             {label}
           </span>
         )}
@@ -63,18 +63,18 @@ export const ProductCard: React.FC<{ product: Product; compact?: boolean }> = ({
           </Link>
         </div>
         {product.stock <= 0 && (
-          <div className="absolute inset-x-0 bottom-0 bg-[#f7bf17]/95 py-1.5 text-center text-[10px] font-bold uppercase tracking-[0.2em] text-ink">
+          <div className="absolute inset-x-0 bottom-0 bg-[#2b241a]/90 py-1.5 text-center text-[10px] font-bold uppercase tracking-[0.2em] text-white">
             Sold Out
           </div>
         )}
       </div>
 
-      <div className="flex flex-1 flex-col p-3 sm:p-5">
+      <div className="flex flex-1 flex-col p-2.5 sm:p-4">
         <p className="truncate text-[9.5px] font-bold uppercase tracking-[0.16em] text-gold sm:text-[10.5px]">
           {product.category || product.scentFamily}
         </p>
 
-        <h3 className="mt-1.5 font-editorial text-[17px] font-bold leading-[1.15] text-ink sm:text-[23px]">
+        <h3 className="mt-1.5 font-editorial text-[15.5px] font-bold leading-[1.15] text-ink sm:text-[23px]">
           <Link to={`/product/${encodeURIComponent(product.slug)}`} className="line-clamp-2 transition-colors hover:text-gold">
             {product.name}
           </Link>

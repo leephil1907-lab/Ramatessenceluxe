@@ -7,18 +7,24 @@ export const DEFAULT_HERO_SLIDES: HeroSlide[] = [
   {
     image: '/assets/brand/hero-lady-yellow.webp',
     caption: 'The Ramat Muse · Confidence in Yellow',
-    position: 'center 14%',
-    mobilePosition: 'center 12%',
+    position: 'center 8%',
+    mobilePosition: 'center 8%',
+  },
+  {
+    image: '/assets/brand/hero-golden-morning.webp',
+    caption: 'Golden Morning · Perfume Oils',
+    position: '100% center',
+    mobilePosition: '100% center',
   },
   {
     image: '/assets/brand/hero-gold-signature.webp',
-    caption: 'House Signature · Our Iconic Gold-Medallion Flacon',
+    caption: 'House Signature Gold Flacon',
     position: 'center center',
     mobilePosition: 'center center',
   },
   {
     image: '/assets/products/mixed-fragrance-quilted-crystal.webp',
-    caption: 'Mixed Fragrance · Quilted Crystal Elegance',
+    caption: 'Mixed Fragrance · Quilted Crystal',
     position: 'center center',
     mobilePosition: 'center center',
   },

@@ -5,6 +5,7 @@ import { apiFetch, formatNgn, rememberOrderToken, rememberPendingPayment } from 
 import { Link, navigate, waLink } from '../lib/router';
 import { computeDeliveryFee } from '../lib/pricing';
 import { usePageMeta, useStore } from '../lib/store';
+import { SelectDropdown } from '../components/SelectDropdown';
 
 const field = 'mt-2 w-full border border-[#dfd5c3] bg-white px-4 py-3 text-sm text-ink outline-none transition focus:border-gold';
 
@@ -192,16 +193,21 @@ export const CheckoutPage: React.FC = () => {
                 </label>
 
                 {zones.length > 0 && (
-                  <label className="block text-xs font-semibold text-ink sm:col-span-2">
-                    Delivery Zone * {freeThreshold > 0 && <span className="font-normal text-stone-500">(Free delivery over {formatNgn(freeThreshold)})</span>}
-                    <select value={selectedZone?.id || ''} onChange={(e) => setZoneId(e.target.value)} className={field}>
-                      {zones.map((z) => (
-                        <option key={z.id} value={z.id}>
-                          {z.name} — {computeDeliveryFee(cartSubtotal, z, freeThreshold) === 0 ? 'Free delivery' : formatNgn(z.feeNgn)}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
+                  <div className="sm:col-span-2">
+                    <span className="block text-xs font-semibold text-ink">
+                      Delivery Zone * {freeThreshold > 0 && <span className="font-normal text-stone-500">(Free delivery over {formatNgn(freeThreshold)})</span>}
+                    </span>
+                    <SelectDropdown
+                      variant="field"
+                      ariaLabel="Delivery Zone"
+                      value={selectedZone?.id || ''}
+                      onChange={setZoneId}
+                      options={zones.map((z) => ({
+                        value: z.id,
+                        label: `${z.name} — ${computeDeliveryFee(cartSubtotal, z, freeThreshold) === 0 ? 'Free delivery' : formatNgn(z.feeNgn)}`,
+                      }))}
+                    />
+                  </div>
                 )}
 
                 <label className="block text-xs font-semibold text-ink sm:col-span-2">
@@ -277,7 +283,7 @@ export const CheckoutPage: React.FC = () => {
                 <li key={`${r.product.id}-${r.size}`} className="flex items-center gap-3">
                   <div className="relative h-16 w-14 shrink-0 bg-cream">
                     <img src={r.product.imageUrl} alt={r.product.name} className="h-full w-full object-cover" />
-                    <span className="absolute -top-2 -right-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#f7bf17] px-1 text-[10px] font-bold text-ink">{r.quantity}</span>
+                    <span className="absolute -top-2 -right-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-ink px-1 text-[10px] font-bold text-white">{r.quantity}</span>
                   </div>
                   <div className="min-w-0 flex-1">
                     <p className="line-clamp-1 text-xs font-bold text-ink">{r.product.name}</p>

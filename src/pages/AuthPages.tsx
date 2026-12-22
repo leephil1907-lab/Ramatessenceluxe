@@ -82,14 +82,14 @@ export const AuthPage: React.FC<{ returnTo?: string }> = ({ returnTo }) => {
             <button
               type="button"
               onClick={() => { setMode('login'); setErr(''); }}
-              className={`py-2.5 text-xs font-bold uppercase tracking-wider transition ${mode === 'login' ? 'bg-[#f7bf17] text-ink' : 'text-stone-600'}`}
+              className={`py-2.5 text-xs font-bold uppercase tracking-wider transition ${mode === 'login' ? 'bg-ink text-white' : 'text-stone-600'}`}
             >
               Sign In
             </button>
             <button
               type="button"
               onClick={() => { setMode('signup'); setErr(''); }}
-              className={`py-2.5 text-xs font-bold uppercase tracking-wider transition ${mode === 'signup' ? 'bg-[#f7bf17] text-ink' : 'text-stone-600'}`}
+              className={`py-2.5 text-xs font-bold uppercase tracking-wider transition ${mode === 'signup' ? 'bg-ink text-white' : 'text-stone-600'}`}
             >
               Register
             </button>
