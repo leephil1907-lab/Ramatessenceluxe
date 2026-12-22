@@ -12,7 +12,7 @@ const { ensureInvoiceForOrder, createManualInvoice, renderPrintableInvoice, rend
 
 const PAYMENT_STATUSES = ['pending', 'awaiting_verification', 'paid', 'failed', 'refunded'];
 const ORDER_STATUSES = ['pending', 'processing', 'shipped', 'delivered', 'fulfilled', 'cancelled', 'refunded'];
-const SECTION_KEYS = ['brand', 'contact', 'social', 'payments', 'delivery', 'returnPolicy', 'reviewsGallery', 'seo'];
+const SECTION_KEYS = ['brand', 'contact', 'social', 'payments', 'delivery', 'returnPolicy', 'reviewsGallery', 'seo', 'tracking'];
 
 function toStrList(val) {
   if (Array.isArray(val)) return val.map((v) => String(v || '').trim()).filter(Boolean).slice(0, 40);

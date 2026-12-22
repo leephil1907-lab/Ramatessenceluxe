@@ -249,8 +249,8 @@ export const NewsletterTab: React.FC = () => {
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h3 className="font-editorial text-2xl font-bold text-ink">Compose Branded Email</h3>
             <div className="flex border border-sand bg-cream p-1">
-              <button type="button" onClick={() => setMode('campaign')} className={`px-3 py-1.5 text-xs font-bold ${mode === 'campaign' ? 'bg-[#f7bf17] text-ink' : 'text-stone-600'}`}>Campaign</button>
-              <button type="button" onClick={() => setMode('single')} className={`px-3 py-1.5 text-xs font-bold ${mode === 'single' ? 'bg-[#f7bf17] text-ink' : 'text-stone-600'}`}>One Person</button>
+              <button type="button" onClick={() => setMode('campaign')} className={`px-3 py-1.5 text-xs font-bold ${mode === 'campaign' ? 'bg-[#d3b677] text-ink' : 'text-stone-600'}`}>Campaign</button>
+              <button type="button" onClick={() => setMode('single')} className={`px-3 py-1.5 text-xs font-bold ${mode === 'single' ? 'bg-[#d3b677] text-ink' : 'text-stone-600'}`}>One Person</button>
             </div>
           </div>
 
@@ -349,7 +349,7 @@ export const NewsletterTab: React.FC = () => {
               <h3 className="flex items-center gap-2 font-editorial text-2xl font-bold text-ink"><Users size={18} className="text-gold" /> Subscribers</h3>
               <p className="text-[11px] text-stone-500">{counts.subscribed} subscribed · {counts.unsubscribed} unsubscribed</p>
             </div>
-            <button type="button" onClick={() => setAddOpen(true)} className="inline-flex items-center gap-1 bg-[#f7bf17] px-3 py-2 text-xs font-bold text-ink">
+            <button type="button" onClick={() => setAddOpen(true)} className="inline-flex items-center gap-1 bg-[#d3b677] px-3 py-2 text-xs font-bold text-ink">
               <Plus size={13} /> Add
             </button>
           </div>
@@ -390,14 +390,14 @@ export const NewsletterTab: React.FC = () => {
             <button
               type="button"
               onClick={() => setPreviewMode('draft')}
-              className={`px-3 py-1.5 text-xs font-bold ${previewMode === 'draft' ? 'bg-[#f7bf17] text-ink' : 'text-stone-600'}`}
+              className={`px-3 py-1.5 text-xs font-bold ${previewMode === 'draft' ? 'bg-[#d3b677] text-ink' : 'text-stone-600'}`}
             >
               My Draft Preview
             </button>
             <button
               type="button"
               onClick={() => setPreviewMode('template')}
-              className={`px-3 py-1.5 text-xs font-bold ${previewMode === 'template' ? 'bg-[#f7bf17] text-ink' : 'text-stone-600'}`}
+              className={`px-3 py-1.5 text-xs font-bold ${previewMode === 'template' ? 'bg-[#d3b677] text-ink' : 'text-stone-600'}`}
             >
               Full Template Design
             </button>
@@ -416,7 +416,7 @@ export const NewsletterTab: React.FC = () => {
                     key={t.key}
                     type="button"
                     onClick={() => { setPreviewKey(t.key); setPreviewMode('template'); }}
-                    className={`rounded-sm px-3 py-1.5 text-[11px] font-semibold transition ${active ? 'bg-[#f7bf17] text-ink ring-1 ring-gold' : 'border border-sand bg-white text-stone-700 hover:border-gold'}`}
+                    className={`rounded-sm px-3 py-1.5 text-[11px] font-semibold transition ${active ? 'bg-[#d3b677] text-ink ring-1 ring-gold' : 'border border-sand bg-white text-stone-700 hover:border-gold'}`}
                   >
                     {t.label}
                   </button>

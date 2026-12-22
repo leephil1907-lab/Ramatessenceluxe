@@ -337,7 +337,7 @@ export const ProductsTab: React.FC<{ focus: NavigateOptions | null; onClearFocus
           <button type="button" onClick={loadProducts} className="inline-flex items-center gap-2 border border-[#ddd2be] bg-white px-4 py-2.5 text-xs font-semibold text-ink hover:border-gold">
             <RefreshCw size={14} /> Refresh
           </button>
-          <button type="button" onClick={openNewProduct} className="inline-flex items-center gap-2 bg-[#f7bf17] px-5 py-2.5 text-xs font-bold text-ink transition hover:bg-[#f0b40c]">
+          <button type="button" onClick={openNewProduct} className="inline-flex items-center gap-2 bg-[#d3b677] px-5 py-2.5 text-xs font-bold text-ink transition hover:bg-[#c4a15d]">
             <Plus size={15} /> Add New Product
           </button>
         </div>
@@ -362,7 +362,7 @@ export const ProductsTab: React.FC<{ focus: NavigateOptions | null; onClearFocus
               key={st}
               type="button"
               onClick={() => setVisibilityFilter(st)}
-              className={`px-3 py-2 font-semibold capitalize transition ${visibilityFilter === st ? 'bg-[#f7bf17] text-ink' : 'bg-cream text-stone-600 hover:bg-sand'}`}
+              className={`px-3 py-2 font-semibold capitalize transition ${visibilityFilter === st ? 'bg-[#d3b677] text-ink' : 'bg-cream text-stone-600 hover:bg-sand'}`}
             >
               {st} ({st === 'all' ? products.length : products.filter((p) => st === 'active' ? p.active : !p.active).length})
             </button>
@@ -543,7 +543,7 @@ export const ProductsTab: React.FC<{ focus: NavigateOptions | null; onClearFocus
 
               <label className={`${labelCls} sm:col-span-2`}>
                 Edition / Subtitle Label (optional — editable)
-                <input value={form.inspiredBy} onChange={(e) => setForm({ ...form, inspiredBy: e.target.value })} placeholder="House Original Edition" className={inputCls} />
+                <input value={form.inspiredBy} onChange={(e) => setForm({ ...form, inspiredBy: e.target.value })} placeholder="Signature Edition" className={inputCls} />
                 <span className="mt-1 block text-[10px] font-normal text-stone-400">Optional short label (for example "House Signature" or "Pure Perfume Oil") — leave blank for a clean house bottle title.</span>
               </label>
 
@@ -663,7 +663,7 @@ export const ProductsTab: React.FC<{ focus: NavigateOptions | null; onClearFocus
                     type="button"
                     disabled={uploadingTarget !== null}
                     onClick={() => mainFileRef.current?.click()}
-                    className="inline-flex items-center gap-2 bg-[#f7bf17] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#f0b40c]"
+                    className="inline-flex items-center gap-2 bg-[#d3b677] px-4 py-2.5 text-xs font-bold text-ink hover:bg-[#c4a15d]"
                   >
                     {uploadingTarget === 'main' ? <Loader2 size={14} className="animate-spin" /> : <Upload size={14} />}
                     {uploadingTarget === 'main' ? 'Uploading Photo…' : 'Upload Photo from Device'}
@@ -695,8 +695,8 @@ export const ProductsTab: React.FC<{ focus: NavigateOptions | null; onClearFocus
                   <div key={`${url}-${i}`} className={`relative h-24 w-20 border-2 ${url === form.imageUrl ? 'border-gold' : 'border-sand'}`}>
                     <img src={url} alt={`Gallery ${i + 1}`} className="h-full w-full object-cover" />
                     <div className="absolute inset-x-0 bottom-0 flex justify-between bg-black/70 px-1 py-0.5">
-                      <button type="button" onClick={() => setForm({ ...form, imageUrl: url })} title="Make main photo" className="text-amber">
-                        <Star size={12} fill={url === form.imageUrl ? '#f7bf17' : 'none'} />
+                      <button type="button" onClick={() => setForm({ ...form, imageUrl: url })} title="Make main photo" className="text-gold">
+                        <Star size={12} fill={url === form.imageUrl ? '#c2a05a' : 'none'} />
                       </button>
                       <button
                         type="button"
@@ -715,7 +715,7 @@ export const ProductsTab: React.FC<{ focus: NavigateOptions | null; onClearFocus
               </div>
               <div className="mt-3 flex flex-wrap gap-2">
                 <input value={galleryUrlInput} onChange={(e) => setGalleryUrlInput(e.target.value)} placeholder="Paste an image URL to add to gallery (https://...)" className="min-w-[220px] flex-1 border border-[#dfd5c3] bg-white px-3 py-2 text-xs text-ink outline-none focus:border-gold" />
-                <button type="button" onClick={addGalleryUrl} className="border border-[#e5b321] px-4 py-2 text-xs font-bold text-ink hover:bg-[#fff3cf] hover:text-ink">Add URL</button>
+                <button type="button" onClick={addGalleryUrl} className="border border-[#c4a15d] px-4 py-2 text-xs font-bold text-ink hover:bg-[#fff3cf] hover:text-ink">Add URL</button>
               </div>
             </div>
           </section>

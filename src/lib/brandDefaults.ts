@@ -5,22 +5,28 @@ import type { HeroSlide } from './types';
 // WhatsApp Customer Feedback Gallery ONLY — never in hero slides by default.
 export const DEFAULT_HERO_SLIDES: HeroSlide[] = [
   {
-    image: '/assets/brand/hero-lady-yellow.webp',
-    caption: 'The Ramat Muse · Confidence in Yellow',
-    position: 'center 14%',
-    mobilePosition: 'center 12%',
+    image: '/assets/brand/hero-golden-morning.webp',
+    caption: 'Golden Morning · Signature Bottle',
+    position: 'center center',
+    mobilePosition: 'center center',
   },
   {
     image: '/assets/brand/hero-gold-signature.webp',
-    caption: 'House Signature · Our Iconic Gold-Medallion Flacon',
+    caption: 'House Signature · Gold Medallion Flacon',
     position: 'center center',
-    mobilePosition: 'center center',
+    mobilePosition: 'center 32%',
   },
   {
-    image: '/assets/products/mixed-fragrance-quilted-crystal.webp',
-    caption: 'Mixed Fragrance · Quilted Crystal Elegance',
+    image: '/assets/products/velvet-dominion-pure-perfume-oil-30ml.webp',
+    caption: 'Velvet Dominion · 30ml Perfume Oil',
     position: 'center center',
-    mobilePosition: 'center center',
+    mobilePosition: 'center 32%',
+  },
+  {
+    image: '/assets/products/oud-inferno-concentrated-oil-20ml.webp',
+    caption: 'Oud Inferno · 20ml Perfume Oil',
+    position: 'center center',
+    mobilePosition: 'center 32%',
   },
 ];
 

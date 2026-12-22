@@ -2,6 +2,7 @@ import React, { createContext, useCallback, useContext, useEffect, useMemo, useR
 import { apiFetch, readStoreToken, saveStoreToken } from './api';
 import type { CartItem, Product, PublicConfig, ResolvedCartItem, User } from './types';
 import { DEFAULT_HERO_SLIDES, DEFAULT_REVIEWS_GALLERY, VERIFIED_SOCIAL } from './brandDefaults';
+import { trackAddToCart } from './analytics';
 
 const FALLBACK_CONFIG: PublicConfig = {
   currency: 'NGN',
@@ -11,7 +12,7 @@ const FALLBACK_CONFIG: PublicConfig = {
     tagline: 'Smell Like Luxury. Feel Like Royalty.',
     slogan: 'Evoke the essence of uniqueness',
     heroTitle: 'Smell Like Luxury. Feel Like Royalty.',
-    heroSubtitle: 'A proudly CAC-registered Nigerian fragrance house creating rich concentrated perfume oils, signature sprays and luxury gift sets — made to linger beautifully and delivered to your doorstep across Nigeria.',
+    heroSubtitle: 'Rich, long-wearing fragrances that stay with you from morning meetings to evening parties. Delivered across Nigeria.',
     heroSlides: DEFAULT_HERO_SLIDES,
     cacLabel: 'CAC Registered Business',
     cacRegNumber: '8147467',
@@ -29,15 +30,16 @@ const FALLBACK_CONFIG: PublicConfig = {
   payments: { currency: 'NGN', paystackPublicKey: '', bankName: '', accountName: '', accountNumber: '' },
   delivery: {
     zones: [
-      { id: 'lagos', name: 'Lagos', feeNgn: 4500, eta: '' },
-      { id: 'abuja-southwest', name: 'Abuja & South-West (outside Lagos)', feeNgn: 6500, eta: '' },
-      { id: 'other-states', name: 'Other Nigerian States', feeNgn: 7500, eta: '' },
+      { id: 'lagos', name: 'Lagos State', feeNgn: 4500, eta: '1–3 business days' },
+      { id: 'abuja-southwest', name: 'Abuja & South-West (outside Lagos)', feeNgn: 6500, eta: '2–5 business days' },
+      { id: 'other-states', name: 'Other Nigerian States', feeNgn: 7500, eta: '3–7 business days' },
     ],
     freeShippingThresholdNgn: 120000,
-    note: 'Delivery fees depend on destination zone and courier availability. You will see your exact delivery fee at checkout before placing your order.',
+    note: 'Delivery fees depend on your destination zone and are shown together with usual delivery times before you place an order.',
   },
   returnPolicy: 'If an item arrives damaged or incorrect, contact us within 3 days with your order number and a clear photo so we can make it right.',
   reviewsGallery: DEFAULT_REVIEWS_GALLERY,
+  tracking: { metaPixelId: '', gaMeasurementId: '' },
   seo: { title: 'Ramat Essence Luxe', description: '' },
   integrations: { paystackEnabled: false, bankTransferEnabled: false, whatsappEnabled: true, emailEnabled: false },
   databaseReady: false,
@@ -170,6 +172,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           payments: { ...prev.payments, ...(cfg.payments || {}) },
           delivery: { ...prev.delivery, ...(cfg.delivery || {}), zones: cfg.delivery?.zones || prev.delivery.zones },
           integrations: { ...prev.integrations, ...(cfg.integrations || {}) },
+          tracking: { ...prev.tracking, ...(cfg.tracking || {}) },
           seo: { ...prev.seo, ...(cfg.seo || {}) },
         }));
       }
@@ -286,6 +289,13 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       return [...prev, { productId: product.id, size: variant.size, quantity: Math.min(variant.stock, addQty) }];
     });
     setCartOpen(true);
+    trackAddToCart({
+      id: product.id,
+      name: product.name,
+      category: product.category,
+      priceNgn: variant.priceNgn,
+      quantity: addQty,
+    });
     toast(`${product.name}${variant.size && !product.name.toLowerCase().includes(variant.size.toLowerCase()) ? ` (${variant.size})` : ''} added to your bag.`, 'success');
     return true;
   }, [products, toast]);

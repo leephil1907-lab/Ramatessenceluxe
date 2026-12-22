@@ -4,27 +4,27 @@
   --font-editorial: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --color-paper: #ffffff;
-  --color-cream: #fbf7ef;
-  --color-sand: #efe4cf;
-  --color-ink: #1c160d;
-  --color-obsidian: #2a2114;
-  --color-gold: #b98a2f;
-  --color-gold-soft: #d9b968;
-  --color-amber: #f7bf17;
+  --color-cream: #faf7f1;
+  --color-sand: #ebe3d3;
+  --color-ink: #201a12;
+  --color-obsidian: #2b241a;
+  --color-gold: #8d6c28;
+  --color-gold-soft: #d9c69e;
+  --color-amber: #c2a05a;
 }
 
 html {
   scroll-behavior: smooth;
   font-family: var(--font-sans);
   background-color: #ffffff;
-  color: #1c160d;
+  color: #201a12;
 }
 
 body {
   margin: 0;
   overflow-x: hidden;
   background-color: #ffffff;
-  color: #1c160d;
+  color: #201a12;
 }
 
 .font-editorial {
@@ -44,48 +44,40 @@ body {
   100% { background-position: 200% 0; }
 }
 
-@keyframes sunbeam-drift {
-  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
-  50% { transform: translate3d(28px, -18px, 0) rotate(2deg); }
-}
-
-@keyframes gold-pulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(247, 191, 23, 0.38); }
-  50% { box-shadow: 0 0 0 12px rgba(247, 191, 23, 0); }
-}
-
 .skeleton-shimmer {
-  background: linear-gradient(90deg, #f5eedf 25%, #fffaf0 50%, #f5eedf 75%);
+  background: linear-gradient(90deg, #f2ece0 25%, #faf7f0 50%, #f2ece0 75%);
   background-size: 200% 100%;
-  animation: shimmer 1.5s ease-in-out infinite;
+  animation: shimmer 1.6s ease-in-out infinite;
 }
 
+/* Refined champagne-gold button — muted warm gold, espresso text, never bright neon yellow */
 .btn-gold {
-  background: linear-gradient(135deg, #f9cf3d 0%, #f7bf17 45%, #e8a90b 100%);
-  color: #1c160d;
-  border: 1px solid rgba(185, 138, 47, 0.35);
-  box-shadow: 0 8px 22px -10px rgba(185, 138, 47, 0.65);
+  background: linear-gradient(135deg, #e5d3ad 0%, #d3b77e 100%);
+  color: #201a12;
+  border: 1px solid rgba(141, 108, 40, 0.28);
+  box-shadow: 0 6px 18px -10px rgba(95, 72, 26, 0.35);
   transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
 }
 .btn-gold:hover:not(:disabled) {
-  background: linear-gradient(135deg, #ffd84f 0%, #f7c428 45%, #f0b815 100%);
-  box-shadow: 0 12px 28px -10px rgba(185, 138, 47, 0.75);
+  background: linear-gradient(135deg, #dfc896 0%, #cbb071 100%);
+  box-shadow: 0 10px 24px -12px rgba(95, 72, 26, 0.45);
 }
 .btn-gold:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
 
+/* Deep espresso primary button — classic luxury-business primary CTA */
 .btn-obsidian {
-  background: linear-gradient(135deg, #c99838 0%, #b98a2f 55%, #9e7020 100%);
+  background: linear-gradient(135deg, #2e261b 0%, #1f1a12 100%);
   color: #ffffff;
-  border: 1px solid rgba(146, 102, 24, 0.35);
-  box-shadow: 0 8px 20px -10px rgba(185, 138, 47, 0.55);
-  transition: filter 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+  border: 1px solid rgba(32, 26, 18, 0.85);
+  box-shadow: 0 8px 20px -12px rgba(32, 26, 18, 0.45);
+  transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
 }
 .btn-obsidian:hover:not(:disabled) {
-  filter: brightness(1.06);
-  box-shadow: 0 12px 26px -10px rgba(185, 138, 47, 0.7);
+  background: linear-gradient(135deg, #3b3123 0%, #2a2218 100%);
+  box-shadow: 0 12px 26px -12px rgba(32, 26, 18, 0.5);
 }
 .btn-obsidian:disabled {
   opacity: 0.5;
@@ -93,11 +85,11 @@ body {
 }
 
 .gold-card-shadow {
-  box-shadow: 0 18px 46px -22px rgba(185, 138, 47, 0.32), 0 2px 8px -4px rgba(28, 22, 13, 0.06);
+  box-shadow: 0 16px 38px -24px rgba(65, 50, 24, 0.2), 0 2px 8px -4px rgba(32, 26, 18, 0.04);
 }
 
 .gold-text-gradient {
-  background: linear-gradient(100deg, #b98a2f 0%, #d4a53c 45%, #f7bf17 100%);
+  background: linear-gradient(100deg, #7e5e20 0%, #9c7a35 55%, #7e5e20 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

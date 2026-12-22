@@ -32,7 +32,7 @@ describe('Checkout, stock atomicity, settings fees & bank-transfer verification'
   });
 
   it('computes prices and zone delivery fees server-side (ignoring client price/total spoofing)', async () => {
-    const prod = await app.createProduct({ variants: [{ size: '50ml', priceNgn: 40000, stock: 10 }], defaultSize: '50ml' });
+    const prod = await app.createProduct({ variants: [{ size: '50ml', priceNgn: 20000, stock: 10 }], defaultSize: '50ml' });
     const body = app.checkoutBody(
       [{ productId: prod.id, size: '50ml', quantity: 2, priceNgn: 1, lineTotalNgn: 2 }],
       {
@@ -46,9 +46,9 @@ describe('Checkout, stock atomicity, settings fees & bank-transfer verification'
     const r = await app.request('POST', '/api/checkout', body);
     assert.equal(r.status, 201);
     const j = await r.json();
-    assert.equal(j.order.subtotalNgn, 80000, 'Subtotal uses DB variant price');
+    assert.equal(j.order.subtotalNgn, 40000, 'Subtotal uses DB variant price (below ₦120,000 free-delivery threshold)');
     assert.equal(j.order.deliveryFeeNgn, 4500, 'Delivery fee uses settings lagos zone (4500)');
-    assert.equal(j.order.totalNgn, 84500, 'Total = server subtotal + server delivery fee');
+    assert.equal(j.order.totalNgn, 44500, 'Total = server subtotal + server delivery fee');
     assert.ok(j.whatsappUrl && j.whatsappUrl.startsWith('https://wa.me/2349066197997?text='), 'WhatsApp URL points to configured WhatsApp number');
     assert.ok(j.checkoutToken, 'Returns checkout token for guest tracking');
     assert.equal(await app.getVariantStock(prod.id, '50ml'), 8, 'Stock decremented atomically on placement');

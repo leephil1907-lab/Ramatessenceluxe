@@ -101,6 +101,10 @@ export interface PublicConfig {
   };
   returnPolicy: string;
   reviewsGallery: string[];
+  tracking: {
+    metaPixelId: string;
+    gaMeasurementId: string;
+  };
   seo: {
     title: string;
     description: string;
@@ -323,6 +327,7 @@ export interface SettingsSections {
   returnPolicy: string;
   reviewsGallery: string[];
   seo: { title: string; description: string };
+  tracking: { metaPixelId: string; gaMeasurementId: string };
 }
 
 export interface AdminSettingsResponse {

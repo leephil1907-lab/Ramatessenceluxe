@@ -7,6 +7,7 @@ import { usePageMeta, useStore } from '../lib/store';
 import { Stars } from '../components/Stars';
 import { WhatsAppGallery } from '../components/WhatsAppGallery';
 import { CacBadge } from '../components/CacBadge';
+import { SelectDropdown } from '../components/SelectDropdown';
 
 interface ReviewsApiResponse {
   reviews: Review[];
@@ -171,13 +172,19 @@ export const ReviewsPage: React.FC = () => {
               <form onSubmit={submitReview} className="mt-6 border border-gold-soft/60 bg-cream p-6 sm:p-8">
                 <h2 className="font-editorial text-2xl font-bold text-ink">Share Your Ramat Essence Luxe Experience</h2>
                 <div className="mt-5 grid gap-4 sm:grid-cols-2">
-                  <label className="block text-xs font-semibold text-ink">
-                    Which fragrance is your review about?
-                    <select value={form.productId} onChange={(e) => setForm({ ...form, productId: e.target.value })} className="mt-1.5 w-full border border-[#dfd5c3] bg-white px-3.5 py-3 text-sm font-normal outline-none focus:border-gold">
-                      <option value="">General Ramat Essence Luxe shopping experience</option>
-                      {products.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
-                    </select>
-                  </label>
+                  <div className="block text-xs font-semibold text-ink">
+                    <span className="block">Which fragrance is your review about?</span>
+                    <SelectDropdown
+                      variant="field"
+                      ariaLabel="Fragrance for review"
+                      value={form.productId}
+                      onChange={(v) => setForm({ ...form, productId: v })}
+                      options={[
+                        { value: '', label: 'General Ramat Essence Luxe shopping experience' },
+                        ...products.map((p) => ({ value: p.id, label: p.name })),
+                      ]}
+                    />
+                  </div>
                   <label className="block text-xs font-semibold text-ink">
                     Your Rating
                     <div className="mt-2 flex items-center gap-1">

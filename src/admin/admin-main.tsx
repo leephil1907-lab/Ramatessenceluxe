@@ -293,7 +293,7 @@ const AdminApp: React.FC = () => {
       <div className="border-t border-[#f2e7cf] bg-[#fffdf8] p-4">
         <p className="truncate px-1 pb-2 text-[11px] text-stone-400">{adminEmail}</p>
         <div className="flex gap-2">
-          <a href="/" className="flex-1 rounded-lg bg-[#f7bf17] px-3 py-2 text-center text-xs font-bold text-ink hover:bg-[#f0b412]">
+          <a href="/" className="flex-1 rounded-lg bg-[#d3b677] px-3 py-2 text-center text-xs font-bold text-ink hover:bg-[#c4a15d]">
             View Store
           </a>
           <button
@@ -336,7 +336,7 @@ const AdminApp: React.FC = () => {
             <span className="hidden items-center gap-1.5 font-semibold text-emerald-700 sm:flex">
               <span className="h-2 w-2 rounded-full bg-emerald-500" /> Database Live
             </span>
-            <a href="/" className="rounded-full bg-[#f7bf17] px-3 py-1.5 text-[11px] font-bold text-ink shadow-sm transition hover:bg-[#efb20c] sm:px-4 sm:py-2">
+            <a href="/" className="rounded-full bg-[#d3b677] px-3 py-1.5 text-[11px] font-bold text-ink shadow-sm transition hover:bg-[#c4a15d] sm:px-4 sm:py-2">
               View Storefront →
             </a>
           </div>

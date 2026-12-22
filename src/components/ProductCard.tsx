@@ -18,7 +18,7 @@ export const ProductCard: React.FC<{ product: Product; compact?: boolean }> = ({
 
   const saved = wishlist.includes(product.id);
   const label = product.badge || (product.bestseller ? 'Bestseller' : product.newArrival ? 'New Arrival' : product.featured ? 'Featured' : '');
-  const sizeTag = product.sizeMl ? `${product.sizeMl}ml` : product.defaultSize;
+  const sizeTag = product.defaultSize || (product.sizeMl ? `${product.sizeMl}ml` : '');
 
   return (
     <motion.article
@@ -26,9 +26,9 @@ export const ProductCard: React.FC<{ product: Product; compact?: boolean }> = ({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-30px' }}
       transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-      className="group flex flex-col overflow-hidden rounded-2xl border border-[#efe5d0] bg-white transition duration-300 hover:-translate-y-1 hover:border-gold/60 hover:shadow-[0_22px_46px_-20px_rgba(185,138,47,0.38)]"
+      className="group flex flex-col overflow-hidden rounded-xl sm:rounded-2xl border border-[#ebe3d2] bg-white transition duration-300 hover:-translate-y-0.5 hover:border-gold/50 hover:shadow-[0_18px_38px_-22px_rgba(45,34,16,0.25)]"
     >
-      <div className="relative aspect-[4/5] overflow-hidden bg-cream">
+      <div className="relative aspect-[5/4] sm:aspect-[4/5] overflow-hidden bg-[#f7f4ee]">
         <Link to={`/product/${encodeURIComponent(product.slug)}`} className="block h-full w-full" aria-label={product.name}>
           <img
             src={imgSrc}
@@ -39,7 +39,7 @@ export const ProductCard: React.FC<{ product: Product; compact?: boolean }> = ({
           />
         </Link>
         {label && (
-          <span className="pointer-events-none absolute top-2.5 left-2.5 max-w-[72%] truncate rounded-full border border-[#ecd59d] bg-[#fff9e8]/95 px-2.5 py-1 text-[9.5px] font-bold tracking-wide text-[#855c15] shadow-sm sm:top-3 sm:left-3 sm:text-[11px]">
+          <span className="pointer-events-none absolute top-2.5 left-2.5 max-w-[72%] truncate rounded-full border border-[#e6dcc8] bg-white/95 px-2.5 py-1 text-[9.5px] font-semibold tracking-wide text-gold shadow-sm sm:top-3 sm:left-3 sm:text-[11px]">
             {label}
           </span>
         )}
@@ -63,18 +63,18 @@ export const ProductCard: React.FC<{ product: Product; compact?: boolean }> = ({
           </Link>
         </div>
         {product.stock <= 0 && (
-          <div className="absolute inset-x-0 bottom-0 bg-[#f7bf17]/95 py-1.5 text-center text-[10px] font-bold uppercase tracking-[0.2em] text-ink">
+          <div className="absolute inset-x-0 bottom-0 bg-[#2b241a]/90 py-1.5 text-center text-[10px] font-bold uppercase tracking-[0.2em] text-white">
             Sold Out
           </div>
         )}
       </div>
 
-      <div className="flex flex-1 flex-col p-3 sm:p-5">
+      <div className="flex flex-1 flex-col p-2.5 sm:p-4">
         <p className="truncate text-[9.5px] font-bold uppercase tracking-[0.16em] text-gold sm:text-[10.5px]">
           {product.category || product.scentFamily}
         </p>
 
-        <h3 className="mt-1.5 font-editorial text-[17px] font-bold leading-[1.15] text-ink sm:text-[23px]">
+        <h3 className="mt-1.5 font-editorial text-[15.5px] font-bold leading-[1.15] text-ink sm:text-[23px]">
           <Link to={`/product/${encodeURIComponent(product.slug)}`} className="line-clamp-2 transition-colors hover:text-gold">
             {product.name}
           </Link>
@@ -84,7 +84,7 @@ export const ProductCard: React.FC<{ product: Product; compact?: boolean }> = ({
 
         <div className="mt-auto pt-3 sm:pt-4">
           <div className="flex flex-wrap items-center justify-between gap-1">
-            <span className="rounded-md bg-cream px-2 py-0.5 text-[10px] font-semibold text-stone-600 ring-1 ring-[#efe5d0]">{sizeTag}</span>
+            <span className="max-w-full truncate rounded-md bg-cream px-2 py-0.5 text-[10px] font-semibold text-stone-600 ring-1 ring-[#efe5d0]">{sizeTag}</span>
             {product.reviewsCount > 0 && product.rating ? (
               <span className="flex shrink-0 items-center gap-1 text-[10px] text-stone-600">
                 <Stars rating={product.rating} size={10} /> {product.rating.toFixed(1)}
@@ -92,19 +92,17 @@ export const ProductCard: React.FC<{ product: Product; compact?: boolean }> = ({
             ) : null}
           </div>
 
-          <div className="mt-2.5 flex items-center justify-between gap-2">
-            <div className="min-w-0 text-[15px] font-extrabold tracking-tight text-ink sm:text-lg">{formatNgn(product.priceNgn)}</div>
-            <button
-              type="button"
-              disabled={product.stock <= 0 || !product.defaultVariant || product.defaultVariant.stock <= 0}
-              onClick={() => addToCart(product.id, product.defaultSize, 1)}
-              aria-label={`Add ${product.name} to bag`}
-              className="btn-gold inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-wider sm:px-3.5 sm:py-2 sm:text-[11px]"
-            >
-              <ShoppingBag size={12} />
-              <span>{product.stock <= 0 ? 'Sold' : 'Add'}</span>
-            </button>
-          </div>
+          <div className="mt-2.5 text-[16px] font-extrabold tracking-tight text-ink sm:text-xl">{formatNgn(product.priceNgn)}</div>
+          <button
+            type="button"
+            disabled={product.stock <= 0 || !product.defaultVariant || product.defaultVariant.stock <= 0}
+            onClick={() => addToCart(product.id, product.defaultSize, 1)}
+            aria-label={`Add ${product.name} to cart`}
+            className="btn-obsidian mt-2 flex w-full items-center justify-center gap-1.5 rounded-full px-2 py-2 text-[11px] font-semibold sm:py-2.5 sm:text-xs"
+          >
+            <ShoppingBag size={12} className="shrink-0 sm:h-3.5 sm:w-3.5" />
+            <span>{product.stock <= 0 ? 'Sold out' : 'Add to cart'}</span>
+          </button>
         </div>
       </div>
     </motion.article>

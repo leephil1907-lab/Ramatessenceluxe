@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, Minus, Plus, ShieldCheck, ShoppingBag, Trash2, X } from 'lucide-react';
 import { Link, navigate, waLink } from '../lib/router';
 import { useStore } from '../lib/store';
 import { formatNgn } from '../lib/api';
 import { computeDeliveryFee } from '../lib/pricing';
+import { SelectDropdown } from './SelectDropdown';
 
 export const CartDrawer: React.FC = () => {
   const { cartOpen, setCartOpen, resolvedCart, cartCount, cartSubtotal, updateCartQty, removeFromCart, config } = useStore();
@@ -25,8 +27,6 @@ export const CartDrawer: React.FC = () => {
     };
   }, [cartOpen, setCartOpen]);
 
-  if (!cartOpen) return null;
-
   const selectedZone = zones.find((z) => z.id === zoneId) || zones[0];
   const freeThreshold = config.delivery?.freeShippingThresholdNgn || 0;
   const fee = computeDeliveryFee(cartSubtotal, selectedZone, freeThreshold);
@@ -38,10 +38,25 @@ export const CartDrawer: React.FC = () => {
     : '';
 
   return (
-    <div className="fixed inset-0 z-[105]" role="dialog" aria-modal="true" aria-label="Shopping bag">
-      <div className="absolute inset-0 bg-black/50 backdrop-blur-[2px]" onClick={() => setCartOpen(false)} />
-      <aside className="absolute inset-y-0 right-0 flex w-full max-w-[430px] flex-col bg-paper shadow-2xl">
-        <div className="flex items-center justify-between border-b border-[#f0dfae] bg-gradient-to-r from-[#fff2c2] to-white px-6 py-5 text-ink">
+    <AnimatePresence>
+      {cartOpen && (
+        <div className="fixed inset-0 z-[105]" role="dialog" aria-modal="true" aria-label="Shopping bag">
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="absolute inset-0 bg-[#241d14]/35 backdrop-blur-[1px]"
+            onClick={() => setCartOpen(false)}
+          />
+          <motion.aside
+            initial={{ x: '100%' }}
+            animate={{ x: 0 }}
+            exit={{ x: '100%' }}
+            transition={{ type: 'spring', damping: 32, stiffness: 330 }}
+            className="absolute inset-y-0 right-0 flex w-full max-w-[430px] flex-col bg-paper shadow-2xl"
+          >
+        <div className="flex items-center justify-between border-b border-[#ebe3d2] bg-[#faf7f1] px-6 py-5 text-ink">
           <div className="flex items-center gap-2.5">
             <ShoppingBag size={18} className="text-gold" />
             <h2 className="font-editorial text-2xl font-semibold">Your Shopping Bag</h2>
@@ -144,18 +159,22 @@ export const CartDrawer: React.FC = () => {
 
             <div className="border-t border-sand bg-white px-6 py-5">
               {zones.length > 0 ? (
-                <label className="block text-xs font-semibold text-stone-600">
-                  Delivery zone preview
-                  <select
+                <div>
+                  <span className="block text-xs font-semibold text-stone-600">Delivery zone preview</span>
+                  <SelectDropdown
+                    variant="field"
+                    ariaLabel="Delivery zone preview"
                     value={selectedZone?.id || ''}
-                    onChange={(e) => setZoneId(e.target.value)}
-                    className="mt-1.5 w-full border border-[#dfd5c3] bg-paper px-3 py-2.5 text-xs font-medium text-ink outline-none focus:border-gold"
-                  >
-                    {zones.map((z) => (
-                      <option key={z.id} value={z.id}>{z.name} — {computeDeliveryFee(cartSubtotal, z, freeThreshold) === 0 ? 'Free' : formatNgn(z.feeNgn)}</option>
-                    ))}
-                  </select>
-                </label>
+                    onChange={setZoneId}
+                    options={zones.map((z) => ({
+                      value: z.id,
+                      label: `${z.name} — ${computeDeliveryFee(cartSubtotal, z, freeThreshold) === 0 ? 'Free' : formatNgn(z.feeNgn)}${z.eta ? ` (${z.eta})` : ''}`,
+                    }))}
+                  />
+                  {selectedZone?.eta && (
+                    <p className="mt-2 text-[11px] font-semibold text-stone-700">Usual delivery time: {selectedZone.eta}</p>
+                  )}
+                </div>
               ) : (
                 <p className="text-xs text-stone-500">{config.delivery?.note || 'Delivery fee is confirmed based on your location.'}</p>
               )}
@@ -166,7 +185,7 @@ export const CartDrawer: React.FC = () => {
                 </div>
                 {zones.length > 0 && (
                   <div className="flex justify-between text-stone-600">
-                    <span>Delivery estimate</span><span className="font-semibold text-ink">{fee === 0 ? 'Free' : formatNgn(fee)}</span>
+                    <span>Delivery {selectedZone ? `(${selectedZone.name})` : 'estimate'}</span><span className="font-semibold text-ink">{fee === 0 ? 'Free' : formatNgn(fee)}</span>
                   </div>
                 )}
                 <div className="flex justify-between border-t border-sand pt-3 text-base font-bold text-ink">
@@ -177,7 +196,7 @@ export const CartDrawer: React.FC = () => {
               <button
                 type="button"
                 onClick={() => { setCartOpen(false); navigate('/checkout'); }}
-                className="btn-gold mt-4 flex w-full items-center justify-center gap-2 py-4 text-xs font-bold uppercase tracking-widest"
+                className="btn-obsidian mt-4 flex w-full items-center justify-center gap-2 rounded-full py-4 text-xs font-bold uppercase tracking-widest"
               >
                 Proceed to Checkout <ArrowRight size={15} />
               </button>
@@ -193,13 +212,20 @@ export const CartDrawer: React.FC = () => {
                 </a>
               )}
 
+              {zones.length > 0 && (
+                <p className="mt-2.5 text-center text-[10px] leading-relaxed text-stone-500">
+                  {zones.map((z) => `${z.name}: ${computeDeliveryFee(cartSubtotal, z, freeThreshold) === 0 ? 'Free' : formatNgn(z.feeNgn)}${z.eta ? ` · ${z.eta}` : ''}`).join('  |  ')}
+                </p>
+              )}
               <p className="mt-3 flex items-center justify-center gap-1.5 text-[11px] text-stone-500">
                 <ShieldCheck size={13} className="text-gold" /> Guest checkout available · Prices in NGN (₦)
               </p>
             </div>
           </>
         )}
-      </aside>
-    </div>
+          </motion.aside>
+        </div>
+      )}
+    </AnimatePresence>
   );
 };

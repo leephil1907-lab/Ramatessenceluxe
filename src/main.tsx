@@ -1,10 +1,12 @@
 import React, { useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
 import { MessageCircle } from 'lucide-react';
+import { MotionConfig, motion } from 'framer-motion';
 import './fonts';
 import './index.css';
 
 import { StoreProvider, useStore } from './lib/store';
+import { syncTrackingIds, trackPageView } from './lib/analytics';
 import { Redirect, useRouteLocation, waLink } from './lib/router';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
@@ -30,6 +32,19 @@ const AppRoutes: React.FC = () => {
   const { config } = useStore();
 
   useEffect(() => {
+    syncTrackingIds(config.tracking);
+  }, [config.tracking?.metaPixelId, config.tracking?.gaMeasurementId]);
+
+  useEffect(() => {
+    if (loc.pathname.startsWith('/admin')) return;
+    if (!config.tracking?.metaPixelId && !config.tracking?.gaMeasurementId) return;
+    const t = setTimeout(() => {
+      trackPageView(`${loc.pathname}${loc.search}`);
+    }, 100);
+    return () => clearTimeout(t);
+  }, [loc.pathname, loc.search, config.tracking?.metaPixelId, config.tracking?.gaMeasurementId]);
+
+  useEffect(() => {
     if (loc.hash) {
       const el = document.getElementById(loc.hash.replace('#', ''));
       if (el) {
@@ -38,7 +53,7 @@ const AppRoutes: React.FC = () => {
       }
     }
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
-  }, [loc.pathname]);
+  }, [loc.pathname, loc.hash]);
 
   const cleanPath = loc.pathname !== '/' && loc.pathname.endsWith('/') ? loc.pathname.slice(0, -1) : loc.pathname;
   const params = new URLSearchParams(loc.search);
@@ -73,20 +88,38 @@ const AppRoutes: React.FC = () => {
 
   return (
     <div className="flex min-h-screen flex-col bg-paper text-ink">
+      {/* Subtle champagne-gold route change sweep */}
+      <motion.div
+        key={`bar-${loc.pathname}`}
+        aria-hidden="true"
+        initial={{ scaleX: 0, opacity: 0.85 }}
+        animate={{ scaleX: 1, opacity: 0 }}
+        transition={{ duration: 0.55, ease: 'easeOut' }}
+        className="pointer-events-none fixed inset-x-0 top-0 z-[300] h-[2px] origin-left bg-[#b3924d]"
+      />
       <Header />
-      <main className="flex-1">{page}</main>
+      <main className="min-w-0 flex-1">
+        <motion.div
+          key={loc.pathname}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+        >
+          {page}
+        </motion.div>
+      </main>
       <Footer />
       <CartDrawer />
       {config.contact.whatsappDigits && (
         <a
-          href={waLink(config.contact.whatsappDigits, 'Hello Ramat Essence Luxe, I have a question.')}
+          href={waLink(config.contact.whatsappDigits, 'Hello Ramat Essence Luxe, I have a question about perfume oils.')}
           target="_blank"
           rel="noreferrer"
           aria-label="Chat with Ramat Essence Luxe on WhatsApp"
-          className="fixed right-4 bottom-5 z-40 inline-flex items-center gap-2 rounded-full bg-[#25d366] px-4 py-3 text-xs font-bold text-white shadow-lg transition hover:scale-[1.03] hover:bg-[#1ebe5d] sm:right-6 sm:px-5 sm:py-3.5"
+          className="fixed right-4 bottom-5 z-40 inline-flex items-center gap-2 rounded-full bg-[#1da86a] px-4 py-3 text-xs font-bold text-white shadow-lg transition hover:scale-[1.03] hover:bg-[#178c59] sm:right-6 sm:px-5 sm:py-3.5"
         >
           <MessageCircle size={17} />
-          <span className="hidden sm:inline">Chat with Concierge</span>
+          <span className="hidden sm:inline">Chat on WhatsApp</span>
         </a>
       )}
     </div>
@@ -96,8 +129,10 @@ const AppRoutes: React.FC = () => {
 const rootEl = document.getElementById('root');
 if (rootEl) {
   createRoot(rootEl).render(
-    <StoreProvider>
-      <AppRoutes />
-    </StoreProvider>
+    <MotionConfig reducedMotion="user">
+      <StoreProvider>
+        <AppRoutes />
+      </StoreProvider>
+    </MotionConfig>
   );
 }

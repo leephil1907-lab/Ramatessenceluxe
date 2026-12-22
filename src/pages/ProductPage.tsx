@@ -10,6 +10,7 @@ import { Stars } from '../components/Stars';
 import { ProductCard } from '../components/ProductCard';
 import { NotFoundPage } from './NotFoundPage';
 import { CacBadge } from '../components/CacBadge';
+import { trackViewContent } from '../lib/analytics';
 
 const PLACEHOLDER = '/assets/brand/placeholder-1000x1250.svg';
 
@@ -59,7 +60,9 @@ export const ProductPage: React.FC<{ slug: string }> = ({ slug }) => {
         if (cancelled) return;
         setProduct(p);
         const defVariant = p.variants.find((v) => v.size === p.defaultSize && v.stock > 0) || p.variants.find((v) => v.stock > 0) || p.defaultVariant || p.variants[0];
-        setSelectedSize(defVariant ? defVariant.size : '');
+        const preSizeRaw = new URLSearchParams(window.location.search).get('size') || '';
+        const preVariant = preSizeRaw ? p.variants.find((v) => v.size.toLowerCase() === preSizeRaw.trim().toLowerCase()) : undefined;
+        setSelectedSize(preVariant ? preVariant.size : defVariant ? defVariant.size : '');
         setQty(1);
         setActiveImage((p.gallery && p.gallery[0]) || p.imageUrl || PLACEHOLDER);
         loadReviews(p.slug);
@@ -74,6 +77,14 @@ export const ProductPage: React.FC<{ slug: string }> = ({ slug }) => {
       });
     return () => { cancelled = true; };
   }, [slug, loadReviews]);
+
+  useEffect(() => {
+    if (product && product.slug === slug) {
+      trackViewContent({ id: product.id, name: product.name, category: product.category, priceNgn: selectedVariant?.priceNgn || product.priceNgn });
+    }
+    // Fire once per product view (not on every size toggle).
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [product?.id, slug]);
 
   usePageMeta(
     product ? `${product.name} — Ramat Essence Luxe` : 'Fragrance — Ramat Essence Luxe',
@@ -171,7 +182,7 @@ export const ProductPage: React.FC<{ slug: string }> = ({ slug }) => {
       <div className="mt-7 grid items-start gap-10 lg:grid-cols-12 lg:gap-14">
         {/* Image gallery */}
         <div className="lg:col-span-6">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-[#efe4cd] bg-cream shadow-sm">
+          <div className="relative mx-auto aspect-square w-full max-w-[320px] sm:max-w-[440px] lg:max-w-none overflow-hidden rounded-2xl sm:rounded-3xl border border-[#e9dfca] bg-[#faf7f1] shadow-sm">
             <img
               src={mainImgErr ? PLACEHOLDER : (activeImage || product.imageUrl || PLACEHOLDER)}
               alt={product.name}
@@ -179,7 +190,7 @@ export const ProductPage: React.FC<{ slug: string }> = ({ slug }) => {
               className="h-full w-full object-cover"
             />
             {(product.badge || product.bestseller) && (
-              <span className="absolute top-4 left-4 rounded-full border border-[#ead294] bg-[#fff9e8]/95 px-3 py-1.5 text-xs font-bold tracking-wide text-[#865d16] shadow-sm">
+              <span className="absolute top-4 left-4 rounded-full border border-[#e6dcc8] bg-white/95 px-3 py-1.5 text-xs font-semibold tracking-wide text-gold shadow-sm">
                 {product.badge || 'Bestseller'}
               </span>
             )}
@@ -191,7 +202,7 @@ export const ProductPage: React.FC<{ slug: string }> = ({ slug }) => {
                   key={`${img}-${i}`}
                   type="button"
                   onClick={() => { setActiveImage(img); setMainImgErr(false); }}
-                  className={`aspect-[4/5] overflow-hidden border-2 transition ${activeImage === img ? 'border-gold' : 'border-transparent opacity-75 hover:opacity-100'}`}
+                  className={`aspect-square overflow-hidden border-2 rounded-lg transition ${activeImage === img ? 'border-gold' : 'border-transparent opacity-75 hover:opacity-100'}`}
                 >
                   <img src={img} alt={`${product.name} view ${i + 1}`} className="h-full w-full object-cover" />
                 </button>
@@ -284,14 +295,14 @@ export const ProductPage: React.FC<{ slug: string }> = ({ slug }) => {
                     disabled={soldOut}
                     className={`flex flex-col items-start border px-4 py-3 text-left transition ${
                       active
-                        ? 'border-gold bg-[#f7bf17] text-ink shadow-sm'
+                        ? 'border-ink bg-ink text-white shadow-sm'
                         : soldOut
                           ? 'cursor-not-allowed border-sand bg-stone-50 text-stone-300'
                           : 'border-[#dfd5c3] bg-paper text-ink hover:border-gold'
                     }`}
                   >
                     <span className="text-xs font-bold">{v.size}</span>
-                    <span className={`mt-0.5 text-[11px] ${active ? 'text-ink' : soldOut ? 'text-stone-300' : 'text-stone-500'}`}>
+                    <span className={`mt-0.5 text-[11px] ${active ? 'text-white/85' : soldOut ? 'text-stone-300' : 'text-stone-500'}`}>
                       {soldOut ? 'Sold out' : formatNgn(v.priceNgn)}
                     </span>
                   </button>
@@ -342,16 +353,47 @@ export const ProductPage: React.FC<{ slug: string }> = ({ slug }) => {
             </a>
           )}
 
+          {/* Delivery fees & usual delivery times visible BEFORE checkout */}
+          <div className="mt-6 rounded-2xl border border-[#e8dfcd] bg-[#faf7f1] p-4 sm:p-5">
+            <div className="flex items-center gap-2">
+              <Truck size={17} className="shrink-0 text-gold" />
+              <h2 className="font-editorial text-xl font-bold text-ink">Delivery Fees &amp; Usual Times</h2>
+            </div>
+            {config.delivery?.zones && config.delivery.zones.length > 0 ? (
+              <ul className="mt-3 divide-y divide-[#e8decb]">
+                {config.delivery.zones.map((z) => (
+                  <li key={z.id} className="flex items-center justify-between gap-3 py-2 text-xs">
+                    <div className="min-w-0">
+                      <p className="font-semibold text-ink">{z.name}</p>
+                      {z.eta ? <p className="mt-0.5 text-[11px] text-stone-600">Usually {z.eta}</p> : null}
+                    </div>
+                    <span className="shrink-0 font-bold text-ink">{formatNgn(z.feeNgn)}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="mt-2 text-xs text-stone-600">Delivery fee is confirmed by destination zone.</p>
+            )}
+            {config.delivery?.freeShippingThresholdNgn > 0 && (
+              <p className="mt-2.5 text-xs font-semibold text-emerald-800">
+                Free delivery on orders from {formatNgn(config.delivery.freeShippingThresholdNgn)}.
+              </p>
+            )}
+            <p className="mt-1.5 text-[11px] leading-relaxed text-stone-500">
+              Fees and delivery times are shown before checkout and in your shopping bag.
+            </p>
+          </div>
+
           <div className="mt-7 grid grid-cols-1 gap-4 border-t border-sand pt-6 text-xs text-stone-600 sm:grid-cols-3">
             <div className="flex items-start gap-2.5">
               <Truck size={16} className="mt-0.5 shrink-0 text-gold" />
-              <span>Delivery fees by destination zone — visible at checkout before you pay.</span>
+              <span>Delivery to states across Nigeria — fees &amp; usual times above.</span>
             </div>
             <div className="flex items-start gap-2.5">
               <ShieldCheck size={16} className="mt-0.5 shrink-0 text-gold" />
               <span>Guest checkout · Bank transfer, Paystack (when enabled) or WhatsApp.</span>
-            <div className="sm:col-span-3 pt-2"><CacBadge compact tone="cream" /></div>
             </div>
+            <div className="pt-1 sm:col-span-3"><CacBadge compact tone="cream" /></div>
             <div className="flex items-start gap-2.5">
               <RotateCcw size={16} className="mt-0.5 shrink-0 text-gold" />
               <span><Link to="/delivery-returns" className="underline underline-offset-2 hover:text-gold">View delivery &amp; return policy</Link></span>

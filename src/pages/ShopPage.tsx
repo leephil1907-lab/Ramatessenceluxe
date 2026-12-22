@@ -3,7 +3,9 @@ import { Heart, Search, SlidersHorizontal, X } from 'lucide-react';
 import { Link, useRouteLocation } from '../lib/router';
 import { usePageMeta, useStore } from '../lib/store';
 import { ProductCard } from '../components/ProductCard';
+import { SelectDropdown } from '../components/SelectDropdown';
 import { ProductGridSkeleton } from '../components/Skeletons';
+import { SCENT_MOOD_LIST, SCENT_MOODS, normalizeMoodParam, type ScentMoodKey } from '../lib/scentFinder';
 
 function readFiltersFromSearch(search: string) {
   const sp = new URLSearchParams(search);
@@ -14,6 +16,7 @@ function readFiltersFromSearch(search: string) {
     search: sp.get('search') || sp.get('q') || '',
     saved: sp.get('saved') === '1',
     sort: sp.get('sort') || 'featured',
+    mood: normalizeMoodParam(sp.get('mood')),
   };
 }
 
@@ -28,8 +31,9 @@ export const ShopPage: React.FC = () => {
   const [search, setSearch] = useState(initial.search);
   const [savedOnly, setSavedOnly] = useState(initial.saved);
   const [sort, setSort] = useState(initial.sort);
+  const [mood, setMood] = useState<ScentMoodKey | ''>(initial.mood);
 
-  usePageMeta('Shop Luxury Fragrances & Perfume Oils — Ramat Essence Luxe', 'Browse Ramat Essence Luxe eau de parfums, concentrated perfume oils and discovery gift sets — priced in Naira with nationwide delivery.');
+  usePageMeta('Shop Perfume Oils & Fragrances — Ramat Essence Luxe', 'Ramat Essence Luxe perfume oils, retail and wholesale. Order on WhatsApp for delivery in Nigeria.');
 
   // Sync filters when user clicks category links while already on /shop (URL search string changes).
   useEffect(() => {
@@ -40,6 +44,7 @@ export const ShopPage: React.FC = () => {
     setSearch(f.search);
     setSavedOnly(f.saved);
     setSort(f.sort);
+    setMood(f.mood);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [loc.search]);
 
@@ -52,9 +57,10 @@ export const ShopPage: React.FC = () => {
     if (search.trim()) sp.set('search', search.trim());
     if (savedOnly) sp.set('saved', '1');
     if (sort !== 'featured') sp.set('sort', sort);
+    if (mood) sp.set('mood', mood);
     const qs = sp.toString();
     window.history.replaceState({}, '', qs ? `/shop?${qs}` : '/shop');
-  }, [category, family, gender, search, savedOnly, sort]);
+  }, [category, family, gender, search, savedOnly, sort, mood]);
 
   const categories = useMemo(() => {
     const preferred = ['Eau de Parfum', 'Perfume Oils', 'Discovery Sets'];
@@ -70,7 +76,9 @@ export const ShopPage: React.FC = () => {
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
+    const moodCfg = mood ? SCENT_MOODS[mood] : null;
     const out = products.filter((p) => {
+      if (moodCfg && !moodCfg.slugs.includes(p.slug)) return false;
       if (savedOnly && !wishlist.includes(p.id)) return false;
       if (category !== 'All' && p.category !== category) return false;
       if (family !== 'All' && p.scentFamily !== family) return false;
@@ -83,6 +91,9 @@ export const ShopPage: React.FC = () => {
     });
 
     return [...out].sort((a, b) => {
+      if (moodCfg && !q && sort === 'featured') {
+        return moodCfg.slugs.indexOf(a.slug) - moodCfg.slugs.indexOf(b.slug);
+      }
       if (sort === 'price-asc') return a.priceNgn - b.priceNgn;
       if (sort === 'price-desc') return b.priceNgn - a.priceNgn;
       if (sort === 'name') return a.name.localeCompare(b.name);
@@ -90,7 +101,7 @@ export const ShopPage: React.FC = () => {
       // featured default
       return Number(b.featured) - Number(a.featured) || Number(b.bestseller) - Number(a.bestseller);
     });
-  }, [products, category, family, gender, search, savedOnly, sort, wishlist]);
+  }, [products, category, family, gender, search, savedOnly, sort, wishlist, mood]);
 
   const resetAll = () => {
     setCategory('All');
@@ -99,10 +110,11 @@ export const ShopPage: React.FC = () => {
     setSearch('');
     setSavedOnly(false);
     setSort('featured');
+    setMood('');
   };
 
   return (
-    <div className="bg-gradient-to-b from-[#fffaf0] via-white to-white pb-16">
+    <div className="bg-gradient-to-b from-[#faf7f0] via-white to-white pb-16">
       <div className="mx-auto max-w-[1360px] px-4 pt-6 sm:px-8 sm:pt-10 lg:px-10">
       <div className="text-xs text-stone-500">
         <Link to="/" className="hover:text-gold">Home</Link>
@@ -113,15 +125,15 @@ export const ShopPage: React.FC = () => {
       <div className="mt-5 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
         <div className="max-w-2xl">
           <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-gold">
-            {savedOnly ? 'YOUR SAVED SCENTS' : 'RAMAT ESSENCE LUXE COLLECTION'} · {productsLoading ? '...' : `${filtered.length} ${filtered.length === 1 ? 'Item' : 'Items'}`}
+            {savedOnly ? 'YOUR SAVED SCENTS' : mood && SCENT_MOODS[mood] ? `${SCENT_MOODS[mood].label.toUpperCase()} SCENT FINDER` : 'RAMAT ESSENCE LUXE COLLECTION'} · {productsLoading ? '...' : `${filtered.length} ${filtered.length === 1 ? 'Item' : 'Items'}`}
           </p>
-          <h1 className="mt-2 font-editorial text-[42px] font-bold leading-[1.05] tracking-tight text-ink sm:text-[58px]">
-            {savedOnly ? 'Your Wishlist' : 'Smell Like Luxury'}
+          <h1 className="mt-2 font-editorial text-[34px] font-bold leading-[1.05] sm:text-[52px] tracking-tight text-ink sm:text-[58px]">
+            {savedOnly ? 'Your Wishlist' : mood && SCENT_MOODS[mood] ? `${SCENT_MOODS[mood].label} Perfume Oils` : 'Smell Like Luxury'}
           </h1>
           <p className="mt-3 max-w-xl text-sm leading-relaxed text-stone-600">
             {savedOnly
               ? 'Scents you have bookmarked, ready to explore and order whenever you are.'
-              : 'Single signature bottles, concentrated pure perfume oils and curated discovery sets — clear ml sizes, honest Naira prices and delivery nationwide.'}
+              : 'Concentrated perfume oils, signature scents and discovery sets — clear sizes and honest Naira prices. Order on WhatsApp for delivery in Nigeria.'}
           </p>
         </div>
 
@@ -154,11 +166,11 @@ export const ShopPage: React.FC = () => {
                 type="button"
                 role="tab"
                 aria-selected={active}
-                onClick={() => { setCategory(cat); setSavedOnly(false); }}
+                onClick={() => { setCategory(cat); setSavedOnly(false); setMood(''); }}
                 className={`shrink-0 rounded-full px-3.5 py-2 text-xs font-semibold transition sm:text-sm ${
                   active
-                    ? 'bg-[#f7bf17] text-ink shadow-sm'
-                    : 'bg-cream text-stone-600 hover:bg-[#fff2c9] hover:text-ink'
+                    ? 'bg-ink text-white shadow-sm'
+                    : 'bg-[#f6f2e9] text-stone-700 hover:bg-[#eee6d5] hover:text-ink'
                 }`}
               >
                 {cat}
@@ -169,53 +181,97 @@ export const ShopPage: React.FC = () => {
             <button
               type="button"
               onClick={() => { setSavedOnly(true); setCategory('All'); }}
-              className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold transition sm:text-sm ${savedOnly ? 'bg-amber text-ink' : 'bg-cream text-stone-600 hover:text-ink'}`}
+              className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold transition sm:text-sm ${savedOnly ? 'bg-ink text-white' : 'bg-[#f6f2e9] text-stone-600 hover:text-ink'}`}
             >
               <Heart size={13} className={savedOnly ? 'fill-ink text-ink' : ''} /> Saved ({wishlist.length})
             </button>
           )}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:justify-end">
           <div className="hidden items-center gap-1 text-xs text-stone-500 sm:flex">
             <SlidersHorizontal size={14} />
           </div>
-          <select
+          <SelectDropdown
+            ariaLabel="Filter by scent family"
             value={family}
-            onChange={(e) => setFamily(e.target.value)}
-            aria-label="Filter by scent family"
-            className="max-w-[48%] shrink-0 rounded-full border border-[#e8d6ad] bg-[#fffdf7] px-2.5 py-2 text-[11px] font-semibold text-ink outline-none focus:border-gold sm:max-w-none sm:px-3.5 sm:py-2.5 sm:text-xs"
-          >
-            <option value="All">All Scent Families</option>
-            {families.map((f) => <option key={f} value={f}>{f}</option>)}
-          </select>
-
-          <select
+            onChange={setFamily}
+            className="col-span-2 w-full sm:w-auto sm:min-w-[185px]"
+            options={[{ value: 'All', label: 'All Scent Families' }, ...families.map((f) => ({ value: f, label: f }))]}
+          />
+          <SelectDropdown
+            ariaLabel="Filter by gender"
             value={gender}
-            onChange={(e) => setGender(e.target.value)}
-            aria-label="Filter by gender"
-            className="max-w-[48%] shrink-0 rounded-full border border-[#e8d6ad] bg-[#fffdf7] px-2.5 py-2 text-[11px] font-semibold text-ink outline-none focus:border-gold sm:max-w-none sm:px-3.5 sm:py-2.5 sm:text-xs"
-          >
-            <option value="All">All Styles</option>
-            <option value="Women">For Her</option>
-            <option value="Men">For Him</option>
-            <option value="Unisex">Unisex</option>
-          </select>
-
-          <select
+            onChange={setGender}
+            className="w-full sm:w-auto sm:min-w-[135px]"
+            options={[
+              { value: 'All', label: 'All Styles' },
+              { value: 'Women', label: 'For Her' },
+              { value: 'Men', label: 'For Him' },
+              { value: 'Unisex', label: 'Unisex' },
+            ]}
+          />
+          <SelectDropdown
+            ariaLabel="Sort products"
             value={sort}
-            onChange={(e) => setSort(e.target.value)}
-            aria-label="Sort products"
-            className="max-w-[48%] shrink-0 rounded-full border border-[#e8d6ad] bg-[#fffdf7] px-2.5 py-2 text-[11px] font-semibold text-ink outline-none focus:border-gold sm:max-w-none sm:px-3.5 sm:py-2.5 sm:text-xs"
-          >
-            <option value="featured">Sort: Featured</option>
-            <option value="bestsellers">Sort: Bestsellers</option>
-            <option value="price-asc">Price: Low to High</option>
-            <option value="price-desc">Price: High to Low</option>
-            <option value="name">Name: A to Z</option>
-          </select>
+            onChange={setSort}
+            className="w-full sm:w-auto sm:min-w-[175px]"
+            options={[
+              { value: 'featured', label: 'Sort: Featured' },
+              { value: 'bestsellers', label: 'Sort: Bestsellers' },
+              { value: 'price-asc', label: 'Price: Low to High' },
+              { value: 'price-desc', label: 'Price: High to Low' },
+              { value: 'name', label: 'Name: A to Z' },
+            ]}
+          />
         </div>
       </div>
+
+      {/* Scent Finder mood filter (Sweet / Bold / Soft matching perfume oils) */}
+      {mood && SCENT_MOODS[mood] && (
+        <div className="mt-5 rounded-2xl border border-[#e6d8b9] bg-[#fcfaf4] p-4 sm:p-5">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-gold">Scent Finder</p>
+              <h2 className="mt-1 font-editorial text-2xl font-bold text-ink">Mood: {SCENT_MOODS[mood].label} Oils</h2>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              {SCENT_MOOD_LIST.map((m) => (
+                <button
+                  key={m.key}
+                  type="button"
+                  onClick={() => setMood(m.key)}
+                  aria-pressed={mood === m.key}
+                  className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${mood === m.key ? 'bg-ink text-white' : 'bg-white text-ink ring-1 ring-[#e3d6ba] hover:bg-cream'}`}
+                >
+                  {m.label}
+                </button>
+              ))}
+              <button type="button" onClick={() => setMood('')} className="ml-1 text-xs font-semibold text-stone-600 underline underline-offset-2 hover:text-gold">
+                Show all
+              </button>
+            </div>
+          </div>
+          <p className="mt-2.5 text-xs leading-relaxed text-stone-600 sm:text-sm">{SCENT_MOODS[mood].summary}</p>
+          <p className="mt-1 text-xs text-gold font-medium">{SCENT_MOODS[mood].matchNote}</p>
+          {SCENT_MOODS[mood].variantHighlights.length > 0 && (
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              <span className="text-[11px] font-semibold text-stone-600">Pick scent:</span>
+              {SCENT_MOODS[mood].variantHighlights.flatMap((group) =>
+                group.sizes.map((sz) => (
+                  <Link
+                    key={`${group.slug}-${sz}`}
+                    to={`/product/${encodeURIComponent(group.slug)}?size=${encodeURIComponent(sz)}`}
+                    className="rounded-full border border-[#e3d6ba] bg-white px-3 py-1 text-[11px] font-semibold text-ink transition hover:border-gold hover:bg-[#fbf4e2]"
+                  >
+                    {sz}
+                  </Link>
+                ))
+              )}
+            </div>
+          )}
+        </div>
+      )}
 
       <div className="mt-7">
         {productsLoading ? (

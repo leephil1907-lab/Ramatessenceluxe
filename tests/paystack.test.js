@@ -45,7 +45,7 @@ describe('Paystack gating, amount/currency checks, HMAC webhook & idempotency', 
   });
 
   it('keeps Paystack hidden & rejected until public key AND secret key exist, then initializes server-side amount', async () => {
-    const prod = await app.createProduct({ variants: [{ size: '50ml', priceNgn: 45000, stock: 10 }], defaultSize: '50ml' });
+    const prod = await app.createProduct({ variants: [{ size: '50ml', priceNgn: 20000, stock: 10 }], defaultSize: '50ml' });
 
     // Secret key set via options, but public key still blank -> disabled
     let cfg = await (await app.request('GET', '/api/config')).json();
@@ -70,7 +70,7 @@ describe('Paystack gating, amount/currency checks, HMAC webhook & idempotency', 
     ));
     assert.equal(co.status, 201);
     const j = await co.json();
-    const expectedSubtotal = 2 * 45000;
+    const expectedSubtotal = 2 * 20000; // ₦40,000 — below ₦120,000 free-delivery threshold, so Lagos ₦4,500 applies
     const expectedTotalKobo = (expectedSubtotal + 4500) * 100;
     assert.ok(j.authorizationUrl.startsWith('https://checkout.paystack.com/'));
     assert.equal(lastInitBody.amount, expectedTotalKobo, 'Paystack initialized with server-computed total in kobo, not client value');
@@ -105,7 +105,7 @@ describe('Paystack gating, amount/currency checks, HMAC webhook & idempotency', 
   });
 
   it('verifies webhook HMAC signature, currency & amount before marking paid idempotently', async () => {
-    const prod = await app.createProduct({ variants: [{ size: '50ml', priceNgn: 50000, stock: 6 }], defaultSize: '50ml' });
+    const prod = await app.createProduct({ variants: [{ size: '50ml', priceNgn: 40000, stock: 6 }], defaultSize: '50ml' });
     const co = await app.request('POST', '/api/checkout', app.checkoutBody(
       [{ productId: prod.id, size: '50ml', quantity: 1 }],
       { paymentMethod: 'paystack', deliveryZoneId: 'lagos' }
@@ -118,7 +118,7 @@ describe('Paystack gating, amount/currency checks, HMAC webhook & idempotency', 
       event: 'charge.success',
       data: {
         reference: order.orderNumber,
-        amount: (50000 + 4500) * 100, // subtotal + lagos fee (4500) in kobo
+        amount: (40000 + 4500) * 100, // subtotal + lagos fee (4500) in kobo (₦40,000 is below the ₦120,000 free-delivery threshold)
         currency: 'NGN',
       },
     };

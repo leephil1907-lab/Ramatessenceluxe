@@ -77,9 +77,8 @@ export const ContactPage: React.FC = () => {
               </div>
               <div>
                 <CacBadge tone="cream" />
-                <p className="mt-2 text-xs font-bold text-gold">Reg. No. BN {config.brand.cacRegNumber || '8147467'}</p>
-                <p className="mt-1 text-xs leading-relaxed text-stone-600">
-                  Registered with Nigeria’s Corporate Affairs Commission under RAMAT_ESSENCE-LUXE (since 19 Dec 2024). Click the seal to view details and verify.
+                <p className="mt-2.5 text-xs leading-relaxed text-stone-600">
+                  Registered with Nigeria’s Corporate Affairs Commission (CAC) under RAMAT_ESSENCE-LUXE (since 19 Dec 2024).
                 </p>
               </div>
             </div>
