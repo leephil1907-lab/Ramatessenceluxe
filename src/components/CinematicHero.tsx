@@ -42,6 +42,15 @@ export const CinematicHero: React.FC = () => {
   const [index, setIndex] = useState(0);
   const [direction, setDirection] = useState(1);
   const [paused, setPaused] = useState(false);
+  const [isBelowLg, setIsBelowLg] = useState<boolean>(() => typeof window !== 'undefined' && window.innerWidth < 1024);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 1023px)');
+    const onChange = (e: MediaQueryListEvent) => setIsBelowLg(e.matches);
+    setIsBelowLg(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
 
   useEffect(() => {
     if (index >= slides.length) setIndex(0);
@@ -63,6 +72,7 @@ export const CinematicHero: React.FC = () => {
 
   const safeIndex = index < slides.length ? index : 0;
   const current = slides[safeIndex] || DEFAULT_HERO_SLIDES[0];
+  const slidePosition = (isBelowLg ? (current.mobilePosition || current.position) : (current.position || current.mobilePosition)) || 'center center';
 
   const headline = config.brand.heroTitle && config.brand.heroTitle.trim() ? config.brand.heroTitle : DEFAULT_HEADLINE;
   const isDefaultHeadline = headline.trim() === DEFAULT_HEADLINE;
@@ -76,7 +86,7 @@ export const CinematicHero: React.FC = () => {
 
   return (
     <section className="relative w-full overflow-hidden bg-white">
-      <div className="mx-auto max-w-[1340px] px-4 pt-3.5 pb-4 sm:px-8 sm:pt-8 sm:pb-9 lg:px-10 lg:pt-10 lg:pb-11">
+      <div className="mx-auto max-w-[1340px] px-4 pt-3 pb-3 sm:px-8 sm:pt-8 sm:pb-9 lg:px-10 lg:pt-10 lg:pb-11">
         <div className="flex flex-col lg:grid lg:grid-cols-12 lg:items-center lg:gap-10">
           {/* Copy side — exact supplied copy, compact so phones see bottle in first screen */}
           <motion.div
@@ -141,7 +151,7 @@ export const CinematicHero: React.FC = () => {
               aria-roledescription="carousel"
               className="overflow-hidden rounded-2xl border border-[#e5dac5] bg-white shadow-[0_16px_36px_-24px_rgba(45,34,16,0.24)]"
             >
-              <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#f5f0e6] sm:aspect-[16/9] lg:aspect-[16/10] xl:aspect-[4/3]">
+              <div className="relative h-[190px] w-full overflow-hidden bg-[#f5f0e6] sm:h-[300px] lg:h-auto lg:aspect-[16/10] xl:aspect-[4/3]">
                 <AnimatePresence initial={false} custom={direction}>
                   <motion.div
                     key={`${current.image}-${safeIndex}`}
@@ -156,7 +166,7 @@ export const CinematicHero: React.FC = () => {
                     <img
                       src={current.image}
                       alt={current.caption || 'Ramat Essence Luxe perfume bottle'}
-                      style={{ objectPosition: current.position || current.mobilePosition || 'center center' }}
+                      style={{ objectPosition: slidePosition }}
                       className="h-full w-full object-cover"
                     />
                   </motion.div>
@@ -189,7 +199,7 @@ export const CinematicHero: React.FC = () => {
                 )}
               </div>
 
-              <div className="flex items-center justify-between gap-3 border-t border-[#efe8d9] bg-white px-3.5 py-2 sm:px-5 sm:py-3">
+              <div className="flex items-center justify-between gap-3 border-t border-[#efe8d9] bg-white px-3.5 py-1.5 sm:px-5 sm:py-3">
                 <p className="min-w-0 flex-1 truncate font-editorial text-[14px] font-semibold text-ink sm:text-lg">
                   {current.caption || config.brand.name}
                 </p>

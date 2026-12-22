@@ -182,7 +182,7 @@ export const ProductPage: React.FC<{ slug: string }> = ({ slug }) => {
       <div className="mt-7 grid items-start gap-10 lg:grid-cols-12 lg:gap-14">
         {/* Image gallery */}
         <div className="lg:col-span-6">
-          <div className="relative aspect-square sm:aspect-[4/5] overflow-hidden rounded-2xl sm:rounded-3xl border border-[#e9dfca] bg-[#faf7f1] shadow-sm">
+          <div className="relative mx-auto aspect-square w-full max-w-[320px] sm:max-w-[440px] lg:max-w-none overflow-hidden rounded-2xl sm:rounded-3xl border border-[#e9dfca] bg-[#faf7f1] shadow-sm">
             <img
               src={mainImgErr ? PLACEHOLDER : (activeImage || product.imageUrl || PLACEHOLDER)}
               alt={product.name}

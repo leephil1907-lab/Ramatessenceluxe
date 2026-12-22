@@ -28,7 +28,7 @@ export const ProductCard: React.FC<{ product: Product; compact?: boolean }> = ({
       transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
       className="group flex flex-col overflow-hidden rounded-xl sm:rounded-2xl border border-[#ebe3d2] bg-white transition duration-300 hover:-translate-y-0.5 hover:border-gold/50 hover:shadow-[0_18px_38px_-22px_rgba(45,34,16,0.25)]"
     >
-      <div className="relative aspect-square sm:aspect-[4/5] overflow-hidden bg-[#f7f4ee]">
+      <div className="relative aspect-[5/4] sm:aspect-[4/5] overflow-hidden bg-[#f7f4ee]">
         <Link to={`/product/${encodeURIComponent(product.slug)}`} className="block h-full w-full" aria-label={product.name}>
           <img
             src={imgSrc}

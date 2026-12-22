@@ -14,19 +14,19 @@ export const DEFAULT_HERO_SLIDES: HeroSlide[] = [
     image: '/assets/brand/hero-gold-signature.webp',
     caption: 'House Signature · Gold Medallion Flacon',
     position: 'center center',
-    mobilePosition: 'center center',
+    mobilePosition: 'center 32%',
   },
   {
     image: '/assets/products/velvet-dominion-pure-perfume-oil-30ml.webp',
     caption: 'Velvet Dominion · 30ml Perfume Oil',
     position: 'center center',
-    mobilePosition: 'center center',
+    mobilePosition: 'center 32%',
   },
   {
     image: '/assets/products/oud-inferno-concentrated-oil-20ml.webp',
     caption: 'Oud Inferno · 20ml Perfume Oil',
     position: 'center center',
-    mobilePosition: 'center center',
+    mobilePosition: 'center 32%',
   },
 ];
 

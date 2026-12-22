@@ -293,7 +293,7 @@ export const HomePage: React.FC = () => {
                       { src: '/assets/products/oud-inferno-concentrated-oil-20ml.webp', alt: 'Oud Inferno 20ml perfume oil bottle' },
                     ].map((img) => (
                       <div key={img.src} className="overflow-hidden rounded-xl border border-[#efe6d4] bg-[#f7f3ea]">
-                        <img src={img.src} alt={img.alt} loading="lazy" className="aspect-[3/4] h-auto w-full object-cover" />
+                        <img src={img.src} alt={img.alt} loading="lazy" className="aspect-square h-auto w-full object-cover" />
                       </div>
                     ))}
                   </div>
