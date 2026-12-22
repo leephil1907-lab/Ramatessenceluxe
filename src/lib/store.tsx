@@ -34,7 +34,7 @@ const FALLBACK_CONFIG: PublicConfig = {
       { id: 'abuja-southwest', name: 'Abuja & South-West (outside Lagos)', feeNgn: 6500, eta: '2–5 business days' },
       { id: 'other-states', name: 'Other Nigerian States', feeNgn: 7500, eta: '3–7 business days' },
     ],
-    freeShippingThresholdNgn: 50000,
+    freeShippingThresholdNgn: 120000,
     note: 'Delivery fees depend on your destination zone and are shown together with usual delivery times before you place an order.',
   },
   returnPolicy: 'If an item arrives damaged or incorrect, contact us within 3 days with your order number and a clear photo so we can make it right.',

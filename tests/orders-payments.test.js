@@ -46,7 +46,7 @@ describe('Checkout, stock atomicity, settings fees & bank-transfer verification'
     const r = await app.request('POST', '/api/checkout', body);
     assert.equal(r.status, 201);
     const j = await r.json();
-    assert.equal(j.order.subtotalNgn, 40000, 'Subtotal uses DB variant price (below ₦50,000 free-delivery threshold)');
+    assert.equal(j.order.subtotalNgn, 40000, 'Subtotal uses DB variant price (below ₦120,000 free-delivery threshold)');
     assert.equal(j.order.deliveryFeeNgn, 4500, 'Delivery fee uses settings lagos zone (4500)');
     assert.equal(j.order.totalNgn, 44500, 'Total = server subtotal + server delivery fee');
     assert.ok(j.whatsappUrl && j.whatsappUrl.startsWith('https://wa.me/2349066197997?text='), 'WhatsApp URL points to configured WhatsApp number');

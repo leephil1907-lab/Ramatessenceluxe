@@ -10,7 +10,7 @@ describe('Round 5 storefront conversion, 30ml migration & ad tracking config', {
     const app = await startTestApp({ resendApiKey: '' });
     try {
       const cfg = await (await app.request('GET', '/api/config')).json();
-      assert.equal(cfg.delivery.freeShippingThresholdNgn, 50000, 'Fresh default free-delivery threshold is ₦50,000');
+      assert.equal(cfg.delivery.freeShippingThresholdNgn, 120000, 'Fresh default free-delivery threshold remains ₦120,000');
       assert.ok(Array.isArray(cfg.delivery.zones) && cfg.delivery.zones.length === 3, '3 real delivery zones');
       for (const z of cfg.delivery.zones) {
         assert.ok(z.feeNgn > 0, `${z.name} has a real Naira fee`);
@@ -172,7 +172,7 @@ describe('Round 5 storefront conversion, 30ml migration & ad tracking config', {
       assert.ok(!vd.description.includes('50ml'));
 
       const cfg = await (await app.request('GET', '/api/config')).json();
-      assert.equal(cfg.delivery.freeShippingThresholdNgn, 50000, 'Untouched 120k threshold lowered to 50k');
+      assert.equal(cfg.delivery.freeShippingThresholdNgn, 120000, 'Stored ₦120,000 threshold preserved by Round 5 migration');
       assert.deepEqual(cfg.delivery.zones, customZones, 'Custom zone fees & ETAs never overwritten');
       assert.equal(cfg.brand.heroSlides[0].image, '/assets/brand/hero-golden-morning.webp');
       assert.ok(cfg.brand.heroSlides.every((s) => !s.image.includes('hero-lady-yellow')));

@@ -56,7 +56,7 @@ const DEFAULT_HERO_SLIDES = [
 ];
 
 const DEFAULT_HERO_SUBTITLE = 'Rich, long-wearing fragrances that stay with you from morning meetings to evening parties. Delivered across Nigeria.';
-const DEFAULT_FREE_SHIPPING_THRESHOLD_NGN = 50000;
+const DEFAULT_FREE_SHIPPING_THRESHOLD_NGN = 120000;
 
 function cleanMetaPixelId(value) {
   const s = String(value || '').trim();

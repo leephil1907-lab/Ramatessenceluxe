@@ -406,8 +406,8 @@ async function ensureRound3Catalog(db) {
 
 
 // Round 5 storefront settings refresh (runs ONCE via its own marker, never touches old markers).
-// Updates hero slides to bottle-first carousel, hero subtext, and lowers the old 120k free-shipping
-// default to 50k (only when the stored value is still the untouched 120,000 default).
+// Updates hero slides to bottle-first carousel and hero subtext. The free-delivery threshold
+// stays at ₦120,000 (client decision) — any stored value (default or Admin-custom) is preserved.
 async function ensureRound5Defaults(db) {
   const marker = await getSettingRecord(db, '_store_defaults_r5_v1', null);
   if (marker) return;
@@ -436,7 +436,7 @@ async function ensureRound5Defaults(db) {
   const nextDelivery = {
     ...current.delivery,
     zones: Array.isArray(current.delivery?.zones) && current.delivery.zones.length ? current.delivery.zones : DEFAULT_DELIVERY_ZONES,
-    freeShippingThresholdNgn: (!threshold || threshold === 120000) ? DEFAULT_FREE_SHIPPING_THRESHOLD_NGN : threshold,
+    freeShippingThresholdNgn: Number.isFinite(threshold) && threshold > 0 ? threshold : DEFAULT_FREE_SHIPPING_THRESHOLD_NGN,
   };
   await saveSection(db, 'delivery', nextDelivery);
 

@@ -70,7 +70,7 @@ describe('Paystack gating, amount/currency checks, HMAC webhook & idempotency', 
     ));
     assert.equal(co.status, 201);
     const j = await co.json();
-    const expectedSubtotal = 2 * 20000; // ₦40,000 — below ₦50,000 free-delivery threshold, so Lagos ₦4,500 applies
+    const expectedSubtotal = 2 * 20000; // ₦40,000 — below ₦120,000 free-delivery threshold, so Lagos ₦4,500 applies
     const expectedTotalKobo = (expectedSubtotal + 4500) * 100;
     assert.ok(j.authorizationUrl.startsWith('https://checkout.paystack.com/'));
     assert.equal(lastInitBody.amount, expectedTotalKobo, 'Paystack initialized with server-computed total in kobo, not client value');
@@ -118,7 +118,7 @@ describe('Paystack gating, amount/currency checks, HMAC webhook & idempotency', 
       event: 'charge.success',
       data: {
         reference: order.orderNumber,
-        amount: (40000 + 4500) * 100, // subtotal + lagos fee (4500) in kobo (₦40,000 is below the ₦50,000 free-delivery threshold)
+        amount: (40000 + 4500) * 100, // subtotal + lagos fee (4500) in kobo (₦40,000 is below the ₦120,000 free-delivery threshold)
         currency: 'NGN',
       },
     };

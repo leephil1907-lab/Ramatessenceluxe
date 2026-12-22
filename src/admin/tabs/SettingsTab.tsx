@@ -562,7 +562,7 @@ export const SettingsTab: React.FC = () => {
 
             <div className="grid gap-4 sm:grid-cols-2">
               <label className={labelCls}>
-                Free Delivery Threshold (in ₦ — e.g. 50000 = ₦50,000; 0 turns it off)
+                Free Delivery Threshold (in ₦ — e.g. 120000 = ₦120,000; 0 turns it off)
                 <input type="number" min={0} value={sections.delivery.freeShippingThresholdNgn} onChange={(e) => updateSection('delivery', { ...sections.delivery, freeShippingThresholdNgn: Math.max(0, Number(e.target.value)) })} className={inputCls} />
               </label>
               <div className="flex items-end pb-2 text-xs text-stone-600">

@@ -222,7 +222,7 @@ describe('Simulated Render live DB upgrade from Round 2 state', { concurrency: f
       assert.equal(imgs[0], '/assets/brand/hero-golden-morning.webp');
       assert.ok(!imgs.includes('/assets/brand/hero-lady-yellow.webp'), 'Model-only slide removed from Round 5 hero defaults');
       assert.ok(cfg.brand.heroSubtitle.includes('Delivered across Nigeria'), 'Business write-up refreshed to Round 5 subtext');
-      assert.equal(cfg.delivery.freeShippingThresholdNgn, 50000, 'Round 5 lowers 120k free shipping default to 50k');
+      assert.equal(cfg.delivery.freeShippingThresholdNgn, 120000, 'Free-delivery threshold remains ₦120,000');
       const vd = publicList.find((p) => p.slug === 'velvet-dominion-pure-perfume-oil-50ml');
       assert.equal(vd.defaultSize, '30ml');
       assert.equal(cfg.brand.cacRegNumber, '8147467');
