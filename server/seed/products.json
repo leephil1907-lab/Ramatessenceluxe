@@ -2,66 +2,53 @@
   {
     "sku": "REL-EX-001",
     "slug": "royal-signature-extrait",
-    "name": "Royal Signature Extrait",
+    "name": "Royal Signature Gold Medallion (50ml)",
     "brand": "Ramat Essence Luxe",
-    "inspiredBy": "House Flagship Edition",
+    "inspiredBy": "",
     "category": "Eau de Parfum",
     "scentFamily": "Amber & Gourmand",
     "gender": "Unisex",
-    "concentration": "Extrait de Parfum · 35% Oil",
-    "longevityHours": "18–24h",
+    "concentration": "Signature Extrait · 50ml",
+    "longevityHours": "14–18h",
     "defaultSize": "50ml",
     "sizeMl": 50,
     "priceNgn": 48000,
-    "imageUrl": "/assets/aistudio/1797718007222_d58ce427.jpg",
+    "imageUrl": "/assets/products/royal-signature-extrait.webp",
     "gallery": [
-      "/assets/aistudio/1797718007222_d58ce427.jpg"
+      "/assets/products/royal-signature-extrait.webp"
     ],
-    "badge": "Flagship",
+    "badge": "House Flagship",
     "featured": true,
     "bestseller": true,
-    "newArrival": true,
+    "newArrival": false,
     "active": true,
-    "shortDescription": "Our iconic sculpted gold-crown faceted crystal flacon steeped in molten amber, saffron, and velvet oud — our signature inspired-by blend.",
-    "description": "Hand-bottled in Lagos as the crown jewel of Ramat Essence Luxe. Royal Signature Extrait opens with golden saffron and radiant bergamot before settling into spiced rose, warm amber resin, and lingering cashmere oud. Designed to project unmistakably in both warm tropical evenings and crisp international winters. (An independent Ramat Essence Luxe inspired-by blend crafted in our own signature style — not an original designer-brand bottle.)",
+    "shortDescription": "Our golden flagship bottle crowned with a royal medallion cap — amber warmth, saffron spice and smooth vanilla wood.",
+    "description": "The statement bottle of Ramat Essence Luxe. Rich golden fragrance inside a heavy sculpted glass bottle topped with our ornate gold medallion cap. Expect warm saffron and bergamot brightness, smooth amber florals at heart, and a creamy woody-vanilla finish that feels regal on skin.",
     "notes": {
       "top": [
+        "Bergamot Zest",
         "Saffron",
-        "Calabrian Bergamot",
-        "Bitter Almond"
+        "Sweet Almond"
       ],
       "heart": [
         "Amber Resin",
-        "Turkish Rose",
-        "Orange Blossom"
+        "Golden Rose",
+        "Jasmine"
       ],
       "base": [
-        "Velvet Oud",
-        "Madagascar Vanilla",
-        "Sandalwood"
+        "Smooth Sandalwood",
+        "Vanilla Bean",
+        "Warm Musk"
       ]
     },
     "variants": [
       {
-        "size": "30ml",
-        "priceNgn": 32000,
-        "stock": 18,
-        "sortOrder": 0
-      },
-      {
         "size": "50ml",
         "priceNgn": 48000,
-        "stock": 14,
-        "sortOrder": 1
-      },
-      {
-        "size": "100ml",
-        "priceNgn": 78000,
-        "stock": 9,
-        "sortOrder": 2
+        "stock": 14
       }
     ],
-    "sortOrder": 0
+    "sortOrder": 6
   },
   {
     "sku": "REL-EDP-002",
@@ -82,12 +69,12 @@
       "/assets/aistudio/IMG-20261217-WA0110_ccea9c11.jpg"
     ],
     "badge": "Bestseller",
-    "featured": true,
-    "bestseller": true,
+    "featured": false,
+    "bestseller": false,
     "newArrival": true,
-    "active": true,
+    "active": false,
     "shortDescription": "Natural beechwood-capped Baccarat Rouge 540 (20ml), Tom Ford Oud Wood (20ml), and Poison Girl roll-on oil — our signature inspired-by blend.",
-    "description": "Three globally adored icons paired in one gift-ready Ramat Essence Luxe wardrobe. Layer radiant saffron-amberwood Baccarat Rouge 540 with smoky-smooth Oud Wood, and slip the Poison Girl roll-on into your evening bag for effortless touch-ups. (An independent Ramat Essence Luxe inspired-by blend crafted in our own signature style — not an original designer-brand bottle.)",
+    "description": "Three globally adored icons paired in one gift-ready Ramat Essence Luxe wardrobe. Layer radiant saffron-amberwood Baccarat Rouge 540 with smoky-smooth Oud Wood, and slip the Poison Girl roll-on into your evening bag for effortless touch-ups.",
     "notes": {
       "top": [
         "Saffron",
@@ -146,10 +133,10 @@
       "/assets/aistudio/IMG-20261217-WA0108_32fde18c.jpg"
     ],
     "badge": "Top Rated",
-    "featured": true,
-    "bestseller": true,
+    "featured": false,
+    "bestseller": false,
     "newArrival": true,
-    "active": true,
+    "active": false,
     "shortDescription": "Monumental incense, oregano, dark leather, and smoked amber bottled in our signature amber dome flacon.",
     "description": "A commanding spicy-amber extrait crafted for presence and lasting power. Opens with fiery pimento berry and bergamot, deepening into sacred frankincense, opoponax, roasted leather, and rich agarwood. Comes packaged in our signature white-and-gold gift bag.",
     "notes": {
@@ -210,12 +197,12 @@
       "/assets/aistudio/IMG-20261217-WA0101_45342cf4.jpg"
     ],
     "badge": "",
-    "featured": true,
+    "featured": false,
     "bestseller": false,
     "newArrival": false,
-    "active": true,
+    "active": false,
     "shortDescription": "Quilted crystal 50ml, beechwood-cap 20ml, and matte obsidian 30ml of our powerhouse Amouage Interlude — our signature inspired-by blend.",
-    "description": "Designed for devotees of deep smoked amber. Keep the sculpted quilted crystal 50ml on your dresser, the matte black 30ml at your desk, and the wooden-capped 20ml in your carry-on for uninterrupted signature projection across continents. (An independent Ramat Essence Luxe inspired-by blend crafted in our own signature style — not an original designer-brand bottle.)",
+    "description": "Designed for devotees of deep smoked amber. Keep the sculpted quilted crystal 50ml on your dresser, the matte black 30ml at your desk, and the wooden-capped 20ml in your carry-on for uninterrupted signature projection across continents.",
     "notes": {
       "top": [
         "Spiced Bergamot",
@@ -274,10 +261,10 @@
       "/assets/aistudio/IMG-20261217-WA0106_7ffa3198.jpg"
     ],
     "badge": "Gift Favorite",
-    "featured": true,
-    "bestseller": true,
+    "featured": false,
+    "bestseller": false,
     "newArrival": true,
-    "active": true,
+    "active": false,
     "shortDescription": "Sweetness with a touch of luxury — Eden Royale 50ml paired with Boujè Mist 30ml and Thank You gift bag.",
     "description": "Our bespoke house pairing created for radiant everyday glamour. Eden Royale delivers juicy sunlit orchard fruit over golden musk, while Boujè Mist wraps hair and skin in whipped vanilla-sugar radiance. Presented with our signature gold-braided Ramat gift bag.",
     "notes": {
@@ -338,10 +325,10 @@
       "/assets/aistudio/IMG-20261217-WA0105_df16a9f6.jpg"
     ],
     "badge": "New Arrival",
-    "featured": true,
-    "bestseller": true,
+    "featured": false,
+    "bestseller": false,
     "newArrival": true,
-    "active": true,
+    "active": false,
     "shortDescription": "Eden Sparkling, Vanilla Lace, Eden Juicy Apple & Yum Boujee Marshmallow in pocket-ready 10ml glass sprays.",
     "description": "Four viral sweet-and-sparkling crowd-pleasers crafted in concentrated travel atomizers with metallic silver and champagne caps. Effortless for handbags, carry-on flights, and layering custom gourmand signatures.",
     "notes": {
@@ -396,12 +383,12 @@
       "/assets/aistudio/IMG-20261217-WA0103_145118d5.jpg"
     ],
     "badge": "Ultra Niche",
-    "featured": true,
+    "featured": false,
     "bestseller": false,
     "newArrival": false,
-    "active": true,
+    "active": false,
     "shortDescription": "Three headline-making niche blends: exotic passionfruit oud, spiced mango amber, and luminous saffron-oud — our signature inspired-by blend.",
-    "description": "Experience the world’s most sought-after niche compositions in sleek matte-black-capped 10ml sprays. Oud Maracuja pairs tart passionfruit with leathery oud; God of Fire ignites ripe mango with ginger and woody amber; Reef 33 glows with white saffron and rosemary. (An independent Ramat Essence Luxe inspired-by blend crafted in our own signature style — not an original designer-brand bottle.)",
+    "description": "Experience the world’s most sought-after niche compositions in sleek matte-black-capped 10ml sprays. Oud Maracuja pairs tart passionfruit with leathery oud; God of Fire ignites ripe mango with ginger and woody amber; Reef 33 glows with white saffron and rosemary.",
     "notes": {
       "top": [
         "Passionfruit",
@@ -455,9 +442,9 @@
     ],
     "badge": "",
     "featured": false,
-    "bestseller": true,
+    "bestseller": false,
     "newArrival": true,
-    "active": true,
+    "active": false,
     "shortDescription": "Crisp grilled pineapple, smoky birch, bergamot, and ambergris wrapped in our signature gold gift presentation.",
     "description": "Bold, fresh, and endlessly complimented from Lagos boardrooms to London lounges. Adventus blends luminous pineapple and blackcurrant over birchwood smoke and creamy oakmoss, complete with a matching pocket sample vial.",
     "notes": {
@@ -512,12 +499,12 @@
       "/assets/aistudio/IMG-20261217-WA0093_5e058117.jpg"
     ],
     "badge": "Limited",
-    "featured": true,
+    "featured": false,
     "bestseller": false,
     "newArrival": false,
-    "active": true,
+    "active": false,
     "shortDescription": "Smoked amberwood Oud Inferno (20ml wood cap) paired with golden quilted Velvet Dominion (50ml perfume oil) — our signature inspired-by blend.",
-    "description": "Two unmistakable house statements tailored for collectors who crave depth without harshness. Velvet Dominion drapes skin in sunlit saffron-honeyed amber, while Oud Inferno adds fiery cedar, incense, and dark resin. (An independent Ramat Essence Luxe inspired-by blend crafted in our own signature style — not an original designer-brand bottle.)",
+    "description": "Two unmistakable house statements tailored for collectors who crave depth without harshness. Velvet Dominion drapes skin in sunlit saffron-honeyed amber, while Oud Inferno adds fiery cedar, incense, and dark resin.",
     "notes": {
       "top": [
         "Spiced Cardamom",
@@ -579,9 +566,9 @@
     "featured": false,
     "bestseller": false,
     "newArrival": false,
-    "active": true,
+    "active": false,
     "shortDescription": "Plush blush-pink Yum Boujee Marshmallow 81 (50ml) paired with gold-capped quilted Amouage Interlude (100ml) — our signature inspired-by blend.",
-    "description": "An opulent contrast of cloud-soft gourmand sweetness and regal smoked amber. Includes bonus discovery vials so you can test and layer your favorite mood before unsealing. (An independent Ramat Essence Luxe inspired-by blend crafted in our own signature style — not an original designer-brand bottle.)",
+    "description": "An opulent contrast of cloud-soft gourmand sweetness and regal smoked amber. Includes bonus discovery vials so you can test and layer your favorite mood before unsealing.",
     "notes": {
       "top": [
         "Strawberry Cream",
@@ -641,11 +628,11 @@
     ],
     "badge": "Best Value",
     "featured": false,
-    "bestseller": true,
+    "bestseller": false,
     "newArrival": true,
-    "active": true,
+    "active": false,
     "shortDescription": "Amouage Interlude, Althair PDM, Oud Maracuja, 9PM & D&G Velvet curated in sleek pocket atomizers — our signature inspired-by blend.",
-    "description": "Every mood of your week in one compact luxury flight kit: spiced bourbon vanilla Althair, late-night sweet amber 9PM, opulent Oud Maracuja, powdery D&G Velvet, and monumental Interlude. (An independent Ramat Essence Luxe inspired-by blend crafted in our own signature style — not an original designer-brand bottle.)",
+    "description": "Every mood of your week in one compact luxury flight kit: spiced bourbon vanilla Althair, late-night sweet amber 9PM, opulent Oud Maracuja, powdery D&G Velvet, and monumental Interlude.",
     "notes": {
       "top": [
         "Cinnamon",
@@ -701,9 +688,9 @@
     "featured": false,
     "bestseller": false,
     "newArrival": false,
-    "active": true,
+    "active": false,
     "shortDescription": "Commanding black leather, raspberry, saffron & sacred incense in dark luxury pocket sprays — our signature inspired-by blend.",
-    "description": "Built for evening authority, black-tie galas, and cool-weather travel. Tuscan Leather delivers velvety suede softened by ripe raspberry, paired seamlessly with smoky Interlude Man. (An independent Ramat Essence Luxe inspired-by blend crafted in our own signature style — not an original designer-brand bottle.)",
+    "description": "Built for evening authority, black-tie galas, and cool-weather travel. Tuscan Leather delivers velvety suede softened by ripe raspberry, paired seamlessly with smoky Interlude Man.",
     "notes": {
       "top": [
         "Raspberry",
@@ -759,9 +746,9 @@
     "featured": false,
     "bestseller": false,
     "newArrival": false,
-    "active": true,
+    "active": false,
     "shortDescription": "Mirror-sheen crimson, obsidian & rose-gold 30ml bottles with our classic gold Ramat Essence crest — our signature inspired-by blend.",
-    "description": "Refined elegance in four captivating moods: ruby-rich Oud Red, radiant signature Mixed Fragrance, velvety chypre Coco Noir, and crisp Nordic woody Nord Oud. Individually bottled with weighted metallic caps. (An independent Ramat Essence Luxe inspired-by blend crafted in our own signature style — not an original designer-brand bottle.)",
+    "description": "Refined elegance in four captivating moods: ruby-rich Oud Red, radiant signature Mixed Fragrance, velvety chypre Coco Noir, and crisp Nordic woody Nord Oud. Individually bottled with weighted metallic caps.",
     "notes": {
       "top": [
         "Grapefruit",
@@ -810,118 +797,134 @@
   {
     "sku": "REL-EDP-014",
     "slug": "mixed-fragrance-quilted-crystal",
-    "name": "Mixed Fragrance Quilted Crystal",
+    "name": "Mixed Fragrance Quilted Crystal (50ml)",
     "brand": "Ramat Essence Luxe",
-    "inspiredBy": "Bespoke House Blend",
+    "inspiredBy": "",
     "category": "Eau de Parfum",
     "scentFamily": "Amber & Gourmand",
     "gender": "Unisex",
-    "concentration": "Bespoke Blend · 50ml",
-    "longevityHours": "16–20h",
-    "defaultSize": "50ml Quilted Flacon",
+    "concentration": "Signature Eau de Parfum · 50ml",
+    "longevityHours": "12–16h",
+    "defaultSize": "50ml",
     "sizeMl": 50,
     "priceNgn": 24000,
-    "imageUrl": "/assets/aistudio/IMG-20261217-WA0088_39398ac8.jpg",
+    "imageUrl": "/assets/products/mixed-fragrance-quilted-crystal.webp",
     "gallery": [
-      "/assets/aistudio/IMG-20261217-WA0088_39398ac8.jpg"
+      "/assets/products/mixed-fragrance-quilted-crystal.webp"
     ],
-    "badge": "",
-    "featured": false,
-    "bestseller": false,
+    "badge": "House Signature",
+    "featured": true,
+    "bestseller": true,
     "newArrival": false,
     "active": true,
-    "shortDescription": "Our crowd-stopping custom layered house blend bottled in diamond-cut heavy glass with golden juice.",
-    "description": "Blended in our private Ramat Essence Luxe studio by layering customer-favorite fruity, floral, and warm amber-oud accords into one seamless, unmistakable signature that gathers compliments in every room.",
+    "shortDescription": "Our radiant house signature in diamond-quilted crystal with a jewel-clear cap — warm peach, jasmine and creamy golden vanilla.",
+    "description": "Sweet citrus and juicy peach open this sunlit Ramat Essence Luxe house blend before melting into creamy jasmine and warm golden vanilla musk. Bottled in our diamond-cut glass flacon with its crystal jewel cap, it is made for anyone who wants to walk in and be remembered.",
     "notes": {
       "top": [
         "Sweet Citrus",
-        "Pineapple",
-        "Peach Nectar"
+        "Juicy Peach",
+        "Golden Pear"
       ],
       "heart": [
+        "Jasmine Petals",
         "Vanilla Orchid",
-        "Jasmine",
-        "Amber"
+        "Soft Amber"
       ],
       "base": [
-        "Golden Oud",
+        "Warm Musk",
         "Sandalwood",
-        "Musk"
+        "Creamy Woods"
       ]
     },
     "variants": [
       {
-        "size": "50ml Quilted Flacon",
+        "size": "50ml",
         "priceNgn": 24000,
-        "stock": 26,
-        "sortOrder": 0
-      },
-      {
-        "size": "100ml Decanter",
-        "priceNgn": 42000,
-        "stock": 12,
-        "sortOrder": 1
+        "stock": 26
       }
     ],
-    "sortOrder": 13
+    "sortOrder": 1
   },
   {
     "sku": "REL-OIL-015",
     "slug": "artisan-20ml-oil-dropper-collection",
-    "name": "Artisan 20ml Dropper Oil Collection",
+    "name": "Artisan Pure Perfume Oil Droppers (20ml)",
     "brand": "Ramat Essence Luxe",
-    "inspiredBy": "Six Signature Pure Oils",
+    "inspiredBy": "",
     "category": "Perfume Oils",
-    "scentFamily": "Fresh & Aromatic",
+    "scentFamily": "Amber & Gourmand",
     "gender": "Unisex",
-    "concentration": "100% Undiluted Oil · 20ml Glass Dropper",
-    "longevityHours": "24h+",
-    "defaultSize": "Complete 6-Bottle Set",
-    "sizeMl": 1,
-    "priceNgn": 48000,
-    "imageUrl": "/assets/aistudio/IMG-20261217-WA0099_433c08f2.jpg",
+    "concentration": "Pure Perfume Oil · 20ml Glass Dropper",
+    "longevityHours": "20–24h",
+    "defaultSize": "Sugar Baby · 20ml",
+    "sizeMl": 20,
+    "priceNgn": 8800,
+    "imageUrl": "/assets/products/artisan-20ml-oil-dropper-collection.webp",
     "gallery": [
-      "/assets/aistudio/IMG-20261217-WA0099_433c08f2.jpg"
+      "/assets/products/artisan-20ml-oil-dropper-collection.webp"
     ],
-    "badge": "Pure Oil",
+    "badge": "6 Real Scent Choices",
     "featured": false,
     "bestseller": true,
     "newArrival": true,
     "active": true,
-    "shortDescription": "Precision glass droppers in Pineapple, Sugar Baby, Strawberry, Club de Nuit Intense, Pure Seduction & Bulgari Man — our signature inspired-by blend.",
-    "description": "Alcohol-free, ultra-concentrated perfume oils housed in heavy apothecary glass dropper vials. Dab a single drop onto wrists, neck, or beard balm — or use for bespoke home scenting and body oil layering. (An independent Ramat Essence Luxe inspired-by blend crafted in our own signature style — not an original designer-brand bottle.)",
+    "shortDescription": "Pick your named 20ml dropper oil: Pineapple, Sugar Baby, Strawberry, Club de Nuit Intense, Pure Seduction or Bulgari Man — or take all 6.",
+    "description": "Rich, concentrated pure perfume oil in a generous 20ml glass dropper bottle — a little goes a long way on warm skin. Every scent option below matches a real bottle label in the photo: tropical Pineapple, sweet Sugar Baby, juicy Strawberry, bold Club de Nuit Intense (Armaf), playful Pure Seduction or smooth Bulgari Man. Want all six together? Choose the Complete 6-Bottle Set.",
     "notes": {
       "top": [
-        "Crisp Pineapple",
-        "Wild Strawberry",
-        "Lemon"
+        "Juicy Pineapple",
+        "Ripe Strawberry",
+        "Sweet Citrus"
       ],
       "heart": [
-        "Plum Blossom",
-        "Birch",
-        "Freesia"
+        "Soft Florals",
+        "Smooth Spice",
+        "Fruity Nectar"
       ],
       "base": [
-        "Amber Musk",
         "Vanilla Sugar",
-        "Woods"
+        "Clean Musk",
+        "Warm Woods"
       ]
     },
     "variants": [
       {
-        "size": "Single 20ml Dropper",
+        "size": "Sugar Baby · 20ml",
         "priceNgn": 8800,
-        "stock": 50,
-        "sortOrder": 0
+        "stock": 25
       },
       {
-        "size": "Complete 6-Bottle Set",
+        "size": "Pineapple · 20ml",
+        "priceNgn": 8800,
+        "stock": 25
+      },
+      {
+        "size": "Strawberry · 20ml",
+        "priceNgn": 8800,
+        "stock": 25
+      },
+      {
+        "size": "Club de Nuit Intense · 20ml",
+        "priceNgn": 8800,
+        "stock": 20
+      },
+      {
+        "size": "Pure Seduction · 20ml",
+        "priceNgn": 8800,
+        "stock": 20
+      },
+      {
+        "size": "Bulgari Man · 20ml",
+        "priceNgn": 8800,
+        "stock": 20
+      },
+      {
+        "size": "Complete 6-Bottle Set (6×20ml)",
         "priceNgn": 48000,
-        "stock": 14,
-        "sortOrder": 1
+        "stock": 12
       }
     ],
-    "sortOrder": 14
+    "sortOrder": 11
   },
   {
     "sku": "REL-SET-016",
@@ -945,9 +948,9 @@
     "featured": false,
     "bestseller": false,
     "newArrival": false,
-    "active": true,
+    "active": false,
     "shortDescription": "Bulgari Man, Hypnotic Poison, Pineapple, Black Oud, Stronger With You & Sugar Baby in a blush gift box — our signature inspired-by blend.",
-    "description": "A ready-to-gift tasting wardrobe covering every scent family — woody oud, seductive almond-vanilla, vibrant tropical fruit, and warm chestnut spice. Ideal for birthdays, anniversaries, and corporate gifting. (An independent Ramat Essence Luxe inspired-by blend crafted in our own signature style — not an original designer-brand bottle.)",
+    "description": "A ready-to-gift tasting wardrobe covering every scent family — woody oud, seductive almond-vanilla, vibrant tropical fruit, and warm chestnut spice. Ideal for birthdays, anniversaries, and corporate gifting.",
     "notes": {
       "top": [
         "Pineapple",
@@ -984,60 +987,55 @@
   {
     "sku": "REL-SET-017",
     "slug": "luxe-pink-discovery-gift-box",
-    "name": "Luxe Discovery Spray Gift Box",
+    "name": "Signature Pink Discovery Gift Box",
     "brand": "Ramat Essence Luxe",
-    "inspiredBy": "Club de Nuit · Interlude & Testers",
+    "inspiredBy": "",
     "category": "Discovery Sets",
-    "scentFamily": "Leather & Spicy",
+    "scentFamily": "Floral & Fruity",
     "gender": "Unisex",
-    "concentration": "12ml Crystal Sprays + Vials",
-    "longevityHours": "16–22h",
-    "defaultSize": "Standard Box (2×12ml + Vials)",
-    "sizeMl": 12,
+    "concentration": "Curated Discovery Gift Box",
+    "longevityHours": "12–20h depending on scent",
+    "defaultSize": "Standard Gift Box",
+    "sizeMl": 0,
     "priceNgn": 27500,
-    "imageUrl": "/assets/aistudio/IMG-20261217-WA0085_2cb37e4e.jpg",
+    "imageUrl": "/assets/products/luxe-pink-discovery-gift-box.webp",
     "gallery": [
-      "/assets/aistudio/IMG-20261217-WA0085_2cb37e4e.jpg"
+      "/assets/products/luxe-pink-discovery-gift-box.webp"
     ],
-    "badge": "",
+    "badge": "Ready to Gift",
     "featured": false,
     "bestseller": false,
-    "newArrival": false,
+    "newArrival": true,
     "active": true,
-    "shortDescription": "Engraved crystal 12ml sprays (Club de Nuit Intense & Interlude Amouage Man) nestled with bonus sample vials — our signature inspired-by blend.",
-    "description": "Packaged inside a sculpted blush gift box with crinkle ribbon cushioning. An elevated surprise for fragrance lovers who enjoy sampling bold designer-inspired icons alongside rare pocket oils. (An independent Ramat Essence Luxe inspired-by blend crafted in our own signature style — not an original designer-brand bottle.)",
+    "shortDescription": "A pretty blush-pink Ramat gift box filled with ready-to-spray fragrance bottles and mini discovery vials — made to delight.",
+    "description": "Unwrap a little luxury. Our blush-pink discovery gift box is arranged by hand with ready-to-wear fragrance sprays and mini discovery vials so the lucky person can try different scents for day and night. It is a thoughtful birthday surprise, bridal gift or thank-you present. Have a preference — sweet, floral, fresh or woody? Add a quick note in your order or send us a message on WhatsApp.",
     "notes": {
       "top": [
-        "Bergamot",
-        "Blackcurrant",
-        "Lemon"
+        "Sweet Berries",
+        "Citrus Zest"
       ],
       "heart": [
-        "Incense",
-        "Birch",
-        "Rose"
+        "Soft Petals",
+        "Vanilla Cream"
       ],
       "base": [
-        "Smoked Oud",
-        "Ambergris",
-        "Leather"
+        "Smooth Musk",
+        "Amber Woods"
       ]
     },
     "variants": [
       {
-        "size": "Standard Box (2×12ml + Vials)",
+        "size": "Standard Gift Box",
         "priceNgn": 27500,
-        "stock": 19,
-        "sortOrder": 0
+        "stock": 19
       },
       {
-        "size": "Deluxe Box (4×12ml + Vials)",
+        "size": "Deluxe Gift Box",
         "priceNgn": 42000,
-        "stock": 11,
-        "sortOrder": 1
+        "stock": 10
       }
     ],
-    "sortOrder": 16
+    "sortOrder": 12
   },
   {
     "sku": "REL-OIL-018",
@@ -1061,9 +1059,9 @@
     "featured": false,
     "bestseller": false,
     "newArrival": false,
-    "active": true,
+    "active": false,
     "shortDescription": "Zero-spill stainless rollerball packed with rich, skin-safe concentrated Amouage Interlude oil — our signature inspired-by blend.",
-    "description": "Our most accessible entry into long-lasting luxury. Glides smoothly across pulse points, collarbones, and behind the ears without alcohol sting — leaving a rich, resonant trail all day. (An independent Ramat Essence Luxe inspired-by blend crafted in our own signature style — not an original designer-brand bottle.)",
+    "description": "Our most accessible entry into long-lasting luxury. Glides smoothly across pulse points, collarbones, and behind the ears without alcohol sting — leaving a rich, resonant trail all day.",
     "notes": {
       "top": [
         "Bergamot",
@@ -1116,7 +1114,7 @@
     "featured": false,
     "bestseller": false,
     "newArrival": false,
-    "active": true,
+    "active": false,
     "shortDescription": "Factory-sealed 100ml nozzle refill bottles built for resellers, event planners & personal oil decanting.",
     "description": "Launch or restock your fragrance business anywhere in Nigeria or abroad with Ramat Essence Luxe direct bulk supply. Each sealed 100ml bottle decants cleanly into 8–10 travel atomizers with generous retail margins.",
     "notes": {
@@ -1186,7 +1184,7 @@
     "featured": false,
     "bestseller": false,
     "newArrival": false,
-    "active": true,
+    "active": false,
     "shortDescription": "Crisp white & antique-gold gift bags with twisted gold rope handles and our iconic Ramat Essence medallion.",
     "description": "Elevate every gift order or wedding souvenir. Printed with the authentic Ramat Essence Luxe emblem, gold foil accents, and sturdy braided gold rope handles.",
     "notes": {
@@ -1221,5 +1219,404 @@
       }
     ],
     "sortOrder": 19
+  },
+  {
+    "sku": "REL-VD50-R3",
+    "slug": "velvet-dominion-pure-perfume-oil-50ml",
+    "name": "Velvet Dominion Perfume Oil (50ml)",
+    "brand": "Ramat Essence Luxe",
+    "category": "Perfume Oils",
+    "concentration": "Perfume Oil · 50ml",
+    "shortDescription": "Pure Velvet Dominion perfume oil in quilted crystal glass with a diamond-cut cap — golden honey, amber and soft musk.",
+    "description": "Velvet Dominion is pure golden warmth — the label on the bottle says it all: Velvet Dominion, 50ml Perfume Oil. Juicy citrus and gentle saffron sparkle first, melting into honeyed amber and soft floral notes that stay close to skin for hours. Presented on white marble in our quilted-glass bottle with a jewel cap.",
+    "notes": {
+      "top": [
+        "Sweet Citrus",
+        "Saffron Glow",
+        "Ripe Peach"
+      ],
+      "heart": [
+        "Honeyed Amber",
+        "Soft Florals",
+        "Jasmine"
+      ],
+      "base": [
+        "Vanilla Musk",
+        "Benzoin",
+        "Warm Woods"
+      ]
+    },
+    "sizeMl": 50,
+    "defaultSize": "50ml",
+    "imageUrl": "/assets/products/velvet-dominion-pure-perfume-oil-50ml.webp",
+    "gallery": [
+      "/assets/products/velvet-dominion-pure-perfume-oil-50ml.webp"
+    ],
+    "variants": [
+      {
+        "size": "50ml",
+        "priceNgn": 28000,
+        "stock": 24
+      }
+    ],
+    "scentFamily": "Amber & Gourmand",
+    "gender": "Women",
+    "longevityHours": "18–24h",
+    "inspiredBy": "",
+    "featured": true,
+    "bestseller": true,
+    "newArrival": true,
+    "badge": "Pure Perfume Oil",
+    "sortOrder": 2,
+    "active": true,
+    "priceNgn": 28000
+  },
+  {
+    "sku": "REL-YB50-R3",
+    "slug": "yum-boujee-marshmallow-50ml",
+    "name": "Yum Boujee Marshmallow (50ml)",
+    "brand": "Ramat Essence Luxe",
+    "category": "Eau de Parfum",
+    "concentration": "Eau de Parfum · 50ml",
+    "shortDescription": "Pink marshmallow, whipped vanilla and berries inside a blush bottle with a pink dome cap — soft, sweet and pretty.",
+    "description": "Sweetness with poise. Our pink 50ml bottle (labelled Yum Boujee Marshmallow 50ml) wraps fluffy marshmallow, whipped vanilla cream and juicy red berries into a playful yet polished scent you can wear day or evening. A joy for lovers of soft gourmand fragrances.",
+    "notes": {
+      "top": [
+        "Pink Berries",
+        "Juicy Mandarin",
+        "Pear Blossom"
+      ],
+      "heart": [
+        "Pink Marshmallow",
+        "Whipped Vanilla",
+        "Orange Blossom"
+      ],
+      "base": [
+        "Brown Sugar",
+        "Soft Musk",
+        "Creamy Sandalwood"
+      ]
+    },
+    "sizeMl": 50,
+    "defaultSize": "50ml",
+    "imageUrl": "/assets/products/yum-boujee-marshmallow-81-50ml.webp",
+    "gallery": [
+      "/assets/products/yum-boujee-marshmallow-81-50ml.webp"
+    ],
+    "variants": [
+      {
+        "size": "50ml",
+        "priceNgn": 28000,
+        "stock": 22
+      }
+    ],
+    "scentFamily": "Amber & Gourmand",
+    "gender": "Women",
+    "longevityHours": "10–14h",
+    "inspiredBy": "",
+    "featured": true,
+    "bestseller": true,
+    "newArrival": true,
+    "badge": "Sweet Favourite",
+    "sortOrder": 3,
+    "active": true,
+    "priceNgn": 28000
+  },
+  {
+    "sku": "REL-OI20-R3",
+    "slug": "oud-inferno-concentrated-oil-20ml",
+    "name": "Oud Inferno Perfume Oil (20ml)",
+    "brand": "Ramat Essence Luxe",
+    "category": "Perfume Oils",
+    "concentration": "Concentrated Oil · 20ml",
+    "shortDescription": "Labelled Oud Inferno 20ml — rich smoky woods, warm spice and smooth amber oil in a beechwood-capped bottle.",
+    "description": "Deep, woody and confident. Oud Inferno (labelled clearly on the bottle, 20ml) blends warm spice and pepper with smoky cedarwood and smooth amber resin. Its clean glass bottle with a solid natural wood cap fits right into your bag, car console or pocket for effortless touch-ups.",
+    "notes": {
+      "top": [
+        "Warm Pepper",
+        "Cardamom",
+        "Bergamot"
+      ],
+      "heart": [
+        "Smoky Cedar",
+        "Incense Woods",
+        "Cinnamon"
+      ],
+      "base": [
+        "Oud Accord",
+        "Amber Resin",
+        "Smooth Musk"
+      ]
+    },
+    "sizeMl": 20,
+    "defaultSize": "20ml",
+    "imageUrl": "/assets/products/oud-inferno-concentrated-oil-20ml.webp",
+    "gallery": [
+      "/assets/products/oud-inferno-concentrated-oil-20ml.webp"
+    ],
+    "variants": [
+      {
+        "size": "20ml",
+        "priceNgn": 16000,
+        "stock": 26
+      }
+    ],
+    "scentFamily": "Oud & Woody",
+    "gender": "Unisex",
+    "longevityHours": "16–20h",
+    "inspiredBy": "",
+    "featured": true,
+    "bestseller": true,
+    "newArrival": false,
+    "badge": "Wood-Cap Oud",
+    "sortOrder": 4,
+    "active": true,
+    "priceNgn": 16000
+  },
+  {
+    "sku": "REL-ER50-R3",
+    "slug": "eden-royale-eau-de-parfum-50ml",
+    "name": "Eden Royale Eau de Parfum (50ml)",
+    "brand": "Ramat Essence Luxe",
+    "category": "Eau de Parfum",
+    "concentration": "Eau de Parfum · 50ml",
+    "shortDescription": "Labelled Eden Royale 50ml — golden pear, lychee and white florals over soft vanilla cream, in a black dome-cap bottle.",
+    "description": "Bright, smooth and effortlessly put-together. Eden Royale opens with juicy golden pear and tropical lychee before drifting into delicate white florals and a creamy vanilla-musk finish. Bottled in a clean cylindrical glass bottle with a soft-touch black dome cap.",
+    "notes": {
+      "top": [
+        "Golden Pear",
+        "Juicy Lychee",
+        "Mandarin"
+      ],
+      "heart": [
+        "White Jasmine",
+        "Peony Petals",
+        "Gardenia"
+      ],
+      "base": [
+        "Whipped Vanilla",
+        "Clean Musk",
+        "Soft Amber"
+      ]
+    },
+    "sizeMl": 50,
+    "defaultSize": "50ml",
+    "imageUrl": "/assets/products/eden-royale-eau-de-parfum-50ml.webp",
+    "gallery": [
+      "/assets/products/eden-royale-eau-de-parfum-50ml.webp"
+    ],
+    "variants": [
+      {
+        "size": "50ml",
+        "priceNgn": 24000,
+        "stock": 28
+      }
+    ],
+    "scentFamily": "Floral & Fruity",
+    "gender": "Women",
+    "longevityHours": "10–14h",
+    "inspiredBy": "",
+    "featured": true,
+    "bestseller": true,
+    "newArrival": true,
+    "badge": "Everyday Glow",
+    "sortOrder": 5,
+    "active": true,
+    "priceNgn": 24000
+  },
+  {
+    "sku": "REL-OR30-R3",
+    "slug": "oud-red-signature-30ml",
+    "name": "Oud Red (30ml)",
+    "brand": "Ramat Essence Luxe",
+    "category": "Eau de Parfum",
+    "concentration": "Eau de Parfum · 30ml",
+    "shortDescription": "Our Oud Red bottle in rich amber-crimson with a glossy red cap — warm spice, rose petals and smooth oud.",
+    "description": "Fiery warmth in a striking red cap bottle. Labelled Oud Red by Ramat Essence Luxe in 30ml, this blend pairs rosy spice and warm saffron with velvety oud accord and smooth vanilla musk — bold enough for special evenings yet easy to love.",
+    "notes": {
+      "top": [
+        "Saffron",
+        "Pink Pepper",
+        "Bergamot"
+      ],
+      "heart": [
+        "Red Rose",
+        "Warm Spice",
+        "Labdanum"
+      ],
+      "base": [
+        "Smooth Oud",
+        "Amber",
+        "Soft Musk"
+      ]
+    },
+    "sizeMl": 30,
+    "defaultSize": "30ml",
+    "imageUrl": "/assets/products/oud-red-signature-30ml.webp",
+    "gallery": [
+      "/assets/products/oud-red-signature-30ml.webp"
+    ],
+    "variants": [
+      {
+        "size": "30ml",
+        "priceNgn": 21000,
+        "stock": 24
+      }
+    ],
+    "scentFamily": "Oud & Woody",
+    "gender": "Unisex",
+    "longevityHours": "12–16h",
+    "inspiredBy": "",
+    "featured": false,
+    "bestseller": true,
+    "newArrival": true,
+    "badge": "Iconic Red",
+    "sortOrder": 7,
+    "active": true,
+    "priceNgn": 21000
+  },
+  {
+    "sku": "REL-BM30-R3",
+    "slug": "bouje-mist-sweetness-30ml",
+    "name": "Bouje Mist — Sweetness with a Touch of Luxury (30ml)",
+    "brand": "Ramat Essence Luxe",
+    "category": "Eau de Parfum",
+    "concentration": "Fine Fragrance Mist · 30ml",
+    "shortDescription": "Bouje Mist 30ml — “Sweetness with a Touch of Luxury”. An airy everyday mist for hair, clothes and on-the-go freshness.",
+    "description": "Just as its label promises — Sweetness with a Touch of Luxury. Bouje Mist wraps soft fruits, delicate florals and gentle vanilla musk in a light, comfortable mist you can spritz generously throughout the day. A perfect first Ramat bottle or a lovely gift.",
+    "notes": {
+      "top": [
+        "Juicy Fruits",
+        "Mandarin Blossom"
+      ],
+      "heart": [
+        "Sweet Florals",
+        "Cotton Candy Whisper"
+      ],
+      "base": [
+        "Gentle Vanilla Musk",
+        "Soft Amber"
+      ]
+    },
+    "sizeMl": 30,
+    "defaultSize": "30ml",
+    "imageUrl": "/assets/products/bouje-mist-sweetness-30ml.webp",
+    "gallery": [
+      "/assets/products/bouje-mist-sweetness-30ml.webp"
+    ],
+    "variants": [
+      {
+        "size": "30ml",
+        "priceNgn": 14000,
+        "stock": 30
+      }
+    ],
+    "scentFamily": "Amber & Gourmand",
+    "gender": "Women",
+    "longevityHours": "Light, buildable mist",
+    "inspiredBy": "",
+    "featured": false,
+    "bestseller": true,
+    "newArrival": true,
+    "badge": "Everyday Mist",
+    "sortOrder": 8,
+    "active": true,
+    "priceNgn": 14000
+  },
+  {
+    "sku": "REL-CN30-R3",
+    "slug": "coco-noir-signature-30ml",
+    "name": "Coco Noir (30ml)",
+    "brand": "Ramat Essence Luxe",
+    "category": "Eau de Parfum",
+    "concentration": "Eau de Parfum · 30ml",
+    "shortDescription": "Coco Noir in our metallic rose-pink cap bottle — creamy bergamot, rose and warm vanilla over soft woods.",
+    "description": "Chic, warm and quietly magnetic. Coco Noir blends sparkling bergamot with velvety rose and jasmine, resting on a creamy base of vanilla and soft woods. Finished in a glossy metallic rose-pink cap bottle with our signature crest label.",
+    "notes": {
+      "top": [
+        "Bergamot",
+        "Soft Neroli",
+        "Sweet Grapefruit"
+      ],
+      "heart": [
+        "Velvet Rose",
+        "White Jasmine",
+        "Warm Amber"
+      ],
+      "base": [
+        "Vanilla Cream",
+        "Soft Woods",
+        "Musk"
+      ]
+    },
+    "sizeMl": 30,
+    "defaultSize": "30ml",
+    "imageUrl": "/assets/products/coco-noir-signature-30ml.webp",
+    "gallery": [
+      "/assets/products/coco-noir-signature-30ml.webp"
+    ],
+    "variants": [
+      {
+        "size": "30ml",
+        "priceNgn": 21000,
+        "stock": 24
+      }
+    ],
+    "scentFamily": "Floral & Fruity",
+    "gender": "Women",
+    "longevityHours": "10–14h",
+    "inspiredBy": "",
+    "featured": false,
+    "bestseller": false,
+    "newArrival": true,
+    "badge": "Rose-Pink Cap",
+    "sortOrder": 9,
+    "active": true,
+    "priceNgn": 21000
+  },
+  {
+    "sku": "REL-PO12-R3",
+    "slug": "signature-yellow-cap-pure-perfume-oil-12ml",
+    "name": "Pure Perfume Oil — Yellow Cap Edition (12ml)",
+    "brand": "Ramat Essence Luxe",
+    "category": "Perfume Oils",
+    "concentration": "Pure Perfume Oil · 12ml",
+    "shortDescription": "Labelled Ramat Essence Luxe Pure Perfume Oil 12ml with a bright yellow cap — smooth roll-on application anywhere.",
+    "description": "Our cheerful yellow-capped 12ml bottle carries the classic Ramat Essence Luxe crest and Pure Perfume Oil label. Roll it onto wrists and neck for rich, close-to-skin fragrance that blooms gently in warm weather. After placing your order, message us on WhatsApp to pick your preferred scent mood — sweet vanilla, floral, fresh citrus or warm oud — and our team will prepare your bottle.",
+    "notes": {
+      "top": [
+        "Fresh Citrus & Fruit Accords"
+      ],
+      "heart": [
+        "Golden Florals & Soft Spice"
+      ],
+      "base": [
+        "Vanilla Musk & Warm Amber"
+      ]
+    },
+    "sizeMl": 12,
+    "defaultSize": "12ml",
+    "imageUrl": "/assets/products/signature-yellow-cap-roll-on-oil-12ml.webp",
+    "gallery": [
+      "/assets/products/signature-yellow-cap-roll-on-oil-12ml.webp"
+    ],
+    "variants": [
+      {
+        "size": "12ml",
+        "priceNgn": 6500,
+        "stock": 40
+      }
+    ],
+    "scentFamily": "Amber & Gourmand",
+    "gender": "Unisex",
+    "longevityHours": "16–20h",
+    "inspiredBy": "",
+    "featured": false,
+    "bestseller": true,
+    "newArrival": true,
+    "badge": "Pocket Oil",
+    "sortOrder": 10,
+    "active": true,
+    "priceNgn": 6500
   }
 ]

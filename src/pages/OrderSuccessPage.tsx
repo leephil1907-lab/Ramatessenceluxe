@@ -335,7 +335,7 @@ export const OrderSuccessPage: React.FC<{ isCallback?: boolean }> = ({ isCallbac
                   </div>
 
                   <div className="mt-6 flex flex-wrap gap-2">
-                    <span className="bg-obsidian px-3 py-1.5 text-xs font-semibold text-white">Payment: {STATUS_LABELS[order.paymentStatus] || order.paymentStatus}</span>
+                    <span className="rounded-full border border-[#ecd48c] bg-[#fff7dc] px-3 py-1.5 text-xs font-semibold text-ink">Payment: {STATUS_LABELS[order.paymentStatus] || order.paymentStatus}</span>
                     <span className="bg-cream px-3 py-1.5 text-xs font-semibold text-ink ring-1 ring-gold-soft">Status: {STATUS_LABELS[order.orderStatus] || order.orderStatus}</span>
                     <span className="bg-cream px-3 py-1.5 text-xs font-semibold text-ink ring-1 ring-gold-soft">Method: {order.paymentMethod.replace('_', ' ').toUpperCase()}</span>
                   </div>
@@ -423,7 +423,7 @@ export const OrderSuccessPage: React.FC<{ isCallback?: boolean }> = ({ isCallbac
                     {previewUrl && (
                       <div className="relative mt-5 inline-block border border-sand bg-cream p-2">
                         <img src={previewUrl} alt="Selected transfer receipt preview" className="max-h-64 w-auto object-contain" />
-                        <button type="button" onClick={() => pickFile(null)} aria-label="Remove selected image" className="absolute top-3 right-3 bg-obsidian p-1.5 text-white">
+                        <button type="button" onClick={() => pickFile(null)} aria-label="Remove selected image" className="absolute top-3 right-3 rounded-full border border-sand bg-white p-1.5 text-ink shadow">
                           <X size={14} />
                         </button>
                       </div>

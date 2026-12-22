@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Eye, Heart, ShoppingBag } from 'lucide-react';
+import { motion } from 'framer-motion';
 import type { Product } from '../lib/types';
 import { formatNgn } from '../lib/api';
 import { Link } from '../lib/router';
@@ -11,12 +12,23 @@ const PLACEHOLDER = '/assets/brand/placeholder-1000x1250.svg';
 export const ProductCard: React.FC<{ product: Product; compact?: boolean }> = ({ product }) => {
   const { addToCart, wishlist, toggleWishlist } = useStore();
   const [imgSrc, setImgSrc] = useState(product.imageUrl || PLACEHOLDER);
+  useEffect(() => {
+    setImgSrc(product.imageUrl || PLACEHOLDER);
+  }, [product.imageUrl]);
+
   const saved = wishlist.includes(product.id);
   const label = product.badge || (product.bestseller ? 'Bestseller' : product.newArrival ? 'New Arrival' : product.featured ? 'Featured' : '');
+  const sizeTag = product.sizeMl ? `${product.sizeMl}ml` : product.defaultSize;
 
   return (
-    <article className="group flex flex-col border border-[#ede5d8] bg-paper transition-shadow duration-300 hover:shadow-[0_16px_40px_rgba(20,16,13,0.08)]">
-      <div className="relative aspect-[4/5] overflow-hidden bg-[#f3efe8]">
+    <motion.article
+      initial={{ opacity: 0, y: 18 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-30px' }}
+      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+      className="group flex flex-col overflow-hidden rounded-2xl border border-[#efe5d0] bg-white transition duration-300 hover:-translate-y-1 hover:border-gold/60 hover:shadow-[0_22px_46px_-20px_rgba(185,138,47,0.38)]"
+    >
+      <div className="relative aspect-[4/5] overflow-hidden bg-cream">
         <Link to={`/product/${encodeURIComponent(product.slug)}`} className="block h-full w-full" aria-label={product.name}>
           <img
             src={imgSrc}
@@ -27,74 +39,74 @@ export const ProductCard: React.FC<{ product: Product; compact?: boolean }> = ({
           />
         </Link>
         {label && (
-          <span className="pointer-events-none absolute top-3 left-3 bg-obsidian/85 px-2.5 py-1 text-[11px] font-medium tracking-wide text-gold-soft backdrop-blur-sm">
+          <span className="pointer-events-none absolute top-2.5 left-2.5 max-w-[72%] truncate rounded-full border border-[#ecd59d] bg-[#fff9e8]/95 px-2.5 py-1 text-[9.5px] font-bold tracking-wide text-[#855c15] shadow-sm sm:top-3 sm:left-3 sm:text-[11px]">
             {label}
           </span>
         )}
-        <div className="absolute top-3 right-3 flex flex-col gap-1.5">
+        <div className="absolute top-2.5 right-2.5 flex flex-col gap-1.5 sm:top-3 sm:right-3">
           <button
             type="button"
             onClick={() => toggleWishlist(product.id)}
             aria-label={saved ? 'Remove from wishlist' : 'Save to wishlist'}
             title={saved ? 'Saved to wishlist' : 'Save to wishlist'}
-            className="flex h-10 w-10 items-center justify-center bg-white text-ink shadow-sm transition hover:bg-cream"
+            className="flex h-8 w-8 items-center justify-center rounded-full bg-white/95 text-ink shadow-md transition hover:scale-105 hover:text-gold sm:h-9 sm:w-9"
           >
-            <Heart size={17} className={saved ? 'fill-[#b98a2f] text-[#b98a2f]' : ''} />
+            <Heart size={15} className={saved ? 'fill-[#b98a2f] text-[#b98a2f]' : ''} />
           </button>
           <Link
             to={`/product/${encodeURIComponent(product.slug)}`}
             aria-label={`View details for ${product.name}`}
             title="View fragrance"
-            className="flex h-10 w-10 items-center justify-center bg-white text-ink shadow-sm transition hover:bg-cream"
+            className="hidden h-9 w-9 items-center justify-center rounded-full bg-white/95 text-ink shadow-md transition hover:scale-105 hover:text-gold sm:flex"
           >
-            <Eye size={17} />
+            <Eye size={15} />
           </Link>
         </div>
         {product.stock <= 0 && (
-          <div className="absolute inset-x-0 bottom-0 bg-obsidian/90 py-2 text-center text-xs font-semibold uppercase tracking-[0.2em] text-white">
-            Out of Stock
+          <div className="absolute inset-x-0 bottom-0 bg-[#f7bf17]/95 py-1.5 text-center text-[10px] font-bold uppercase tracking-[0.2em] text-ink">
+            Sold Out
           </div>
         )}
       </div>
 
-      <div className="flex flex-1 flex-col p-5">
-        <div className="flex items-center justify-between gap-2">
-          <p className="truncate text-[10.5px] font-semibold uppercase tracking-[0.18em] text-gold">
-            {product.scentFamily || product.category}
-          </p>
-          {product.reviewsCount > 0 && product.rating ? (
-            <span className="flex shrink-0 items-center gap-1 text-[11px] text-stone-600">
-              <Stars rating={product.rating} size={11} /> {product.rating.toFixed(1)}
-            </span>
-          ) : (
-            <span className="shrink-0 text-[11px] text-stone-400">{product.defaultSize}</span>
-          )}
-        </div>
+      <div className="flex flex-1 flex-col p-3 sm:p-5">
+        <p className="truncate text-[9.5px] font-bold uppercase tracking-[0.16em] text-gold sm:text-[10.5px]">
+          {product.category || product.scentFamily}
+        </p>
 
-        <h3 className="mt-2 font-editorial text-[25px] font-bold leading-[1.15] text-ink">
-          <Link to={`/product/${encodeURIComponent(product.slug)}`} className="transition-colors hover:text-gold">
+        <h3 className="mt-1.5 font-editorial text-[17px] font-bold leading-[1.15] text-ink sm:text-[23px]">
+          <Link to={`/product/${encodeURIComponent(product.slug)}`} className="line-clamp-2 transition-colors hover:text-gold">
             {product.name}
           </Link>
         </h3>
 
-        <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-stone-500">{product.shortDescription}</p>
+        <p className="mt-2 hidden text-xs leading-relaxed text-stone-500 line-clamp-2 sm:block">{product.shortDescription}</p>
 
-        <div className="mt-auto flex items-center justify-between gap-3 pt-5">
-          <div>
-            <div className="text-lg font-bold tracking-tight text-ink">{formatNgn(product.priceNgn)}</div>
-            <div className="text-[10px] uppercase tracking-wider text-stone-400">{product.defaultSize} · NGN</div>
+        <div className="mt-auto pt-3 sm:pt-4">
+          <div className="flex flex-wrap items-center justify-between gap-1">
+            <span className="rounded-md bg-cream px-2 py-0.5 text-[10px] font-semibold text-stone-600 ring-1 ring-[#efe5d0]">{sizeTag}</span>
+            {product.reviewsCount > 0 && product.rating ? (
+              <span className="flex shrink-0 items-center gap-1 text-[10px] text-stone-600">
+                <Stars rating={product.rating} size={10} /> {product.rating.toFixed(1)}
+              </span>
+            ) : null}
           </div>
-          <button
-            type="button"
-            disabled={product.stock <= 0 || !product.defaultVariant || product.defaultVariant.stock <= 0}
-            onClick={() => addToCart(product.id, product.defaultSize, 1)}
-            className="inline-flex items-center gap-2 border border-obsidian bg-obsidian px-3.5 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-paper transition hover:bg-gold hover:border-gold hover:text-obsidian disabled:cursor-not-allowed disabled:border-stone-200 disabled:bg-stone-100 disabled:text-stone-400"
-          >
-            <ShoppingBag size={13} />
-            {product.stock <= 0 ? 'Sold Out' : 'Add'}
-          </button>
+
+          <div className="mt-2.5 flex items-center justify-between gap-2">
+            <div className="min-w-0 text-[15px] font-extrabold tracking-tight text-ink sm:text-lg">{formatNgn(product.priceNgn)}</div>
+            <button
+              type="button"
+              disabled={product.stock <= 0 || !product.defaultVariant || product.defaultVariant.stock <= 0}
+              onClick={() => addToCart(product.id, product.defaultSize, 1)}
+              aria-label={`Add ${product.name} to bag`}
+              className="btn-gold inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-wider sm:px-3.5 sm:py-2 sm:text-[11px]"
+            >
+              <ShoppingBag size={12} />
+              <span>{product.stock <= 0 ? 'Sold' : 'Add'}</span>
+            </button>
+          </div>
         </div>
       </div>
-    </article>
+    </motion.article>
   );
 };

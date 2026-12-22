@@ -3,26 +3,28 @@
 @theme {
   --font-editorial: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  --color-paper: #fffdfa;
+  --color-paper: #ffffff;
   --color-cream: #fbf7ef;
-  --color-sand: #f1e9da;
-  --color-ink: #171411;
-  --color-obsidian: #14100d;
+  --color-sand: #efe4cf;
+  --color-ink: #1c160d;
+  --color-obsidian: #2a2114;
   --color-gold: #b98a2f;
-  --color-gold-soft: #ddbd76;
+  --color-gold-soft: #d9b968;
   --color-amber: #f7bf17;
 }
 
 html {
   scroll-behavior: smooth;
   font-family: var(--font-sans);
-  background-color: #fffdfa;
-  color: #171411;
+  background-color: #ffffff;
+  color: #1c160d;
 }
 
 body {
   margin: 0;
   overflow-x: hidden;
+  background-color: #ffffff;
+  color: #1c160d;
 }
 
 .font-editorial {
@@ -42,19 +44,32 @@ body {
   100% { background-position: 200% 0; }
 }
 
+@keyframes sunbeam-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(28px, -18px, 0) rotate(2deg); }
+}
+
+@keyframes gold-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(247, 191, 23, 0.38); }
+  50% { box-shadow: 0 0 0 12px rgba(247, 191, 23, 0); }
+}
+
 .skeleton-shimmer {
-  background: linear-gradient(90deg, #f3ede2 25%, #fbf8f2 50%, #f3ede2 75%);
+  background: linear-gradient(90deg, #f5eedf 25%, #fffaf0 50%, #f5eedf 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s ease-in-out infinite;
 }
 
 .btn-gold {
-  background-color: #f7bf17;
-  color: #14100d;
-  transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+  background: linear-gradient(135deg, #f9cf3d 0%, #f7bf17 45%, #e8a90b 100%);
+  color: #1c160d;
+  border: 1px solid rgba(185, 138, 47, 0.35);
+  box-shadow: 0 8px 22px -10px rgba(185, 138, 47, 0.65);
+  transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
 }
 .btn-gold:hover:not(:disabled) {
-  background-color: #e6b00d;
+  background: linear-gradient(135deg, #ffd84f 0%, #f7c428 45%, #f0b815 100%);
+  box-shadow: 0 12px 28px -10px rgba(185, 138, 47, 0.75);
 }
 .btn-gold:disabled {
   opacity: 0.5;
@@ -62,18 +77,36 @@ body {
 }
 
 .btn-obsidian {
-  background-color: #14100d;
-  color: #fffdfa;
-  transition: background-color 0.2s ease;
+  background: linear-gradient(135deg, #c99838 0%, #b98a2f 55%, #9e7020 100%);
+  color: #ffffff;
+  border: 1px solid rgba(146, 102, 24, 0.35);
+  box-shadow: 0 8px 20px -10px rgba(185, 138, 47, 0.55);
+  transition: filter 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
 }
 .btn-obsidian:hover:not(:disabled) {
-  background-color: #2a231d;
+  filter: brightness(1.06);
+  box-shadow: 0 12px 26px -10px rgba(185, 138, 47, 0.7);
 }
 .btn-obsidian:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
 
+.gold-card-shadow {
+  box-shadow: 0 18px 46px -22px rgba(185, 138, 47, 0.32), 0 2px 8px -4px rgba(28, 22, 13, 0.06);
+}
+
+.gold-text-gradient {
+  background: linear-gradient(100deg, #b98a2f 0%, #d4a53c 45%, #f7bf17 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
 .article-body p {
   line-height: 1.85;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }

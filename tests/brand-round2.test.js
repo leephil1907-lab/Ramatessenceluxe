@@ -8,14 +8,17 @@ describe('Round 2 luxury brand defaults & settings persistence', { concurrency: 
     try {
       const cfg = await (await app.request('GET', '/api/config')).json();
       assert.equal(cfg.brand.cacLabel, 'CAC Registered Business');
+      assert.equal(cfg.brand.cacRegNumber, '8147467');
+      assert.equal(cfg.brand.cacBusinessName, 'RAMAT_ESSENCE-LUXE');
+      assert.ok(!JSON.stringify(cfg).includes('32627683'), 'Private TIN never exposed in public config');
       assert.ok(Array.isArray(cfg.brand.heroSlides) && cfg.brand.heroSlides.length === 3, '3 default hero slides');
       const imgs = cfg.brand.heroSlides.map((s) => s.image);
       assert.deepEqual(imgs, [
-        '/assets/brand/hero-bottle.webp',
         '/assets/brand/hero-lady-yellow.webp',
-        '/assets/brand/hero-pov-lifestyle.webp',
-      ], 'Hero slides use real brand photos including mandatory yellow-sweater lady');
-      assert.ok(!imgs.some((u) => u.includes('aistudio') || u.includes('wa-review')), 'No generic AI photo or WhatsApp screenshot in hero defaults');
+        '/assets/brand/hero-gold-signature.webp',
+        '/assets/products/mixed-fragrance-quilted-crystal.webp',
+      ], 'Hero slides lead with yellow-sweater lady + clean golden products');
+      assert.ok(!imgs.some((u) => u.includes('aistudio') || u.includes('wa-review') || u.includes('pov') || u.includes('gift-luxury') || u.includes('gift-bags')), 'No shopping-bag/POV/WhatsApp text shots in hero defaults');
 
       assert.ok(Array.isArray(cfg.reviewsGallery), 'reviewsGallery is a plain string array');
       assert.equal(cfg.reviewsGallery.length, 7);
@@ -93,6 +96,7 @@ describe('Round 2 luxury brand defaults & settings persistence', { concurrency: 
       assert.ok(sample.html.includes('wa.me/2349066197997'));
       assert.ok(sample.html.includes('CAC Registered Business'));
       assert.ok(!sample.html.includes('<img src="/'), 'Email images are never broken root-relative URLs');
+      assert.ok(sample.html.includes('</title></head>') && sample.html.trim().endsWith('</html>') && !sample.html.includes('<<body'), 'Email HTML shell is well-formed from title to closing html');
 
       // Preview works even without RESEND_API_KEY (no fake sending).
       const prev = await app.adminApi('POST', '/api/admin/email/send', { preview: true, templateKey: 'new_arrival' });

@@ -73,14 +73,14 @@ export const BlogPostPage: React.FC<{ slug: string }> = ({ slug }) => {
 
   return (
     <article className="bg-paper">
-      <header className="bg-obsidian px-5 pt-12 pb-16 text-white sm:px-8">
+      <header className="bg-gradient-to-br from-[#fff4cf] via-[#fffaf0] to-white text-ink border-b border-[#efdfba] px-5 pt-12 pb-16">
         <div className="mx-auto max-w-4xl">
-          <Link to="/blog" className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-white/70 hover:text-amber">
+          <Link to="/blog" className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-stone-600 hover:text-gold">
             <ArrowLeft size={14} /> Back to The Ramat Journal
           </Link>
           <p className="mt-8 text-xs font-bold uppercase tracking-[0.25em] text-gold">{post.category}</p>
           <h1 className="mt-3 font-editorial text-4xl leading-[1.1] font-bold sm:text-5xl lg:text-[56px]">{post.title}</h1>
-          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-white/65">
+          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-stone-600">
             <span>{post.author}</span>
             <span>·</span>
             <span>{formatDateNice(post.publishedAt)}</span>

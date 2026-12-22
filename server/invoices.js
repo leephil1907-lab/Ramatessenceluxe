@@ -192,15 +192,15 @@ function renderBrandedDocument({ kind, docNumber, dateValue, s, sections, siteUr
   html, body { max-width: 100%; overflow-x: hidden; }
   body { margin: 0; background: #efe9de; font-family: 'Helvetica Neue', Arial, sans-serif; color: #171411; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .sheet { width: 100%; max-width: 800px; margin: 0 auto; background: #fffdfa; border: 1px solid #e5dccb; overflow: hidden; }
-  .masthead { background: #14100d; color: #fffdfa; padding: 26px 34px; border-bottom: 4px solid #c79a38; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+  .masthead { background: #fff6dc; color: #1c160d; padding: 26px 34px; border-bottom: 4px solid #f7bf17; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
   .brand-box { display: flex; align-items: center; gap: 14px; min-width: 0; }
   .brand-logo { width: 68px; height: 68px; object-fit: contain; flex-shrink: 0; display: block; }
-  .brand-name { font-family: Georgia, 'Times New Roman', serif; font-size: 25px; font-weight: bold; color: #f7bf17; line-height: 1.1; letter-spacing: 0.3px; }
-  .brand-tagline { font-family: Georgia, serif; font-style: italic; font-size: 13px; color: #ddbd76; margin-top: 5px; }
-  .brand-slogan { font-size: 10px; color: #d6cbb8; letter-spacing: 1.6px; text-transform: uppercase; margin-top: 4px; }
+  .brand-name { font-family: Georgia, 'Times New Roman', serif; font-size: 25px; font-weight: bold; color: #8a5e13; line-height: 1.1; letter-spacing: 0.3px; }
+  .brand-tagline { font-family: Georgia, serif; font-style: italic; font-size: 13px; color: #7a5618; margin-top: 5px; }
+  .brand-slogan { font-size: 10px; color: #6b5335; letter-spacing: 1.6px; text-transform: uppercase; margin-top: 4px; }
   .doc-kind { text-align: right; }
-  .doc-title { font-family: Georgia, serif; font-size: 26px; letter-spacing: 3px; color: #ffffff; font-weight: normal; text-transform: uppercase; }
-  .doc-number { font-size: 13px; font-weight: bold; color: #f7bf17; margin-top: 6px; }
+  .doc-title { font-family: Georgia, serif; font-size: 26px; letter-spacing: 3px; color: #1c160d; font-weight: normal; text-transform: uppercase; }
+  .doc-number { font-size: 13px; font-weight: bold; color: #8a5e13; margin-top: 6px; }
   .body { padding: 30px 34px; }
   .meta-grid { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px; margin-bottom: 24px; }
   .meta-col { flex: 1 1 240px; min-width: 0; }
@@ -214,7 +214,7 @@ function renderBrandedDocument({ kind, docNumber, dateValue, s, sections, siteUr
   .notes-box { flex: 1 1 260px; min-width: 0; font-size: 12px; color: #5f574e; line-height: 1.7; }
   .totals-box { width: 100%; max-width: 290px; flex-shrink: 0; }
   .t-row { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; font-size: 13px; }
-  .t-total { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; margin-top: 6px; border-top: 2px solid #14100d; font-size: 18px; font-weight: bold; }
+  .t-total { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; margin-top: 6px; border-top: 2px solid #b98a2f; font-size: 18px; font-weight: bold; }
   .footer { margin-top: 34px; padding-top: 18px; border-top: 1px solid #e5dccb; text-align: center; font-size: 11px; color: #6d655d; line-height: 1.8; }
   .footer strong { color: #14100d; }
   .footer a { color: #b98a2f; text-decoration: none; }
@@ -283,7 +283,7 @@ function renderBrandedDocument({ kind, docNumber, dateValue, s, sections, siteUr
       <div class="table-wrap">
         <table class="items">
           <thead>
-            <tr style="background:#14100d;color:#f7bf17;font-size:10px;text-transform:uppercase;letter-spacing:1px;">
+            <tr style="background:#f7bf17;color:#1c160d;font-size:10px;text-transform:uppercase;letter-spacing:1px;">
               <th style="padding:11px 8px;text-align:left;font-weight:700;">Fragrance &amp; Size</th>
               <th style="padding:11px 6px;text-align:center;font-weight:700;">Qty</th>
               <th style="padding:11px 6px;text-align:right;font-weight:700;">Unit Price</th>

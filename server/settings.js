@@ -30,22 +30,22 @@ const DEFAULT_RETURN_POLICY = 'Please inspect your order on delivery. If an item
 
 const DEFAULT_HERO_SLIDES = [
   {
-    image: '/assets/brand/hero-bottle.webp',
-    caption: 'Signature Extrait · Crafted to Make an Entrance',
-    position: 'center center',
-    mobilePosition: '76% center',
-  },
-  {
     image: '/assets/brand/hero-lady-yellow.webp',
-    caption: 'The Ramat Muse · Bold, Warm & Unforgettable',
-    position: 'center 16%',
-    mobilePosition: 'center top',
+    caption: 'The Ramat Muse · Confidence in Yellow',
+    position: 'center 14%',
+    mobilePosition: 'center 12%',
   },
   {
-    image: '/assets/brand/hero-pov-lifestyle.webp',
-    caption: "POV: One spray and the compliments won't stop.",
+    image: '/assets/brand/hero-gold-signature.webp',
+    caption: 'House Signature · Our Iconic Gold-Medallion Flacon',
     position: 'center center',
-    mobilePosition: 'center top',
+    mobilePosition: 'center center',
+  },
+  {
+    image: '/assets/products/mixed-fragrance-quilted-crystal.webp',
+    caption: 'Mixed Fragrance · Quilted Crystal Elegance',
+    position: 'center center',
+    mobilePosition: 'center center',
   },
 ];
 
@@ -113,9 +113,11 @@ const DEFAULT_SETTINGS = {
     tagline: 'Smell Like Luxury. Feel Like Royalty.',
     slogan: 'Evoke the essence of uniqueness',
     heroTitle: 'Smell Like Luxury. Feel Like Royalty.',
-    heroSubtitle: 'Long-lasting extraits, concentrated perfume oils, and curated gift sets priced in Naira (₦), delivered nationwide across Nigeria.',
+    heroSubtitle: 'A proudly CAC-registered Nigerian fragrance house creating rich concentrated perfume oils, signature sprays and luxury gift sets — made to linger beautifully and delivered to your doorstep across Nigeria.',
     heroSlides: DEFAULT_HERO_SLIDES,
     cacLabel: 'CAC Registered Business',
+    cacRegNumber: '8147467',
+    cacBusinessName: 'RAMAT_ESSENCE-LUXE',
   },
   contact: {
     email: 'ramatluxeessence44@gmail.com',
@@ -177,6 +179,8 @@ async function getSettingsSections(db) {
   }
   sections.brand.heroSlides = normalizeHeroSlides(sections.brand.heroSlides);
   sections.brand.cacLabel = String(sections.brand.cacLabel ?? '').slice(0, 80);
+  sections.brand.cacRegNumber = String(sections.brand.cacRegNumber ?? '8147467').slice(0, 40);
+  sections.brand.cacBusinessName = String(sections.brand.cacBusinessName ?? 'RAMAT_ESSENCE-LUXE').slice(0, 120);
   return sections;
 }
 
@@ -222,6 +226,8 @@ async function getPublicConfig(db, config) {
       heroSubtitle: String(s.brand.heroSubtitle || ''),
       heroSlides: normalizeHeroSlides(s.brand.heroSlides),
       cacLabel: String(s.brand.cacLabel || '').slice(0, 80),
+      cacRegNumber: String(s.brand.cacRegNumber || '').slice(0, 40),
+      cacBusinessName: String(s.brand.cacBusinessName || '').slice(0, 120),
     },
     contact: {
       email: 'ramatluxeessence44@gmail.com',
@@ -279,6 +285,8 @@ function sanitizeSettingsInput(body, currentSections) {
       heroSubtitle: b.heroSubtitle !== undefined ? str(b.heroSubtitle, 400) : currentSections.brand.heroSubtitle,
       heroSlides: b.heroSlides !== undefined ? sanitizeHeroSlidesInput(b.heroSlides) : normalizeHeroSlides(currentSections.brand.heroSlides),
       cacLabel: b.cacLabel !== undefined ? str(b.cacLabel, 80) : String(currentSections.brand.cacLabel ?? ''),
+      cacRegNumber: b.cacRegNumber !== undefined ? str(b.cacRegNumber, 40) : String(currentSections.brand.cacRegNumber ?? ''),
+      cacBusinessName: b.cacBusinessName !== undefined ? str(b.cacBusinessName, 120) : String(currentSections.brand.cacBusinessName ?? ''),
     };
   }
   if (body.contact && typeof body.contact === 'object') {

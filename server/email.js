@@ -163,10 +163,10 @@ function buildText({ b, heading, paragraphs = [], details = '', trackOrCtaUrl = 
 
 function buttonHtml(href, label, styleType = 'dark') {
   if (!href) return '';
-  const dark = styleType === 'dark';
-  const bg = dark ? '#14100d' : '#f3c438';
-  const color = dark ? '#f7bf17' : '#14100d';
-  return `<a href="${escapeHtml(href)}" target="_blank" style="display:inline-block;background:${bg};color:${color};padding:14px 26px;text-decoration:none;font-size:13px;font-weight:bold;letter-spacing:1px;border:1px solid ${dark ? '#14100d' : '#c79824'};border-radius:2px;margin:4px 8px 4px 0;">${escapeHtml(label)}</a>`;
+  const primary = styleType === 'dark';
+  const bg = primary ? '#f7bf17' : '#fff4d2';
+  const color = primary ? '#1c160d' : '#6b4b11';
+  return `<a href="${escapeHtml(href)}" target="_blank" style="display:inline-block;background:${bg};color:${color};padding:14px 26px;text-decoration:none;font-size:13px;font-weight:bold;letter-spacing:1px;border:1px solid ${primary ? '#c79824' : '#d9b968'};border-radius:6px;margin:4px 8px 4px 0;">${escapeHtml(label)}</a>`;
 }
 
 function emailShell(opts = {}) {
@@ -191,9 +191,9 @@ function emailShell(opts = {}) {
   const safeBrand = escapeHtml(explicitBrand || b.brandName);
 
   const socialHtmlLinks = [
-    b.social.instagram ? `<a href="${escapeHtml(b.social.instagram)}" target="_blank" style="color:#ddbd76;text-decoration:none;">Instagram</a>` : '',
-    b.social.tiktok ? `<a href="${escapeHtml(b.social.tiktok)}" target="_blank" style="color:#ddbd76;text-decoration:none;">TikTok</a>` : '',
-    b.social.facebook ? `<a href="${escapeHtml(b.social.facebook)}" target="_blank" style="color:#ddbd76;text-decoration:none;">Facebook</a>` : '',
+    b.social.instagram ? `<a href="${escapeHtml(b.social.instagram)}" target="_blank" style="color:#8a5e13;text-decoration:underline;">Instagram</a>` : '',
+    b.social.tiktok ? `<a href="${escapeHtml(b.social.tiktok)}" target="_blank" style="color:#8a5e13;text-decoration:underline;">TikTok</a>` : '',
+    b.social.facebook ? `<a href="${escapeHtml(b.social.facebook)}" target="_blank" style="color:#8a5e13;text-decoration:underline;">Facebook</a>` : '',
   ].filter(Boolean).join(' &nbsp;·&nbsp; ');
 
   const buttonsRow = (ctaUrl || cta2Url)
@@ -207,18 +207,18 @@ function emailShell(opts = {}) {
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f3eee4;">
     <tr>
       <td align="center" style="padding:24px 12px;">
-        <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background-color:#fffdfa;border:1px solid #e3d8c4;border-radius:4px;overflow:hidden;">
+        <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background-color:#fffdfa;border:1px solid #e8d7ad;border-radius:12px;overflow:hidden;">
           <tr>
-            <td style="background-color:#14100d;padding:24px 28px;border-bottom:3px solid #d8a934;">
+            <td style="background-color:#fff6dc;padding:24px 28px;border-bottom:3px solid #f7bf17;">
               <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="width:100%;">
                 <tr>
                   ${logo && /^https?:\/\//i.test(logo) ? `<td style="width:64px;vertical-align:middle;padding-right:14px;">
                     <img src="${escapeHtml(logo)}" width="62" height="62" alt="${safeBrand}" style="display:block;width:62px;height:62px;object-fit:contain;border:0;outline:none;text-decoration:none;" />
                   </td>` : ''}
                   <td style="vertical-align:middle;">
-                    <div style="font-family:Georgia,'Times New Roman',serif;font-size:25px;line-height:1.15;font-weight:bold;color:#f7bf17;">${safeBrand}</div>
-                    <div style="font-family:Georgia,'Times New Roman',serif;font-size:13px;font-style:italic;color:#ddbd76;margin-top:5px;">${escapeHtml(b.tagline)}</div>
-                    <div style="font-size:10px;color:#d7ccb9;letter-spacing:2px;text-transform:uppercase;margin-top:5px;">${escapeHtml(b.slogan || '')}</div>
+                    <div style="font-family:Georgia,'Times New Roman',serif;font-size:25px;line-height:1.15;font-weight:bold;color:#8a5e13;">${safeBrand}</div>
+                    <div style="font-family:Georgia,'Times New Roman',serif;font-size:13px;font-style:italic;color:#7a5618;margin-top:5px;">${escapeHtml(b.tagline)}</div>
+                    <div style="font-size:10px;color:#6b5335;letter-spacing:2px;text-transform:uppercase;margin-top:5px;">${escapeHtml(b.slogan || '')}</div>
                   </td>
                 </tr>
               </table>
@@ -235,18 +235,18 @@ function emailShell(opts = {}) {
             </td>
           </tr>
           <tr>
-            <td style="background-color:#1a1511;color:#f5efe4;padding:24px 28px;font-family:Arial,Helvetica,sans-serif;">
-              <div style="font-family:Georgia,serif;font-size:17px;font-weight:bold;color:#f7bf17;margin-bottom:6px;">${safeBrand}</div>
-              <div style="font-family:Georgia,serif;font-style:italic;font-size:13px;color:#ddbd76;margin-bottom:12px;">“${escapeHtml(b.tagline)}”</div>
-              <div style="font-size:12px;line-height:1.8;color:#e6dccb;">
-                ${b.cacLabel ? `<span style="color:#f7bf17;font-weight:bold;">✓ ${escapeHtml(b.cacLabel)}</span> &nbsp;·&nbsp; ` : ''}Online store · Nationwide delivery in Nigeria<br/>
-                ${b.whatsappUrl ? `<a href="${escapeHtml(b.whatsappUrl)}" target="_blank" style="color:#ddbd76;text-decoration:none;">WhatsApp: ${escapeHtml(b.whatsappDisplay || b.whatsappUrl)}</a>` : ''}
-                ${b.email ? ` &nbsp;·&nbsp; <a href="mailto:${escapeHtml(b.email)}" style="color:#ddbd76;text-decoration:none;">${escapeHtml(b.email)}</a>` : ''}
+            <td style="background-color:#fff6dc;border-top:2px solid #ecd48c;color:#2e2416;padding:24px 28px;font-family:Arial,Helvetica,sans-serif;">
+              <div style="font-family:Georgia,serif;font-size:17px;font-weight:bold;color:#8a5e13;margin-bottom:6px;">${safeBrand}</div>
+              <div style="font-family:Georgia,serif;font-style:italic;font-size:13px;color:#7a5618;margin-bottom:12px;">“${escapeHtml(b.tagline)}”</div>
+              <div style="font-size:12px;line-height:1.8;color:#4a3c28;">
+                ${b.cacLabel ? `<span style="color:#8a5e13;font-weight:bold;">✓ ${escapeHtml(b.cacLabel)}</span> &nbsp;·&nbsp; ` : ''}Online store · Nationwide delivery in Nigeria<br/>
+                ${b.whatsappUrl ? `<a href="${escapeHtml(b.whatsappUrl)}" target="_blank" style="color:#7a5618;text-decoration:underline;">WhatsApp: ${escapeHtml(b.whatsappDisplay || b.whatsappUrl)}</a>` : ''}
+                ${b.email ? ` &nbsp;·&nbsp; <a href="mailto:${escapeHtml(b.email)}" style="color:#7a5618;text-decoration:underline;">${escapeHtml(b.email)}</a>` : ''}
                 ${footerNote ? `<br/>${escapeHtml(footerNote)}` : ''}
               </div>
-              ${socialHtmlLinks ? `<div style="margin-top:12px;font-size:12px;color:#bfb5a8;">Follow us: ${socialHtmlLinks}</div>` : ''}
-              ${b.siteUrl ? `<div style="margin-top:8px;font-size:11px;"><a href="${escapeHtml(b.siteUrl)}" target="_blank" style="color:#a99c88;text-decoration:none;">${escapeHtml(b.siteUrl.replace(/^https?:\/\//, ''))}</a></div>` : ''}
-              ${unsubscribeUrl ? `<div style="margin-top:10px;font-size:11px;color:#a99c88;"><a href="${escapeHtml(unsubscribeUrl)}" style="color:#a99c88;">Unsubscribe from marketing emails</a></div>` : ''}
+              ${socialHtmlLinks ? `<div style="margin-top:12px;font-size:12px;color:#6b5844;">Follow us: ${socialHtmlLinks}</div>` : ''}
+              ${b.siteUrl ? `<div style="margin-top:8px;font-size:11px;"><a href="${escapeHtml(b.siteUrl)}" target="_blank" style="color:#6b5844;text-decoration:none;">${escapeHtml(b.siteUrl.replace(/^https?:\/\//, ''))}</a></div>` : ''}
+              ${unsubscribeUrl ? `<div style="margin-top:10px;font-size:11px;color:#6b5844;"><a href="${escapeHtml(unsubscribeUrl)}" style="color:#6b5844;text-decoration:underline;">Unsubscribe from marketing emails</a></div>` : ''}
             </td>
           </tr>
         </table>

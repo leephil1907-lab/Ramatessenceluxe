@@ -20,11 +20,11 @@ export const BlogPage: React.FC = () => {
 
   return (
     <div>
-      <section className="bg-obsidian px-5 py-16 text-white sm:px-8 lg:py-20">
+      <section className="bg-gradient-to-br from-[#fff4cf] via-[#fffaf0] to-white text-ink border-b border-[#efdfba] px-5 py-16 sm:px-8 lg:py-20">
         <div className="mx-auto max-w-[1360px]">
           <p className="text-xs font-semibold uppercase tracking-[0.28em] text-gold">Scent Notes, Craft &amp; Care</p>
           <h1 className="mt-4 font-editorial text-5xl font-bold sm:text-6xl">The Ramat Journal</h1>
-          <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/70 sm:text-base">
+          <p className="mt-4 max-w-xl text-sm leading-relaxed text-stone-600 sm:text-base">
             Thoughtful guides on choosing long-lasting scents for Nigeria’s weather, layering perfume oils, and finding gifts that truly impress.
           </p>
         </div>

@@ -92,7 +92,7 @@ export const InvoicesTab: React.FC = () => {
           <button type="button" onClick={load} className="inline-flex items-center gap-2 border border-[#ddd2be] bg-white px-4 py-2.5 text-xs font-semibold text-ink hover:border-gold">
             <RefreshCw size={14} /> Refresh
           </button>
-          <button type="button" onClick={() => { setCreateOpen(true); setErr(''); }} className="inline-flex items-center gap-2 bg-obsidian px-5 py-2.5 text-xs font-bold text-amber">
+          <button type="button" onClick={() => { setCreateOpen(true); setErr(''); }} className="inline-flex items-center gap-2 bg-[#f7bf17] px-5 py-2.5 text-xs font-bold text-ink">
             <FilePlus2 size={14} /> Create Invoice
           </button>
         </div>
@@ -127,7 +127,7 @@ export const InvoicesTab: React.FC = () => {
                     <td className="px-4 py-3.5 text-stone-600">{dateShort(inv.createdAt)}</td>
                     <td className="px-4 py-3.5 font-bold text-ink">{money(inv.total)}</td>
                     <td className="px-4 py-3.5 text-right">
-                      <button type="button" onClick={() => setInvoiceId(inv.id)} className="inline-flex items-center gap-1.5 bg-obsidian px-3.5 py-2 text-xs font-bold text-amber hover:bg-[#2a231d]">
+                      <button type="button" onClick={() => setInvoiceId(inv.id)} className="inline-flex items-center gap-1.5 bg-[#f7bf17] px-3.5 py-2 text-xs font-bold text-ink hover:bg-[#f0b40c]">
                         View / Print / Email
                       </button>
                     </td>
@@ -157,8 +157,8 @@ export const InvoicesTab: React.FC = () => {
         <form id="create-invoice-form" onSubmit={createInvoice} className="space-y-5">
           {err && <div className="border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-800">{err}</div>}
           <div className="flex gap-2">
-            <button type="button" onClick={() => setCreateMode('order')} className={`px-4 py-2 text-xs font-bold ${createMode === 'order' ? 'bg-obsidian text-amber' : 'bg-cream text-stone-700'}`}>From Existing Order</button>
-            <button type="button" onClick={() => setCreateMode('custom')} className={`px-4 py-2 text-xs font-bold ${createMode === 'custom' ? 'bg-obsidian text-amber' : 'bg-cream text-stone-700'}`}>Custom Invoice</button>
+            <button type="button" onClick={() => setCreateMode('order')} className={`px-4 py-2 text-xs font-bold ${createMode === 'order' ? 'bg-[#f7bf17] text-ink' : 'bg-cream text-stone-700'}`}>From Existing Order</button>
+            <button type="button" onClick={() => setCreateMode('custom')} className={`px-4 py-2 text-xs font-bold ${createMode === 'custom' ? 'bg-[#f7bf17] text-ink' : 'bg-cream text-stone-700'}`}>Custom Invoice</button>
           </div>
 
           {createMode === 'order' ? (

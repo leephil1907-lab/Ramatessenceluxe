@@ -27,12 +27,12 @@ export const Modal: React.FC<{
     <div className="fixed inset-0 z-[150] flex items-start justify-center overflow-y-auto p-3 sm:p-6 md:p-8" role="dialog" aria-modal="true">
       <div className="fixed inset-0 bg-[#14100d]/60 backdrop-blur-[2px]" onClick={onClose} />
       <div className={`relative my-auto w-full ${maxWidth} border border-sand bg-[#fffdfa] text-ink shadow-2xl`}>
-        <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-sand bg-obsidian px-5 py-4 text-white sm:px-7">
+        <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-[#ecd48c] bg-gradient-to-r from-[#fff4cf] via-[#fffbf0] to-white px-5 py-4 text-ink sm:px-7">
           <div>
             <h2 className="font-editorial text-2xl font-bold leading-tight sm:text-3xl">{title}</h2>
-            {subtitle && <p className="mt-1 text-xs text-white/60">{subtitle}</p>}
+            {subtitle && <p className="mt-1 text-xs text-stone-600">{subtitle}</p>}
           </div>
-          <button type="button" onClick={onClose} aria-label="Close dialog" className="p-1.5 text-white/80 hover:bg-white/10 hover:text-white">
+          <button type="button" onClick={onClose} aria-label="Close dialog" className="p-1.5 text-stone-600 hover:bg-[#fff1c2] hover:text-ink">
             <X size={22} />
           </button>
         </div>
@@ -52,7 +52,7 @@ export function StatusBadge({ tone = 'neutral', children }: { tone?: 'green' | '
     amber: 'bg-amber-100 text-amber-900 ring-amber-200',
     red: 'bg-red-100 text-red-800 ring-red-200',
     blue: 'bg-sky-100 text-sky-900 ring-sky-200',
-    dark: 'bg-obsidian text-amber ring-obsidian',
+    dark: 'bg-[#f7bf17] text-ink ring-[#e5b321]',
     neutral: 'bg-stone-200 text-stone-700 ring-stone-300',
   };
   return (

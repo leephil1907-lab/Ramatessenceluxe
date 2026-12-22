@@ -78,7 +78,7 @@ export const InvoiceModal: React.FC<{ invoiceId: string | null; onClose: () => v
             <button type="button" onClick={onClose} className="border border-[#dfd5c3] bg-white px-4 py-2.5 text-xs font-bold text-ink hover:border-gold">
               Close
             </button>
-            <button type="button" disabled={!html} onClick={doPrint} className="inline-flex items-center gap-2 bg-obsidian px-5 py-2.5 text-xs font-bold text-amber hover:bg-[#2a231d]">
+            <button type="button" disabled={!html} onClick={doPrint} className="inline-flex items-center gap-2 bg-[#f7bf17] px-5 py-2.5 text-xs font-bold text-ink hover:bg-[#f0b40c]">
               <Printer size={14} /> Print / Save PDF
             </button>
           </div>

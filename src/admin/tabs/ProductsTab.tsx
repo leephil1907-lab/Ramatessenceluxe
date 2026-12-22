@@ -337,7 +337,7 @@ export const ProductsTab: React.FC<{ focus: NavigateOptions | null; onClearFocus
           <button type="button" onClick={loadProducts} className="inline-flex items-center gap-2 border border-[#ddd2be] bg-white px-4 py-2.5 text-xs font-semibold text-ink hover:border-gold">
             <RefreshCw size={14} /> Refresh
           </button>
-          <button type="button" onClick={openNewProduct} className="inline-flex items-center gap-2 bg-obsidian px-5 py-2.5 text-xs font-bold text-amber transition hover:bg-[#2a231d]">
+          <button type="button" onClick={openNewProduct} className="inline-flex items-center gap-2 bg-[#f7bf17] px-5 py-2.5 text-xs font-bold text-ink transition hover:bg-[#f0b40c]">
             <Plus size={15} /> Add New Product
           </button>
         </div>
@@ -362,7 +362,7 @@ export const ProductsTab: React.FC<{ focus: NavigateOptions | null; onClearFocus
               key={st}
               type="button"
               onClick={() => setVisibilityFilter(st)}
-              className={`px-3 py-2 font-semibold capitalize transition ${visibilityFilter === st ? 'bg-obsidian text-white' : 'bg-cream text-stone-600 hover:bg-sand'}`}
+              className={`px-3 py-2 font-semibold capitalize transition ${visibilityFilter === st ? 'bg-[#f7bf17] text-ink' : 'bg-cream text-stone-600 hover:bg-sand'}`}
             >
               {st} ({st === 'all' ? products.length : products.filter((p) => st === 'active' ? p.active : !p.active).length})
             </button>
@@ -542,9 +542,9 @@ export const ProductsTab: React.FC<{ focus: NavigateOptions | null; onClearFocus
               </label>
 
               <label className={`${labelCls} sm:col-span-2`}>
-                Edition / Inspired-By Label (subtitle line — editable)
+                Edition / Subtitle Label (optional — editable)
                 <input value={form.inspiredBy} onChange={(e) => setForm({ ...form, inspiredBy: e.target.value })} placeholder="House Original Edition" className={inputCls} />
-                <span className="mt-1 block text-[10px] font-normal text-stone-400">Use clear wording like "Inspired by [scent]" for inspired-by blends, or an edition label for house originals.</span>
+                <span className="mt-1 block text-[10px] font-normal text-stone-400">Optional short label (for example "House Signature" or "Pure Perfume Oil") — leave blank for a clean house bottle title.</span>
               </label>
 
               <label className={`${labelCls} sm:col-span-2 lg:col-span-3`}>
@@ -663,7 +663,7 @@ export const ProductsTab: React.FC<{ focus: NavigateOptions | null; onClearFocus
                     type="button"
                     disabled={uploadingTarget !== null}
                     onClick={() => mainFileRef.current?.click()}
-                    className="inline-flex items-center gap-2 bg-obsidian px-4 py-2.5 text-xs font-bold text-white hover:bg-[#2a231d]"
+                    className="inline-flex items-center gap-2 bg-[#f7bf17] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#f0b40c]"
                   >
                     {uploadingTarget === 'main' ? <Loader2 size={14} className="animate-spin" /> : <Upload size={14} />}
                     {uploadingTarget === 'main' ? 'Uploading Photo…' : 'Upload Photo from Device'}
@@ -715,7 +715,7 @@ export const ProductsTab: React.FC<{ focus: NavigateOptions | null; onClearFocus
               </div>
               <div className="mt-3 flex flex-wrap gap-2">
                 <input value={galleryUrlInput} onChange={(e) => setGalleryUrlInput(e.target.value)} placeholder="Paste an image URL to add to gallery (https://...)" className="min-w-[220px] flex-1 border border-[#dfd5c3] bg-white px-3 py-2 text-xs text-ink outline-none focus:border-gold" />
-                <button type="button" onClick={addGalleryUrl} className="border border-obsidian px-4 py-2 text-xs font-bold text-ink hover:bg-obsidian hover:text-white">Add URL</button>
+                <button type="button" onClick={addGalleryUrl} className="border border-[#e5b321] px-4 py-2 text-xs font-bold text-ink hover:bg-[#fff3cf] hover:text-ink">Add URL</button>
               </div>
             </div>
           </section>

@@ -70,6 +70,8 @@ export interface PublicConfig {
     heroSubtitle: string;
     heroSlides: HeroSlide[];
     cacLabel: string;
+    cacRegNumber: string;
+    cacBusinessName: string;
   };
   contact: {
     email: string;
@@ -313,7 +315,7 @@ export interface AdminOverview {
 }
 
 export interface SettingsSections {
-  brand: { name: string; tagline: string; slogan: string; heroTitle: string; heroSubtitle: string; heroSlides: HeroSlide[]; cacLabel: string };
+  brand: { name: string; tagline: string; slogan: string; heroTitle: string; heroSubtitle: string; heroSlides: HeroSlide[]; cacLabel: string; cacRegNumber: string; cacBusinessName: string };
   contact: { email: string; secondaryEmail: string; whatsapp: string; supportHours: string };
   social: { instagram: string; facebook: string; tiktok: string; googleBusiness?: string };
   payments: { currency: string; paystackPublicKey: string; bankName: string; accountName: string; accountNumber: string };

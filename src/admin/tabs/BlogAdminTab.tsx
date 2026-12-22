@@ -182,7 +182,7 @@ export const BlogAdminTab: React.FC = () => {
         </div>
         <div className="flex gap-2">
           <button type="button" onClick={load} className="inline-flex items-center gap-2 border border-[#ddd2be] bg-white px-4 py-2.5 text-xs font-semibold text-ink"><RefreshCw size={14} /> Refresh</button>
-          <button type="button" onClick={() => { setDraft({ ...BLANK, sections: [{ ...BLANK.sections[0] }] }); setErr(''); setEditorOpen(true); }} className="inline-flex items-center gap-2 bg-obsidian px-5 py-2.5 text-xs font-bold text-amber">
+          <button type="button" onClick={() => { setDraft({ ...BLANK, sections: [{ ...BLANK.sections[0] }] }); setErr(''); setEditorOpen(true); }} className="inline-flex items-center gap-2 bg-[#f7bf17] px-5 py-2.5 text-xs font-bold text-ink">
             <Plus size={14} /> New Article
           </button>
         </div>

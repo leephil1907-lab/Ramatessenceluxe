@@ -41,13 +41,13 @@ export const CartDrawer: React.FC = () => {
     <div className="fixed inset-0 z-[105]" role="dialog" aria-modal="true" aria-label="Shopping bag">
       <div className="absolute inset-0 bg-black/50 backdrop-blur-[2px]" onClick={() => setCartOpen(false)} />
       <aside className="absolute inset-y-0 right-0 flex w-full max-w-[430px] flex-col bg-paper shadow-2xl">
-        <div className="flex items-center justify-between border-b border-sand bg-obsidian px-6 py-5 text-white">
+        <div className="flex items-center justify-between border-b border-[#f0dfae] bg-gradient-to-r from-[#fff2c2] to-white px-6 py-5 text-ink">
           <div className="flex items-center gap-2.5">
-            <ShoppingBag size={18} className="text-amber" />
+            <ShoppingBag size={18} className="text-gold" />
             <h2 className="font-editorial text-2xl font-semibold">Your Shopping Bag</h2>
-            <span className="text-xs font-semibold text-amber">({cartCount})</span>
+            <span className="text-xs font-semibold text-gold">({cartCount})</span>
           </div>
-          <button type="button" onClick={() => setCartOpen(false)} aria-label="Close bag" className="p-1.5 text-white/80 hover:text-white">
+          <button type="button" onClick={() => setCartOpen(false)} aria-label="Close bag" className="p-1.5 text-stone-600 hover:text-ink">
             <X size={22} />
           </button>
         </div>

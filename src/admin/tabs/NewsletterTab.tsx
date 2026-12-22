@@ -125,7 +125,7 @@ export const NewsletterTab: React.FC = () => {
             preview: true,
             subject: subject || 'Your Email Subject Preview',
             heading: selectedTpl?.heading || subject || undefined,
-            message: message || 'Write your message on the left to see the luxury branded preview here.\n\nEvery email includes your logo, gold-on-black identity, CAC trust and social links.',
+            message: message || 'Write your message on the left to see the luxury branded preview here.\n\nEvery email includes your logo, signature gold and ivory identity, CAC trust and social links.',
             templateKey: selectedKey || undefined,
           },
         });
@@ -219,7 +219,7 @@ export const NewsletterTab: React.FC = () => {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="font-editorial text-3xl font-bold text-ink">Newsletter &amp; Email Center</h2>
-          <p className="text-xs text-stone-500">Luxury black, gold &amp; cream emails with your brand seal, WhatsApp link, CAC trust and Instagram, TikTok &amp; Facebook links — with 100% honest Resend logging.</p>
+          <p className="text-xs text-stone-500">Luxury white, gold &amp; cream emails with your brand seal, WhatsApp link, CAC trust and Instagram, TikTok &amp; Facebook links — with 100% honest Resend logging.</p>
         </div>
         <button type="button" onClick={load} className="inline-flex items-center gap-2 border border-[#ddd2be] bg-white px-4 py-2.5 text-xs font-semibold text-ink hover:border-gold">
           <RefreshCw size={14} /> Refresh Logs
@@ -249,8 +249,8 @@ export const NewsletterTab: React.FC = () => {
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h3 className="font-editorial text-2xl font-bold text-ink">Compose Branded Email</h3>
             <div className="flex border border-sand bg-cream p-1">
-              <button type="button" onClick={() => setMode('campaign')} className={`px-3 py-1.5 text-xs font-bold ${mode === 'campaign' ? 'bg-obsidian text-amber' : 'text-stone-600'}`}>Campaign</button>
-              <button type="button" onClick={() => setMode('single')} className={`px-3 py-1.5 text-xs font-bold ${mode === 'single' ? 'bg-obsidian text-amber' : 'text-stone-600'}`}>One Person</button>
+              <button type="button" onClick={() => setMode('campaign')} className={`px-3 py-1.5 text-xs font-bold ${mode === 'campaign' ? 'bg-[#f7bf17] text-ink' : 'text-stone-600'}`}>Campaign</button>
+              <button type="button" onClick={() => setMode('single')} className={`px-3 py-1.5 text-xs font-bold ${mode === 'single' ? 'bg-[#f7bf17] text-ink' : 'text-stone-600'}`}>One Person</button>
             </div>
           </div>
 
@@ -349,7 +349,7 @@ export const NewsletterTab: React.FC = () => {
               <h3 className="flex items-center gap-2 font-editorial text-2xl font-bold text-ink"><Users size={18} className="text-gold" /> Subscribers</h3>
               <p className="text-[11px] text-stone-500">{counts.subscribed} subscribed · {counts.unsubscribed} unsubscribed</p>
             </div>
-            <button type="button" onClick={() => setAddOpen(true)} className="inline-flex items-center gap-1 bg-obsidian px-3 py-2 text-xs font-bold text-amber">
+            <button type="button" onClick={() => setAddOpen(true)} className="inline-flex items-center gap-1 bg-[#f7bf17] px-3 py-2 text-xs font-bold text-ink">
               <Plus size={13} /> Add
             </button>
           </div>
@@ -384,20 +384,20 @@ export const NewsletterTab: React.FC = () => {
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <h3 className="font-editorial text-2xl font-bold text-ink sm:text-3xl">Luxury Email Design &amp; Automatic Events</h3>
-            <p className="mt-1 text-xs text-stone-500">Preview any automated order/fulfillment email or see your own draft wrapped in your black, gold &amp; cream brand shell.</p>
+            <p className="mt-1 text-xs text-stone-500">Preview any automated order/fulfillment email or see your own draft wrapped in your bright white, gold &amp; cream brand shell.</p>
           </div>
           <div className="flex border border-sand bg-cream p-1">
             <button
               type="button"
               onClick={() => setPreviewMode('draft')}
-              className={`px-3 py-1.5 text-xs font-bold ${previewMode === 'draft' ? 'bg-obsidian text-amber' : 'text-stone-600'}`}
+              className={`px-3 py-1.5 text-xs font-bold ${previewMode === 'draft' ? 'bg-[#f7bf17] text-ink' : 'text-stone-600'}`}
             >
               My Draft Preview
             </button>
             <button
               type="button"
               onClick={() => setPreviewMode('template')}
-              className={`px-3 py-1.5 text-xs font-bold ${previewMode === 'template' ? 'bg-obsidian text-amber' : 'text-stone-600'}`}
+              className={`px-3 py-1.5 text-xs font-bold ${previewMode === 'template' ? 'bg-[#f7bf17] text-ink' : 'text-stone-600'}`}
             >
               Full Template Design
             </button>
@@ -416,7 +416,7 @@ export const NewsletterTab: React.FC = () => {
                     key={t.key}
                     type="button"
                     onClick={() => { setPreviewKey(t.key); setPreviewMode('template'); }}
-                    className={`rounded-sm px-3 py-1.5 text-[11px] font-semibold transition ${active ? 'bg-obsidian text-amber ring-1 ring-gold' : 'border border-sand bg-white text-stone-700 hover:border-gold'}`}
+                    className={`rounded-sm px-3 py-1.5 text-[11px] font-semibold transition ${active ? 'bg-[#f7bf17] text-ink ring-1 ring-gold' : 'border border-sand bg-white text-stone-700 hover:border-gold'}`}
                   >
                     {t.label}
                   </button>
@@ -426,9 +426,9 @@ export const NewsletterTab: React.FC = () => {
           </div>
         )}
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-sm bg-obsidian px-4 py-3 text-xs text-white">
-          <p className="truncate"><span className="font-bold text-gold-soft">Subject:</span> {activePreviewSubject || (previewLoading ? 'Rendering preview…' : 'Preview')}</p>
-          <span className="text-[10px] uppercase tracking-wider text-white/60">Sample preview · uses real store details</span>
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#ecd48c] bg-[#fff9e8] px-4 py-3 text-xs text-ink">
+          <p className="truncate"><span className="font-bold text-gold">Subject:</span> {activePreviewSubject || (previewLoading ? 'Rendering preview…' : 'Preview')}</p>
+          <span className="text-[10px] uppercase tracking-wider text-stone-500">Sample preview · uses real store details</span>
         </div>
         {activePreviewNote && (
           <p className="mt-2 text-xs italic text-stone-600">{activePreviewNote}</p>

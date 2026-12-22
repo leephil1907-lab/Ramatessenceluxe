@@ -29,7 +29,7 @@ export const ShopPage: React.FC = () => {
   const [savedOnly, setSavedOnly] = useState(initial.saved);
   const [sort, setSort] = useState(initial.sort);
 
-  usePageMeta('The Fragrance Vault — Shop Luxury Fragrances', 'Browse Ramat Essence Luxe perfume oils, extraits, travel sprays and gift sets — priced in Naira with nationwide delivery.');
+  usePageMeta('Shop Luxury Fragrances & Perfume Oils — Ramat Essence Luxe', 'Browse Ramat Essence Luxe eau de parfums, concentrated perfume oils and discovery gift sets — priced in Naira with nationwide delivery.');
 
   // Sync filters when user clicks category links while already on /shop (URL search string changes).
   useEffect(() => {
@@ -57,8 +57,11 @@ export const ShopPage: React.FC = () => {
   }, [category, family, gender, search, savedOnly, sort]);
 
   const categories = useMemo(() => {
-    const list = Array.from(new Set(products.map((p) => p.category).filter(Boolean)));
-    return ['All', ...list];
+    const preferred = ['Eau de Parfum', 'Perfume Oils', 'Discovery Sets'];
+    const present = new Set(products.map((p) => p.category).filter(Boolean));
+    const ordered = preferred.filter((c) => present.has(c));
+    for (const c of Array.from(present)) if (!ordered.includes(c)) ordered.push(c);
+    return ['All', ...ordered];
   }, [products]);
 
   const families = useMemo(() => {
@@ -99,37 +102,38 @@ export const ShopPage: React.FC = () => {
   };
 
   return (
-    <div className="mx-auto max-w-[1360px] px-5 py-10 sm:px-8 lg:px-10 lg:py-12">
+    <div className="bg-gradient-to-b from-[#fffaf0] via-white to-white pb-16">
+      <div className="mx-auto max-w-[1360px] px-4 pt-6 sm:px-8 sm:pt-10 lg:px-10">
       <div className="text-xs text-stone-500">
         <Link to="/" className="hover:text-gold">Home</Link>
         <span className="mx-2 text-stone-300">/</span>
-        <span className="text-ink">Shop Vault</span>
+        <span className="text-ink">Shop Collection</span>
       </div>
 
-      <div className="mt-7 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+      <div className="mt-5 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
         <div className="max-w-2xl">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-gold">
+          <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-gold">
             {savedOnly ? 'YOUR SAVED SCENTS' : 'RAMAT ESSENCE LUXE COLLECTION'} · {productsLoading ? '...' : `${filtered.length} ${filtered.length === 1 ? 'Item' : 'Items'}`}
           </p>
-          <h1 className="mt-2 font-editorial text-5xl font-bold tracking-tight text-ink sm:text-[58px]">
-            {savedOnly ? 'Your Wishlist' : 'The Fragrance Vault'}
+          <h1 className="mt-2 font-editorial text-[42px] font-bold leading-[1.05] tracking-tight text-ink sm:text-[58px]">
+            {savedOnly ? 'Your Wishlist' : 'Smell Like Luxury'}
           </h1>
-          <p className="mt-2 max-w-xl text-sm leading-relaxed text-stone-500">
+          <p className="mt-3 max-w-xl text-sm leading-relaxed text-stone-600">
             {savedOnly
               ? 'Scents you have bookmarked, ready to explore and order whenever you are.'
-              : 'Concentrated perfume oils, rich extraits and curated sets — priced transparently in Naira with nationwide delivery.'}
+              : 'Single signature bottles, concentrated pure perfume oils and curated discovery sets — clear ml sizes, honest Naira prices and delivery nationwide.'}
           </p>
         </div>
 
         <div className="relative w-full lg:w-[360px]">
-          <Search size={17} className="absolute top-1/2 left-4 -translate-y-1/2 text-stone-400" />
+          <Search size={17} className="absolute top-1/2 left-4 -translate-y-1/2 text-gold" />
           <input
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search Oud, Vanilla, Amber, Sets..."
+            placeholder="Search oud, vanilla, oil, gift set..."
             aria-label="Search fragrances"
-            className="w-full border border-[#e2d8c5] bg-paper py-3.5 pr-10 pl-11 text-sm text-ink outline-none transition focus:border-gold"
+            className="w-full rounded-full border border-[#e7d5ac] bg-white py-3.5 pr-10 pl-11 text-sm text-ink shadow-sm outline-none transition focus:border-gold focus:ring-2 focus:ring-amber/20"
           />
           {search && (
             <button type="button" onClick={() => setSearch('')} aria-label="Clear search" className="absolute top-1/2 right-3 -translate-y-1/2 text-stone-400 hover:text-ink">
@@ -140,8 +144,8 @@ export const ShopPage: React.FC = () => {
       </div>
 
       {/* Category tabs + secondary filters */}
-      <div className="mt-8 flex flex-col gap-5 border-b border-[#e8dfd0] pb-4 lg:flex-row lg:items-center lg:justify-between">
-        <div className="no-scrollbar flex items-center gap-6 overflow-x-auto" role="tablist" aria-label="Product categories">
+      <div className="mt-7 flex flex-col gap-4 rounded-2xl border border-[#f0e5ce] bg-white p-3.5 shadow-sm sm:p-5 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Product categories">
           {categories.map((cat) => {
             const active = category === cat && !savedOnly;
             return (
@@ -151,12 +155,13 @@ export const ShopPage: React.FC = () => {
                 role="tab"
                 aria-selected={active}
                 onClick={() => { setCategory(cat); setSavedOnly(false); }}
-                className={`relative shrink-0 py-2 text-sm font-medium transition ${
-                  active ? 'font-bold text-ink' : 'text-stone-500 hover:text-ink'
+                className={`shrink-0 rounded-full px-3.5 py-2 text-xs font-semibold transition sm:text-sm ${
+                  active
+                    ? 'bg-[#f7bf17] text-ink shadow-sm'
+                    : 'bg-cream text-stone-600 hover:bg-[#fff2c9] hover:text-ink'
                 }`}
               >
                 {cat}
-                {active && <span className="absolute inset-x-0 -bottom-[17px] h-[2px] bg-gold" />}
               </button>
             );
           })}
@@ -164,9 +169,9 @@ export const ShopPage: React.FC = () => {
             <button
               type="button"
               onClick={() => { setSavedOnly(true); setCategory('All'); }}
-              className={`inline-flex shrink-0 items-center gap-1.5 py-2 text-sm font-medium transition ${savedOnly ? 'font-bold text-gold' : 'text-stone-500 hover:text-ink'}`}
+              className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold transition sm:text-sm ${savedOnly ? 'bg-amber text-ink' : 'bg-cream text-stone-600 hover:text-ink'}`}
             >
-              <Heart size={14} className={savedOnly ? 'fill-gold text-gold' : ''} /> Saved ({wishlist.length})
+              <Heart size={13} className={savedOnly ? 'fill-ink text-ink' : ''} /> Saved ({wishlist.length})
             </button>
           )}
         </div>
@@ -179,7 +184,7 @@ export const ShopPage: React.FC = () => {
             value={family}
             onChange={(e) => setFamily(e.target.value)}
             aria-label="Filter by scent family"
-            className="border border-[#e4dac8] bg-paper px-3 py-2.5 text-xs font-medium text-ink outline-none focus:border-gold"
+            className="max-w-[48%] shrink-0 rounded-full border border-[#e8d6ad] bg-[#fffdf7] px-2.5 py-2 text-[11px] font-semibold text-ink outline-none focus:border-gold sm:max-w-none sm:px-3.5 sm:py-2.5 sm:text-xs"
           >
             <option value="All">All Scent Families</option>
             {families.map((f) => <option key={f} value={f}>{f}</option>)}
@@ -189,7 +194,7 @@ export const ShopPage: React.FC = () => {
             value={gender}
             onChange={(e) => setGender(e.target.value)}
             aria-label="Filter by gender"
-            className="border border-[#e4dac8] bg-paper px-3 py-2.5 text-xs font-medium text-ink outline-none focus:border-gold"
+            className="max-w-[48%] shrink-0 rounded-full border border-[#e8d6ad] bg-[#fffdf7] px-2.5 py-2 text-[11px] font-semibold text-ink outline-none focus:border-gold sm:max-w-none sm:px-3.5 sm:py-2.5 sm:text-xs"
           >
             <option value="All">All Styles</option>
             <option value="Women">For Her</option>
@@ -201,7 +206,7 @@ export const ShopPage: React.FC = () => {
             value={sort}
             onChange={(e) => setSort(e.target.value)}
             aria-label="Sort products"
-            className="border border-[#e4dac8] bg-paper px-3 py-2.5 text-xs font-medium text-ink outline-none focus:border-gold"
+            className="max-w-[48%] shrink-0 rounded-full border border-[#e8d6ad] bg-[#fffdf7] px-2.5 py-2 text-[11px] font-semibold text-ink outline-none focus:border-gold sm:max-w-none sm:px-3.5 sm:py-2.5 sm:text-xs"
           >
             <option value="featured">Sort: Featured</option>
             <option value="bestsellers">Sort: Bestsellers</option>
@@ -212,26 +217,26 @@ export const ShopPage: React.FC = () => {
         </div>
       </div>
 
-      <div className="mt-9">
+      <div className="mt-7">
         {productsLoading ? (
-          <ProductGridSkeleton count={6} cols="grid-cols-1 sm:grid-cols-2 lg:grid-cols-3" />
+          <ProductGridSkeleton count={8} cols="grid-cols-2 lg:grid-cols-4" />
         ) : productsError ? (
-          <div className="border border-red-200 bg-red-50 px-8 py-12 text-center">
+          <div className="rounded-2xl border border-red-200 bg-red-50 px-8 py-12 text-center">
             <h2 className="font-editorial text-3xl font-bold text-red-900">Unable to load the collection</h2>
             <p className="mt-2 text-sm text-red-800">{productsError}</p>
             <p className="mt-1 text-xs text-red-700/80">Prices and availability come live from our store database — please retry in a moment.</p>
-            <button type="button" onClick={() => refreshProducts()} className="btn-obsidian mt-6 px-7 py-3 text-xs font-bold uppercase tracking-wider">
+            <button type="button" onClick={() => refreshProducts()} className="btn-gold mt-6 rounded-full px-7 py-3 text-xs font-bold uppercase tracking-wider">
               Try Again
             </button>
           </div>
         ) : filtered.length > 0 ? (
           <>
-            <div className="grid grid-cols-1 gap-x-6 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-9 lg:grid-cols-3 xl:grid-cols-4">
               {filtered.map((p) => <ProductCard key={p.id} product={p} />)}
             </div>
           </>
         ) : (
-          <div className="border border-sand bg-cream px-6 py-16 text-center">
+          <div className="rounded-2xl border border-[#ecd8a6] bg-cream px-6 py-16 text-center">
             <h2 className="font-editorial text-3xl font-bold text-ink">
               {savedOnly ? 'Your wishlist is still empty' : 'No fragrances match those filters'}
             </h2>
@@ -241,12 +246,13 @@ export const ShopPage: React.FC = () => {
                 : products.length === 0 ? 'Our catalog is currently being updated.' : 'Try a different search word or reset your filters to explore our full range.'}
             </p>
             {products.length > 0 && (
-              <button type="button" onClick={resetAll} className="btn-obsidian mt-6 px-7 py-3 text-xs font-bold uppercase tracking-widest">
+              <button type="button" onClick={resetAll} className="btn-gold mt-6 rounded-full px-7 py-3 text-xs font-bold uppercase tracking-widest">
                 {savedOnly ? 'Browse All Fragrances' : 'Clear All Filters'}
               </button>
             )}
           </div>
         )}
+      </div>
       </div>
     </div>
   );

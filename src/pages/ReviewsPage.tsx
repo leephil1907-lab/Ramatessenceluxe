@@ -6,6 +6,7 @@ import { Link } from '../lib/router';
 import { usePageMeta, useStore } from '../lib/store';
 import { Stars } from '../components/Stars';
 import { WhatsAppGallery } from '../components/WhatsAppGallery';
+import { CacBadge } from '../components/CacBadge';
 
 interface ReviewsApiResponse {
   reviews: Review[];
@@ -77,17 +78,13 @@ export const ReviewsPage: React.FC = () => {
 
   return (
     <div>
-      <section className="bg-obsidian px-5 py-14 text-center text-white sm:px-8 sm:py-16 lg:py-20">
+      <section className="bg-gradient-to-br from-[#fff4cf] via-[#fffaf0] to-white text-ink border-b border-[#efdfba] px-4 py-14 text-center sm:px-8 sm:py-16">
         <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold">Real Customer Stories</p>
-        <h1 className="mt-4 font-editorial text-4xl font-bold text-white sm:text-6xl">The Ramat Community</h1>
-        <p className="mx-auto mt-4 max-w-2xl text-xs leading-relaxed text-white/70 sm:text-sm">
+        <h1 className="mt-4 font-editorial text-4xl font-bold text-ink sm:text-6xl">The Ramat Community</h1>
+        <p className="mx-auto mt-4 max-w-2xl text-xs leading-relaxed text-stone-600 sm:text-sm">
           Straight from our customers’ WhatsApp chats and moderated reviews on this website. Real opinions from real buyers — never fabricated.
         </p>
-        {config.brand.cacLabel && (
-          <p className="mt-5 inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-white/[0.04] px-4 py-1.5 text-[11px] font-semibold text-gold-soft">
-            {config.brand.cacLabel}
-          </p>
-        )}
+        <div className="mt-6 flex justify-center"><CacBadge tone="white" /></div>
       </section>
 
       {/* WhatsApp Customer Feedback Gallery — standalone from DB review counts */}

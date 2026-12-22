@@ -11,9 +11,11 @@ const FALLBACK_CONFIG: PublicConfig = {
     tagline: 'Smell Like Luxury. Feel Like Royalty.',
     slogan: 'Evoke the essence of uniqueness',
     heroTitle: 'Smell Like Luxury. Feel Like Royalty.',
-    heroSubtitle: 'Long-lasting extraits, concentrated perfume oils, and curated gift sets priced in Naira (₦), delivered nationwide across Nigeria.',
+    heroSubtitle: 'A proudly CAC-registered Nigerian fragrance house creating rich concentrated perfume oils, signature sprays and luxury gift sets — made to linger beautifully and delivered to your doorstep across Nigeria.',
     heroSlides: DEFAULT_HERO_SLIDES,
     cacLabel: 'CAC Registered Business',
+    cacRegNumber: '8147467',
+    cacBusinessName: 'RAMAT_ESSENCE-LUXE',
   },
   contact: {
     email: 'ramatluxeessence44@gmail.com',
@@ -284,7 +286,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       return [...prev, { productId: product.id, size: variant.size, quantity: Math.min(variant.stock, addQty) }];
     });
     setCartOpen(true);
-    toast(`${product.name} (${variant.size}) added to your bag.`, 'success');
+    toast(`${product.name}${variant.size && !product.name.toLowerCase().includes(variant.size.toLowerCase()) ? ` (${variant.size})` : ''} added to your bag.`, 'success');
     return true;
   }, [products, toast]);
 
@@ -352,12 +354,12 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         {toasts.map((t) => (
           <div
             key={t.id}
-            className={`pointer-events-auto rounded-none border px-4 py-3 text-xs font-medium leading-relaxed shadow-xl ${
+            className={`pointer-events-auto rounded-xl border px-4 py-3 text-xs font-semibold leading-relaxed shadow-xl ${
               t.kind === 'error'
                 ? 'border-red-200 bg-[#fff7f7] text-red-900'
                 : t.kind === 'success'
-                  ? 'border-gold-soft bg-[#14100d] text-[#f7bf17]'
-                  : 'border-white/15 bg-[#14100d] text-white'
+                  ? 'border-[#e5c05a] bg-[#fff8de] text-ink'
+                  : 'border-[#ecd48c] bg-white text-ink'
             }`}
           >
             {t.message}
