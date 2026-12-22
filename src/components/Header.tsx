@@ -3,7 +3,6 @@ import { ChevronRight, Heart, Menu, MessageCircle, Search, ShoppingBag, Sparkles
 import { AnimatePresence, motion } from 'framer-motion';
 import { Link, navigate, useRouteLocation, waLink } from '../lib/router';
 import { useStore } from '../lib/store';
-import { BrandIcon } from './BrandIcon';
 
 const NAV_LINKS = [
   { label: 'Home', to: '/' },
@@ -79,7 +78,7 @@ export const Header: React.FC = () => {
       {/* Main bar: logo left, actions + menu right */}
       <div className="mx-auto flex h-16 max-w-[1380px] items-center justify-between gap-2 px-3 sm:h-[74px] sm:px-6 lg:px-8">
         <Link to="/" className="flex min-w-0 shrink-0 items-center gap-2 sm:gap-2.5" aria-label="Ramat Essence Luxe home">
-          <BrandIcon size={38} className="sm:h-11 sm:w-11" />
+          <img src="/assets/brand/medallion.png" alt="Ramat Essence Luxe crest" className="h-10 w-10 shrink-0 rounded-full object-contain sm:h-12 sm:w-12" />
           <span className="flex flex-col justify-center leading-none">
             <span className="whitespace-nowrap font-editorial text-[20px] font-bold tracking-[0.01em] text-ink sm:text-[24px]">
               Ramat Essence

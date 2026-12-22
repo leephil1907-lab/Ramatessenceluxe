@@ -4,7 +4,6 @@ import { Link, waLink } from '../lib/router';
 import { useStore } from '../lib/store';
 import { CacBadge } from './CacBadge';
 import { PaymentBadges } from './PaymentBadges';
-import { BrandIcon } from './BrandIcon';
 
 function SocialIcon({ name }: { name: 'instagram' | 'tiktok' | 'facebook' }) {
   if (name === 'instagram') {
@@ -91,7 +90,7 @@ export const Footer: React.FC = () => {
           <div className="col-span-2 md:col-span-5">
             <div className="flex flex-wrap items-center gap-3">
               <div className="flex items-center gap-2.5">
-                <BrandIcon size={40} />
+                <img src="/assets/brand/medallion.png" alt="" className="h-11 w-11 shrink-0 rounded-full object-contain" />
                 <div>
                   <p className="font-editorial text-xl font-bold leading-none text-ink">Ramat Essence Luxe</p>
                   <p className="mt-1 text-[11px] italic text-stone-500">{config.brand.tagline || 'Smell Like Luxury. Feel Like Royalty.'}</p>

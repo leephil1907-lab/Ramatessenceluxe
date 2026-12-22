@@ -151,7 +151,7 @@ export const CinematicHero: React.FC = () => {
               aria-roledescription="carousel"
               className="overflow-hidden rounded-2xl border border-[#e5dac5] bg-white shadow-[0_16px_36px_-24px_rgba(45,34,16,0.24)]"
             >
-              <div className="relative h-[190px] w-full overflow-hidden bg-[#f5f0e6] sm:h-[300px] lg:h-auto lg:aspect-[16/10] xl:aspect-[4/3]">
+              <div className="relative h-[220px] w-full overflow-hidden bg-[#f5f0e6] sm:h-[320px] lg:h-auto lg:aspect-[16/10] xl:aspect-[4/3]">
                 <AnimatePresence initial={false} custom={direction}>
                   <motion.div
                     key={`${current.image}-${safeIndex}`}
@@ -163,11 +163,19 @@ export const CinematicHero: React.FC = () => {
                     transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                     className="absolute inset-0"
                   >
+                    {/* Blurred cover fill behind the fully-fitted bottle photo, so the
+                        noted images are never cropped (caps/bases stay in frame). */}
+                    <img
+                      src={current.image}
+                      alt=""
+                      aria-hidden="true"
+                      style={{ objectPosition: slidePosition }}
+                      className="absolute inset-0 h-full w-full scale-110 object-cover opacity-75 blur-[6px]"
+                    />
                     <img
                       src={current.image}
                       alt={current.caption || 'Ramat Essence Luxe perfume bottle'}
-                      style={{ objectPosition: slidePosition }}
-                      className="h-full w-full object-cover"
+                      className="absolute inset-0 h-full w-full object-contain"
                     />
                   </motion.div>
                 </AnimatePresence>
