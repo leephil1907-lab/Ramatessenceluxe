@@ -4,7 +4,8 @@ services:
     runtime: node
     region: frankfurt
     plan: starter
-    buildCommand: npm ci
+    # Vite, TypeScript, Tailwind and Fontsource are devDependencies, so devDependencies MUST be installed during build.
+    buildCommand: npm ci --include=dev && npm run build
     startCommand: npm start
     healthCheckPath: /api/health
     autoDeploy: true
@@ -20,6 +21,16 @@ services:
       - key: ADMIN_EMAIL
         sync: false
       - key: ADMIN_PASSWORD
+        sync: false
+      - key: SITE_URL
+        sync: false
+      - key: PAYSTACK_SECRET_KEY
+        sync: false
+      - key: PAYSTACK_PUBLIC_KEY
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: EMAIL_FROM
         sync: false
       - key: DB_POOL_MAX
         value: "10"

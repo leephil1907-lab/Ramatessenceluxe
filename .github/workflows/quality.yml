@@ -3,7 +3,6 @@ on:
   push:
     branches:
       - main
-      - migration/new-repo-features-no-firebase
   pull_request:
     branches:
       - main
@@ -16,6 +15,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
+      - run: npm ci --include=dev
+      - run: npm run build
       - run: npm run check
       - run: npm test
