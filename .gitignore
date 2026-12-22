@@ -1,8 +1,8 @@
-# Local attachments and scratch previews
+# Local attachments and scratch files
 uploads/
 contact.jpg
 
-# Local environment and generated caches
+# Environment and caches
 .env
 .env.*
 !.env.example
@@ -12,7 +12,9 @@ node_modules/
 .venv/
 __pycache__/
 
-# Local preview / generated build folders
+# Build output and local database data
 .cache/
 dist/
 build/
+.data/
+coverage/

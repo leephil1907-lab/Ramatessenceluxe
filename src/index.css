@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+  --font-editorial: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --color-paper: #fffdfa;
+  --color-cream: #fbf7ef;
+  --color-sand: #f1e9da;
+  --color-ink: #171411;
+  --color-obsidian: #14100d;
+  --color-gold: #b98a2f;
+  --color-gold-soft: #ddbd76;
+  --color-amber: #f7bf17;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  background-color: #fffdfa;
+  color: #171411;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(90deg, #f3ede2 25%, #fbf8f2 50%, #f3ede2 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+.btn-gold {
+  background-color: #f7bf17;
+  color: #14100d;
+  transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+.btn-gold:hover:not(:disabled) {
+  background-color: #e6b00d;
+}
+.btn-gold:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-obsidian {
+  background-color: #14100d;
+  color: #fffdfa;
+  transition: background-color 0.2s ease;
+}
+.btn-obsidian:hover:not(:disabled) {
+  background-color: #2a231d;
+}
+.btn-obsidian:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.article-body p {
+  line-height: 1.85;
+}

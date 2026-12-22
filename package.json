@@ -1,24 +1,45 @@
 {
   "name": "ramat-essence-luxe",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "Ramat Essence Luxe online fragrance store with a persistent Render PostgreSQL backend.",
+  "description": "Ramat Essence Luxe storefront and admin platform — PostgreSQL-backed and deployable on Render.",
   "main": "server/index.js",
   "scripts": {
+    "dev": "node --watch server/index.js",
+    "build": "vite build",
     "start": "node server/index.js",
     "migrate": "node server/migrate.js",
-    "dev": "node --watch server/index.js",
-    "test": "node --test",
-    "check": "node --check server/index.js && node --check server/experience.js && node --check server/db.js && node --check server/migrate.js && for file in assets/*.js; do node --check \"$file\"; done"
+    "seed": "node server/seed.js",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test --test-concurrency=1 tests/*.test.js",
+    "check": "npm run typecheck && node --check server/index.js && node --check server/app.js"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=20.19.0 <23"
   },
   "dependencies": {
+    "@electric-sql/pglite": "^0.6.4",
     "bcryptjs": "^2.4.3",
     "express": "^4.21.2",
+    "framer-motion": "^15.0.3",
     "helmet": "^8.1.0",
     "jsonwebtoken": "^9.0.2",
-    "pg": "^8.13.1"
+    "lucide-react": "^0.546.0",
+    "pg": "^8.13.1",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@fontsource/cormorant-garamond": "^5.2.5",
+    "@fontsource/plus-jakarta-sans": "^5.2.5",
+    "@tailwindcss/vite": "^4.1.0",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^4.4.1",
+    "tailwindcss": "^4.1.0",
+    "typescript": "~5.8.3",
+    "vite": "^6.3.5"
   }
 }

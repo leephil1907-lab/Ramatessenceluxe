@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1250" role="img" aria-label="Ramat Essence Luxe image placeholder">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1b1612"/>
+      <stop offset="100%" stop-color="#100d0a"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7bf17"/>
+      <stop offset="50%" stop-color="#ddbd76"/>
+      <stop offset="100%" stop-color="#b98a2f"/>
+    </linearGradient>
+  </defs>
+  <rect width="1000" height="1250" fill="url(#bg)"/>
+  <rect x="44" y="44" width="912" height="1162" fill="none" stroke="url(#gold)" stroke-width="2" stroke-opacity="0.45"/>
+  <g transform="translate(500,560)" text-anchor="middle" fill="none" stroke="url(#gold)">
+    <rect x="-78" y="-110" width="156" height="200" rx="8" stroke-width="2.5"/>
+    <rect x="-32" y="-156" width="64" height="46" rx="4" stroke-width="2.5"/>
+    <line x1="-54" y1="-20" x2="54" y2="-20" stroke-width="1.5" stroke-opacity="0.6"/>
+    <line x1="-42" y1="12" x2="42" y2="12" stroke-width="1.5" stroke-opacity="0.45"/>
+  </g>
+  <text x="500" y="760" text-anchor="middle" font-family="Georgia, serif" font-size="44" fill="#fffdfa" letter-spacing="2">RAMAT ESSENCE LUXE</text>
+  <text x="500" y="810" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#ddbd76" letter-spacing="4">EVOKE THE ESSENCE OF UNIQUENESS</text>
+  <text x="500" y="885" text-anchor="middle" font-family="monospace" font-size="18" fill="#9c9184">REPLACE PHOTO · 1000 × 1250 PX (4:5)</text>
+</svg>

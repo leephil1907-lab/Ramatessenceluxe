@@ -1,5 +1,3 @@
-CREATE EXTENSION IF NOT EXISTS pgcrypto;
-
 CREATE TABLE IF NOT EXISTS schema_migrations (
   version TEXT PRIMARY KEY,
   applied_at TIMESTAMPTZ NOT NULL DEFAULT now()
@@ -106,9 +104,9 @@ CREATE INDEX IF NOT EXISTS order_items_order_idx ON order_items(order_id);
 CREATE INDEX IF NOT EXISTS order_events_order_idx ON order_events(order_id, created_at DESC);
 
 INSERT INTO store_settings (key, value, is_public) VALUES
-  ('brand', '{"name":"Ramat Essence Luxe","tagline":"Discover your signature. Define your presence."}'::jsonb, TRUE),
-  ('contact', '{"email":"Kadriramat44@gmail.com","whatsapp":""}'::jsonb, TRUE),
-  ('social', '{"instagram":"","facebook":"","tiktok":"https://www.tiktok.com/@ramatessenceluxe?_r=1&_t=ZS-9CJ69UiLa0C"}'::jsonb, TRUE),
+  ('brand', '{"name":"Ramat Essence Luxe","tagline":"Smell Like Luxury. Feel Like Royalty.","slogan":"Smell Like Luxury. Feel Like Royalty."}'::jsonb, TRUE),
+  ('contact', '{"email":"ramatluxeessence44@gmail.com","secondaryEmail":"","whatsapp":"2349066197997"}'::jsonb, TRUE),
+  ('social', '{"instagram":"https://www.instagram.com/ramat_essence","facebook":"https://www.facebook.com/profile.php?id=61597999071946","tiktok":"https://www.tiktok.com/@ramatesseceluxe"}'::jsonb, TRUE),
   ('payments', '{"currency":"NGN","paystackPublicKey":"","bankName":"","accountName":"","accountNumber":""}'::jsonb, TRUE),
   ('delivery', '{"zones":[]}'::jsonb, TRUE),
   ('seo', '{"title":"Ramat Essence Luxe | Luxury fragrance store","description":"Original branded perfumes delivered across supported locations in Nigeria.","keywords":"original perfumes Nigeria, luxury fragrance store, perfume delivery Nigeria"}'::jsonb, TRUE),
