@@ -3,7 +3,7 @@ import { ChevronRight, Heart, Menu, MessageCircle, Search, ShoppingBag, Sparkles
 import { AnimatePresence, motion } from 'framer-motion';
 import { Link, navigate, useRouteLocation, waLink } from '../lib/router';
 import { useStore } from '../lib/store';
-import { CacBadge } from './CacBadge';
+import { BrandIcon } from './BrandIcon';
 
 const NAV_LINKS = [
   { label: 'Home', to: '/' },
@@ -79,17 +79,13 @@ export const Header: React.FC = () => {
       {/* Main bar: logo left, actions + menu right */}
       <div className="mx-auto flex h-16 max-w-[1380px] items-center justify-between gap-2 px-3 sm:h-[74px] sm:px-6 lg:px-8">
         <Link to="/" className="flex min-w-0 shrink-0 items-center gap-2 sm:gap-2.5" aria-label="Ramat Essence Luxe home">
-          <img
-            src="/assets/brand/medallion.png"
-            alt="Ramat Essence Luxe crest"
-            className="h-9 w-9 shrink-0 rounded-full object-contain sm:h-11 sm:w-11"
-          />
-          <span className="flex min-w-0 flex-col leading-none">
-            <span className="truncate font-editorial text-[16px] font-bold tracking-[0.04em] text-ink sm:text-[22px]">
-              RAMAT ESSENCE
+          <BrandIcon size={38} className="sm:h-11 sm:w-11" />
+          <span className="flex flex-col justify-center leading-none">
+            <span className="whitespace-nowrap font-editorial text-[20px] font-bold tracking-[0.01em] text-ink sm:text-[24px]">
+              Ramat Essence
             </span>
-            <span className="mt-1 text-[8.5px] font-semibold tracking-[0.3em] text-gold sm:text-[10px]">
-              LUXE · PERFUMERY
+            <span className="mt-1 text-[10px] font-bold tracking-[0.32em] text-gold sm:text-[11px]">
+              LUXE
             </span>
           </span>
         </Link>
@@ -175,7 +171,7 @@ export const Header: React.FC = () => {
         </div>
       </div>
 
-      {/* Slim desktop sub-bar with collection links & static CAC emblem badge */}
+      {/* Slim desktop sub-bar with collection links */}
       <div className="hidden border-t border-[#f3ede1] bg-[#fdfbf7] xl:block">
         <div className="mx-auto flex h-10 max-w-[1380px] items-center justify-between px-8">
           <div className="flex items-center gap-5 text-[12px] font-medium text-stone-600">
@@ -186,7 +182,7 @@ export const Header: React.FC = () => {
             <Link to="/shop" className="transition hover:text-gold">All Scents</Link>
             <Link to="/discovery" className="font-semibold text-ink transition hover:text-gold">Retail &amp; Wholesale Guide →</Link>
           </div>
-          <CacBadge compact tone="white" className="!py-1" />
+          <Link to="/delivery-returns" className="text-[11.5px] font-medium text-stone-600 transition hover:text-gold">Delivery Fees &amp; Returns</Link>
         </div>
       </div>
 
@@ -290,11 +286,10 @@ export const Header: React.FC = () => {
                 </div>
               </div>
 
-              <div className="mt-3 flex flex-wrap items-center justify-between gap-3 px-1">
+              <div className="mt-3 px-1">
                 <Link to={user ? '/account' : '/auth'} onClick={() => setOpen(false)} className="flex items-center gap-2 text-xs font-semibold text-ink hover:text-gold">
                   <User size={15} className="text-gold" /> {user ? 'My Account' : 'Sign In / Create Account'}
                 </Link>
-                <CacBadge compact tone="cream" />
               </div>
 
               <a

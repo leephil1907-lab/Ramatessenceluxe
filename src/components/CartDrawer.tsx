@@ -168,9 +168,12 @@ export const CartDrawer: React.FC = () => {
                     onChange={setZoneId}
                     options={zones.map((z) => ({
                       value: z.id,
-                      label: `${z.name} — ${computeDeliveryFee(cartSubtotal, z, freeThreshold) === 0 ? 'Free' : formatNgn(z.feeNgn)}`,
+                      label: `${z.name} — ${computeDeliveryFee(cartSubtotal, z, freeThreshold) === 0 ? 'Free' : formatNgn(z.feeNgn)}${z.eta ? ` (${z.eta})` : ''}`,
                     }))}
                   />
+                  {selectedZone?.eta && (
+                    <p className="mt-2 text-[11px] font-semibold text-stone-700">Usual delivery time: {selectedZone.eta}</p>
+                  )}
                 </div>
               ) : (
                 <p className="text-xs text-stone-500">{config.delivery?.note || 'Delivery fee is confirmed based on your location.'}</p>
@@ -182,7 +185,7 @@ export const CartDrawer: React.FC = () => {
                 </div>
                 {zones.length > 0 && (
                   <div className="flex justify-between text-stone-600">
-                    <span>Delivery estimate</span><span className="font-semibold text-ink">{fee === 0 ? 'Free' : formatNgn(fee)}</span>
+                    <span>Delivery {selectedZone ? `(${selectedZone.name})` : 'estimate'}</span><span className="font-semibold text-ink">{fee === 0 ? 'Free' : formatNgn(fee)}</span>
                   </div>
                 )}
                 <div className="flex justify-between border-t border-sand pt-3 text-base font-bold text-ink">
@@ -209,6 +212,11 @@ export const CartDrawer: React.FC = () => {
                 </a>
               )}
 
+              {zones.length > 0 && (
+                <p className="mt-2.5 text-center text-[10px] leading-relaxed text-stone-500">
+                  {zones.map((z) => `${z.name}: ${computeDeliveryFee(cartSubtotal, z, freeThreshold) === 0 ? 'Free' : formatNgn(z.feeNgn)}${z.eta ? ` · ${z.eta}` : ''}`).join('  |  ')}
+                </p>
+              )}
               <p className="mt-3 flex items-center justify-center gap-1.5 text-[11px] text-stone-500">
                 <ShieldCheck size={13} className="text-gold" /> Guest checkout available · Prices in NGN (₦)
               </p>

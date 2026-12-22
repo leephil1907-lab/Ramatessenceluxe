@@ -10,6 +10,7 @@ import { Stars } from '../components/Stars';
 import { ProductCard } from '../components/ProductCard';
 import { NotFoundPage } from './NotFoundPage';
 import { CacBadge } from '../components/CacBadge';
+import { trackViewContent } from '../lib/analytics';
 
 const PLACEHOLDER = '/assets/brand/placeholder-1000x1250.svg';
 
@@ -59,7 +60,9 @@ export const ProductPage: React.FC<{ slug: string }> = ({ slug }) => {
         if (cancelled) return;
         setProduct(p);
         const defVariant = p.variants.find((v) => v.size === p.defaultSize && v.stock > 0) || p.variants.find((v) => v.stock > 0) || p.defaultVariant || p.variants[0];
-        setSelectedSize(defVariant ? defVariant.size : '');
+        const preSizeRaw = new URLSearchParams(window.location.search).get('size') || '';
+        const preVariant = preSizeRaw ? p.variants.find((v) => v.size.toLowerCase() === preSizeRaw.trim().toLowerCase()) : undefined;
+        setSelectedSize(preVariant ? preVariant.size : defVariant ? defVariant.size : '');
         setQty(1);
         setActiveImage((p.gallery && p.gallery[0]) || p.imageUrl || PLACEHOLDER);
         loadReviews(p.slug);
@@ -74,6 +77,14 @@ export const ProductPage: React.FC<{ slug: string }> = ({ slug }) => {
       });
     return () => { cancelled = true; };
   }, [slug, loadReviews]);
+
+  useEffect(() => {
+    if (product && product.slug === slug) {
+      trackViewContent({ id: product.id, name: product.name, category: product.category, priceNgn: selectedVariant?.priceNgn || product.priceNgn });
+    }
+    // Fire once per product view (not on every size toggle).
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [product?.id, slug]);
 
   usePageMeta(
     product ? `${product.name} — Ramat Essence Luxe` : 'Fragrance — Ramat Essence Luxe',
@@ -342,10 +353,41 @@ export const ProductPage: React.FC<{ slug: string }> = ({ slug }) => {
             </a>
           )}
 
+          {/* Delivery fees & usual delivery times visible BEFORE checkout */}
+          <div className="mt-6 rounded-2xl border border-[#e8dfcd] bg-[#faf7f1] p-4 sm:p-5">
+            <div className="flex items-center gap-2">
+              <Truck size={17} className="shrink-0 text-gold" />
+              <h2 className="font-editorial text-xl font-bold text-ink">Delivery Fees &amp; Usual Times</h2>
+            </div>
+            {config.delivery?.zones && config.delivery.zones.length > 0 ? (
+              <ul className="mt-3 divide-y divide-[#e8decb]">
+                {config.delivery.zones.map((z) => (
+                  <li key={z.id} className="flex items-center justify-between gap-3 py-2 text-xs">
+                    <div className="min-w-0">
+                      <p className="font-semibold text-ink">{z.name}</p>
+                      {z.eta ? <p className="mt-0.5 text-[11px] text-stone-600">Usually {z.eta}</p> : null}
+                    </div>
+                    <span className="shrink-0 font-bold text-ink">{formatNgn(z.feeNgn)}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="mt-2 text-xs text-stone-600">Delivery fee is confirmed by destination zone.</p>
+            )}
+            {config.delivery?.freeShippingThresholdNgn > 0 && (
+              <p className="mt-2.5 text-xs font-semibold text-emerald-800">
+                Free delivery on orders from {formatNgn(config.delivery.freeShippingThresholdNgn)}.
+              </p>
+            )}
+            <p className="mt-1.5 text-[11px] leading-relaxed text-stone-500">
+              Fees and delivery times are shown before checkout and in your shopping bag.
+            </p>
+          </div>
+
           <div className="mt-7 grid grid-cols-1 gap-4 border-t border-sand pt-6 text-xs text-stone-600 sm:grid-cols-3">
             <div className="flex items-start gap-2.5">
               <Truck size={16} className="mt-0.5 shrink-0 text-gold" />
-              <span>Delivery fees by destination zone — visible at checkout before you pay.</span>
+              <span>Delivery to states across Nigeria — fees &amp; usual times above.</span>
             </div>
             <div className="flex items-start gap-2.5">
               <ShieldCheck size={16} className="mt-0.5 shrink-0 text-gold" />

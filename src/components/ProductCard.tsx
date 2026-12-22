@@ -18,7 +18,7 @@ export const ProductCard: React.FC<{ product: Product; compact?: boolean }> = ({
 
   const saved = wishlist.includes(product.id);
   const label = product.badge || (product.bestseller ? 'Bestseller' : product.newArrival ? 'New Arrival' : product.featured ? 'Featured' : '');
-  const sizeTag = product.sizeMl ? `${product.sizeMl}ml` : product.defaultSize;
+  const sizeTag = product.defaultSize || (product.sizeMl ? `${product.sizeMl}ml` : '');
 
   return (
     <motion.article
@@ -84,7 +84,7 @@ export const ProductCard: React.FC<{ product: Product; compact?: boolean }> = ({
 
         <div className="mt-auto pt-3 sm:pt-4">
           <div className="flex flex-wrap items-center justify-between gap-1">
-            <span className="rounded-md bg-cream px-2 py-0.5 text-[10px] font-semibold text-stone-600 ring-1 ring-[#efe5d0]">{sizeTag}</span>
+            <span className="max-w-full truncate rounded-md bg-cream px-2 py-0.5 text-[10px] font-semibold text-stone-600 ring-1 ring-[#efe5d0]">{sizeTag}</span>
             {product.reviewsCount > 0 && product.rating ? (
               <span className="flex shrink-0 items-center gap-1 text-[10px] text-stone-600">
                 <Stars rating={product.rating} size={10} /> {product.rating.toFixed(1)}
@@ -92,19 +92,17 @@ export const ProductCard: React.FC<{ product: Product; compact?: boolean }> = ({
             ) : null}
           </div>
 
-          <div className="mt-2.5 flex items-center justify-between gap-2">
-            <div className="min-w-0 text-[15px] font-extrabold tracking-tight text-ink sm:text-lg">{formatNgn(product.priceNgn)}</div>
-            <button
-              type="button"
-              disabled={product.stock <= 0 || !product.defaultVariant || product.defaultVariant.stock <= 0}
-              onClick={() => addToCart(product.id, product.defaultSize, 1)}
-              aria-label={`Add ${product.name} to bag`}
-              className="btn-gold inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-wider sm:px-3.5 sm:py-2 sm:text-[11px]"
-            >
-              <ShoppingBag size={12} />
-              <span>{product.stock <= 0 ? 'Sold' : 'Add'}</span>
-            </button>
-          </div>
+          <div className="mt-2.5 text-[16px] font-extrabold tracking-tight text-ink sm:text-xl">{formatNgn(product.priceNgn)}</div>
+          <button
+            type="button"
+            disabled={product.stock <= 0 || !product.defaultVariant || product.defaultVariant.stock <= 0}
+            onClick={() => addToCart(product.id, product.defaultSize, 1)}
+            aria-label={`Add ${product.name} to cart`}
+            className="btn-obsidian mt-2 flex w-full items-center justify-center gap-1.5 rounded-full px-2 py-2 text-[11px] font-semibold sm:py-2.5 sm:text-xs"
+          >
+            <ShoppingBag size={12} className="shrink-0 sm:h-3.5 sm:w-3.5" />
+            <span>{product.stock <= 0 ? 'Sold out' : 'Add to cart'}</span>
+          </button>
         </div>
       </div>
     </motion.article>

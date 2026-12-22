@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowRight, ChevronLeft, ChevronRight, MessageCircle, Package, Sparkles, Truck } from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight, MessageCircle, Sparkles } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Link, waLink } from '../lib/router';
 import { useStore } from '../lib/store';
@@ -7,10 +7,19 @@ import { CacSealIcon } from './CacBadge';
 import { DEFAULT_HERO_SLIDES } from '../lib/brandDefaults';
 import type { HeroSlide } from '../lib/types';
 
+const DEFAULT_SUBTEXT = 'Rich, long-wearing fragrances that stay with you from morning meetings to evening parties. Delivered across Nigeria.';
+const DEFAULT_HEADLINE = 'Smell Like Luxury. Feel Like Royalty.';
+const DEFAULT_SLIDES_SET = [
+  '/assets/brand/hero-golden-morning.webp',
+  '/assets/brand/hero-gold-signature.webp',
+  '/assets/products/velvet-dominion-pure-perfume-oil-30ml.webp',
+  '/assets/products/oud-inferno-concentrated-oil-20ml.webp',
+];
+
 const slideVariants = {
-  enter: (dir: number) => ({ opacity: 0, x: dir >= 0 ? 42 : -42 }),
+  enter: (dir: number) => ({ opacity: 0, x: dir >= 0 ? 56 : -56 }),
   center: { opacity: 1, x: 0 },
-  exit: (dir: number) => ({ opacity: 0, x: dir >= 0 ? -42 : 42 }),
+  exit: (dir: number) => ({ opacity: 0, x: dir >= 0 ? -56 : 56 }),
 };
 
 export const CinematicHero: React.FC = () => {
@@ -18,10 +27,16 @@ export const CinematicHero: React.FC = () => {
 
   const slides: HeroSlide[] = useMemo(() => {
     const raw = Array.isArray(config.brand.heroSlides) ? config.brand.heroSlides : [];
+    // Perfume bottles / product bottle shots only in default hero — never model-only lady, bags, flyers or POV text banners.
     const clean = raw.filter(
-      (s) => s && typeof s.image === 'string' && !/hero-pov-lifestyle|hero-gift-luxury|brand-signature-flyer|hero-bottle|\/wa-review-/i.test(s.image)
+      (s) =>
+        s &&
+        typeof s.image === 'string' &&
+        !/hero-pov-lifestyle|hero-gift-luxury|brand-signature-flyer|hero-bottle|hero-lady-yellow|\/wa-review-/i.test(s.image)
     );
-    return clean.length ? clean : DEFAULT_HERO_SLIDES;
+    if (!clean.length) return DEFAULT_HERO_SLIDES;
+    // On desktop/mobile we render whatever allowed order is in settings, but default slides stay bottle-led.
+    return clean;
   }, [config.brand.heroSlides]);
 
   const [index, setIndex] = useState(0);
@@ -37,7 +52,7 @@ export const CinematicHero: React.FC = () => {
     const timer = setInterval(() => {
       setDirection(1);
       setIndex((prev) => (prev + 1) % slides.length);
-    }, 5600);
+    }, 5500);
     return () => clearInterval(timer);
   }, [paused, slides.length]);
 
@@ -48,61 +63,60 @@ export const CinematicHero: React.FC = () => {
 
   const safeIndex = index < slides.length ? index : 0;
   const current = slides[safeIndex] || DEFAULT_HERO_SLIDES[0];
-  const tagline = config.brand.tagline || 'Smell Like Luxury. Feel Like Royalty.';
-  const defaultTagline = 'Smell Like Luxury. Feel Like Royalty.';
-  const whatsappDigits = config.contact.whatsappDigits || config.contact.whatsapp;
+
+  const headline = config.brand.heroTitle && config.brand.heroTitle.trim() ? config.brand.heroTitle : DEFAULT_HEADLINE;
+  const isDefaultHeadline = headline.trim() === DEFAULT_HEADLINE;
+  const rawSub = config.brand.heroSubtitle || '';
+  const subtext = !rawSub.trim() || rawSub.includes('CAC-registered') || /delivered nationwide/i.test(rawSub) ? DEFAULT_SUBTEXT : rawSub;
+
+  const whatsappDigits = config.contact.whatsappDigits || config.contact.whatsapp || '2349066197997';
   const whatsappUrl = waLink(whatsappDigits, 'Hello Ramat Essence Luxe! I would like to order perfume oils.');
+
+  void DEFAULT_SLIDES_SET;
 
   return (
     <section className="relative w-full overflow-hidden bg-white">
-      <div className="mx-auto max-w-[1340px] px-4 pb-7 pt-5 sm:px-8 sm:pb-12 sm:pt-10 lg:px-10 lg:pb-14 lg:pt-12">
-        <div className="flex flex-col gap-5 lg:grid lg:grid-cols-12 lg:items-center lg:gap-10">
-          {/* Copy side — compact above the fold */}
+      <div className="mx-auto max-w-[1340px] px-4 pt-3.5 pb-4 sm:px-8 sm:pt-8 sm:pb-9 lg:px-10 lg:pt-10 lg:pb-11">
+        <div className="flex flex-col lg:grid lg:grid-cols-12 lg:items-center lg:gap-10">
+          {/* Copy side — exact supplied copy, compact so phones see bottle in first screen */}
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
             className="order-1 min-w-0 lg:col-span-5"
           >
-            <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-gold sm:text-[11px]">
-              {config.brand.slogan || 'Evoke the essence of uniqueness'}
+            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-gold sm:text-xs sm:tracking-[0.24em]">
+              PERFUME OILS · SPRAYS · GIFT SETS
             </p>
 
-            <h1 className="mt-2 font-editorial text-[34px] font-bold leading-[1.04] tracking-tight text-ink sm:text-[50px] lg:text-[56px] xl:text-[62px]">
-              {tagline === defaultTagline ? (
+            <h1 className="mt-1.5 font-editorial text-[30px] font-bold leading-[1.06] tracking-tight text-ink sm:mt-3 sm:text-[46px] lg:text-[52px] xl:text-[58px]">
+              {isDefaultHeadline ? (
                 <>
-                  Smell Like <span className="text-gold">Luxury.</span>
-                  <br />
-                  Feel Like <span className="italic text-gold">Royalty.</span>
+                  Smell Like <span className="text-gold">Luxury.</span> Feel Like <span className="italic text-gold">Royalty.</span>
                 </>
               ) : (
-                tagline
+                headline
               )}
             </h1>
 
-            <p className="mt-4 hidden max-w-lg text-[14.5px] leading-[1.7] text-stone-600 lg:block">
-              {config.brand.heroSubtitle}
+            <p className="mt-2 max-w-lg text-[12.5px] leading-[1.5] text-stone-600 sm:mt-3.5 sm:text-[15px] lg:text-[16px] lg:leading-[1.65]">
+              {subtext}
             </p>
 
-            <div className="mt-3.5 flex w-full items-start gap-2 rounded-xl border border-[#e8dfcc] bg-[#fbf9f4] px-3 py-2 text-[11.5px] font-semibold leading-relaxed text-ink sm:mt-4 sm:text-[13px] lg:max-w-lg">
-              <Sparkles size={14} className="mt-0.5 shrink-0 text-gold" />
-              <span>Ramat Essence Luxe perfume oils, retail and wholesale. Order on WhatsApp for delivery in Nigeria.</span>
-            </div>
-
-            <div className="mt-4 grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:gap-3">
+            <div className="mt-3 grid grid-cols-2 gap-2 sm:mt-5 sm:flex sm:flex-wrap sm:gap-3">
               <Link
-                to="/shop?category=Perfume%20Oils"
-                className="btn-obsidian inline-flex items-center justify-center gap-1.5 rounded-full px-3 py-3 text-[11px] font-bold uppercase tracking-wide sm:gap-2 sm:px-7 sm:py-3.5 sm:text-xs"
+                to="/#best-sellers"
+                className="btn-obsidian inline-flex items-center justify-center gap-1.5 rounded-full px-2.5 py-2.5 text-[11px] font-semibold whitespace-nowrap sm:px-6 sm:py-3.5 sm:text-xs"
               >
-                <span><span className="sm:hidden">Shop Oils</span><span className="hidden sm:inline">Shop Perfume Oils</span></span> <ArrowRight size={14} className="shrink-0" />
+                <span>Shop Best Sellers</span> <ArrowRight size={14} className="hidden shrink-0 sm:inline" />
               </Link>
               <a
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#d6cbb4] bg-white px-3 py-3 text-[11px] font-bold uppercase tracking-wide text-ink transition hover:border-gold hover:bg-cream sm:gap-2 sm:px-6 sm:py-3.5 sm:text-xs"
+                className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#d6cbb4] bg-white px-2.5 py-2.5 text-[11px] font-semibold whitespace-nowrap text-ink transition hover:border-gold hover:bg-cream sm:px-6 sm:py-3.5 sm:text-xs"
               >
-                <MessageCircle size={14} className="shrink-0 text-[#1d8a54]" /> <span><span className="sm:hidden">WhatsApp Order</span><span className="hidden sm:inline">Order on WhatsApp</span></span>
+                <MessageCircle size={14} className="shrink-0 text-[#1d8a54]" /> <span>Order on WhatsApp</span>
               </a>
             </div>
 
@@ -111,23 +125,23 @@ export const CinematicHero: React.FC = () => {
             </Link>
           </motion.div>
 
-          {/* Real rectangular carousel slide frame — on desktop AND mobile */}
+          {/* Bottle-led framer-motion slide carousel */}
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-            className="order-2 w-full min-w-0 lg:col-span-7"
+            transition={{ duration: 0.4, delay: 0.04, ease: [0.22, 1, 0.36, 1] }}
+            className="order-2 mt-3.5 w-full min-w-0 lg:col-span-7 lg:mt-0"
           >
             <div
               onMouseEnter={() => setPaused(true)}
               onMouseLeave={() => setPaused(false)}
               onFocusCapture={() => setPaused(true)}
               onBlurCapture={() => setPaused(false)}
-              aria-label="Ramat Essence Luxe featured carousel"
+              aria-label="Ramat Essence Luxe perfume bottle carousel"
               aria-roledescription="carousel"
               className="overflow-hidden rounded-2xl border border-[#e5dac5] bg-white shadow-[0_16px_36px_-24px_rgba(45,34,16,0.24)]"
             >
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#f5f0e6]">
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#f5f0e6] sm:aspect-[16/9] lg:aspect-[16/10] xl:aspect-[4/3]">
                 <AnimatePresence initial={false} custom={direction}>
                   <motion.div
                     key={`${current.image}-${safeIndex}`}
@@ -136,17 +150,22 @@ export const CinematicHero: React.FC = () => {
                     initial="enter"
                     animate="center"
                     exit="exit"
-                    transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                    transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                     className="absolute inset-0"
                   >
                     <img
                       src={current.image}
-                      alt={current.caption || `${config.brand.name} featured collection`}
+                      alt={current.caption || 'Ramat Essence Luxe perfume bottle'}
                       style={{ objectPosition: current.position || current.mobilePosition || 'center center' }}
                       className="h-full w-full object-cover"
                     />
                   </motion.div>
                 </AnimatePresence>
+
+                <div className="pointer-events-none absolute left-2.5 top-2.5 inline-flex items-center gap-1.5 rounded-full border border-[#eadfc9] bg-white/95 px-2.5 py-1 text-[10px] font-semibold text-ink shadow-sm sm:left-4 sm:top-4 sm:px-3.5 sm:py-1.5 sm:text-xs">
+                  <Sparkles size={11} className="text-gold sm:h-3.5 sm:w-3.5" />
+                  <span>Find your signature scent</span>
+                </div>
 
                 {slides.length > 1 && (
                   <>
@@ -154,7 +173,7 @@ export const CinematicHero: React.FC = () => {
                       type="button"
                       aria-label="Previous hero slide"
                       onClick={() => goTo(safeIndex - 1, -1)}
-                      className="absolute left-2.5 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-[#e6dcc8] bg-white/95 text-ink shadow-sm transition hover:border-gold hover:bg-cream sm:left-4 sm:h-10 sm:w-10"
+                      className="absolute bottom-3 left-2.5 flex h-8 w-8 items-center justify-center rounded-full border border-[#e6dcc8] bg-white/95 text-ink shadow-sm transition hover:border-gold hover:bg-cream sm:bottom-auto sm:left-4 sm:top-1/2 sm:h-10 sm:w-10 sm:-translate-y-1/2"
                     >
                       <ChevronLeft size={16} />
                     </button>
@@ -162,7 +181,7 @@ export const CinematicHero: React.FC = () => {
                       type="button"
                       aria-label="Next hero slide"
                       onClick={() => goTo(safeIndex + 1, 1)}
-                      className="absolute right-2.5 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-[#e6dcc8] bg-white/95 text-ink shadow-sm transition hover:border-gold hover:bg-cream sm:right-4 sm:h-10 sm:w-10"
+                      className="absolute bottom-3 right-2.5 flex h-8 w-8 items-center justify-center rounded-full border border-[#e6dcc8] bg-white/95 text-ink shadow-sm transition hover:border-gold hover:bg-cream sm:bottom-auto sm:right-4 sm:top-1/2 sm:h-10 sm:w-10 sm:-translate-y-1/2"
                     >
                       <ChevronRight size={16} />
                     </button>
@@ -170,8 +189,8 @@ export const CinematicHero: React.FC = () => {
                 )}
               </div>
 
-              <div className="flex items-center justify-between gap-3 border-t border-[#efe8d9] bg-white px-3.5 py-2.5 sm:px-5 sm:py-3.5">
-                <p className="min-w-0 flex-1 truncate font-editorial text-[15px] font-semibold text-ink sm:text-lg">
+              <div className="flex items-center justify-between gap-3 border-t border-[#efe8d9] bg-white px-3.5 py-2 sm:px-5 sm:py-3">
+                <p className="min-w-0 flex-1 truncate font-editorial text-[14px] font-semibold text-ink sm:text-lg">
                   {current.caption || config.brand.name}
                 </p>
                 {slides.length > 1 ? (
@@ -193,30 +212,12 @@ export const CinematicHero: React.FC = () => {
             </div>
           </motion.div>
 
-          {/* Mobile-only subtitle below the carousel so phones see the slide frame immediately */}
-          <div className="order-3 min-w-0 lg:hidden">
-            <p className="text-xs leading-[1.65] text-stone-600">{config.brand.heroSubtitle}</p>
-            <Link to="/shop" className="mt-2.5 inline-flex items-center gap-1.5 text-xs font-semibold text-gold">
-              Explore all fragrances &amp; sets <ArrowRight size={13} />
-            </Link>
-          </div>
-        </div>
-      </div>
-
-      {/* Calm business trust strip — ivory & antique gold */}
-      <div className="border-y border-[#ebe3d2] bg-[#faf7f1]">
-        <div className="mx-auto grid max-w-[1340px] grid-cols-3 divide-x divide-[#ebe3d2] px-2 sm:px-6 lg:px-10">
-          <div className="flex flex-col items-center justify-center gap-1.5 py-3.5 text-center sm:flex-row sm:gap-2.5 sm:py-4 sm:text-left">
-            <CacSealIcon size={26} />
-            <span className="text-[10px] font-semibold leading-tight text-ink sm:text-xs">CAC Registered Business</span>
-          </div>
-          <div className="flex flex-col items-center justify-center gap-1.5 py-3.5 text-center sm:flex-row sm:gap-2.5 sm:py-4 sm:text-left">
-            <Package size={19} className="shrink-0 text-gold" />
-            <span className="text-[10px] font-semibold leading-tight text-ink sm:text-xs">Perfume Oils · Retail &amp; Wholesale</span>
-          </div>
-          <div className="flex flex-col items-center justify-center gap-1.5 py-3.5 text-center sm:flex-row sm:gap-2.5 sm:py-4 sm:text-left">
-            <Truck size={19} className="shrink-0 text-gold" />
-            <span className="text-[10px] font-semibold leading-tight text-ink sm:text-xs">Delivery in Nigeria · WhatsApp</span>
+          {/* Single CAC emblem near the top + exact trust line */}
+          <div className="order-3 mt-3 flex w-full min-w-0 items-center justify-center gap-2 rounded-xl border border-[#ebe3d2] bg-[#faf7f1] px-3 py-2 lg:col-span-12 lg:mt-7 lg:py-3">
+            <CacSealIcon size={22} />
+            <p className="text-center text-[10.5px] font-semibold leading-snug text-ink sm:text-xs">
+              CAC Registered · Nationwide Delivery · Paystack &amp; Bank Transfer
+            </p>
           </div>
         </div>
       </div>

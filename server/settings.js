@@ -30,30 +30,55 @@ const DEFAULT_RETURN_POLICY = 'Please inspect your order on delivery. If an item
 
 const DEFAULT_HERO_SLIDES = [
   {
-    image: '/assets/brand/hero-lady-yellow.webp',
-    caption: 'The Ramat Muse · Confidence in Yellow',
-    position: 'center 8%',
-    mobilePosition: 'center 8%',
-  },
-  {
     image: '/assets/brand/hero-golden-morning.webp',
-    caption: 'Golden Morning · Perfume Oils',
-    position: '100% center',
-    mobilePosition: '100% center',
-  },
-  {
-    image: '/assets/brand/hero-gold-signature.webp',
-    caption: 'House Signature Gold Flacon',
+    caption: 'Golden Morning · Signature Bottle',
     position: 'center center',
     mobilePosition: 'center center',
   },
   {
-    image: '/assets/products/mixed-fragrance-quilted-crystal.webp',
-    caption: 'Mixed Fragrance · Quilted Crystal',
+    image: '/assets/brand/hero-gold-signature.webp',
+    caption: 'House Signature · Gold Medallion Flacon',
+    position: 'center center',
+    mobilePosition: 'center center',
+  },
+  {
+    image: '/assets/products/velvet-dominion-pure-perfume-oil-30ml.webp',
+    caption: 'Velvet Dominion · 30ml Perfume Oil',
+    position: 'center center',
+    mobilePosition: 'center center',
+  },
+  {
+    image: '/assets/products/oud-inferno-concentrated-oil-20ml.webp',
+    caption: 'Oud Inferno · 20ml Perfume Oil',
     position: 'center center',
     mobilePosition: 'center center',
   },
 ];
+
+const DEFAULT_HERO_SUBTITLE = 'Rich, long-wearing fragrances that stay with you from morning meetings to evening parties. Delivered across Nigeria.';
+const DEFAULT_FREE_SHIPPING_THRESHOLD_NGN = 50000;
+
+function cleanMetaPixelId(value) {
+  const s = String(value || '').trim();
+  return /^\d{8,25}$/.test(s) ? s : '';
+}
+
+function cleanGaMeasurementId(value) {
+  const s = String(value || '').trim();
+  return /^G-[A-Z0-9]{4,20}$/i.test(s) ? s.toUpperCase() : '';
+}
+
+function resolvePublicTracking(trackingSection) {
+  const t = trackingSection && typeof trackingSection === 'object' ? trackingSection : {};
+  const envPixel = process.env.META_PIXEL_ID !== undefined ? cleanMetaPixelId(process.env.META_PIXEL_ID) : '';
+  const envGa = process.env.GA_MEASUREMENT_ID !== undefined
+    ? cleanGaMeasurementId(process.env.GA_MEASUREMENT_ID)
+    : cleanGaMeasurementId(process.env.GA4_MEASUREMENT_ID);
+  return {
+    metaPixelId: envPixel || cleanMetaPixelId(t.metaPixelId),
+    gaMeasurementId: envGa || cleanGaMeasurementId(t.gaMeasurementId),
+  };
+}
 
 const DEFAULT_WHATSAPP_REVIEWS = [
   '/assets/brand/wa-review-1.webp',
@@ -119,7 +144,7 @@ const DEFAULT_SETTINGS = {
     tagline: 'Smell Like Luxury. Feel Like Royalty.',
     slogan: 'Evoke the essence of uniqueness',
     heroTitle: 'Smell Like Luxury. Feel Like Royalty.',
-    heroSubtitle: 'A proudly CAC-registered Nigerian fragrance house — Ramat Essence Luxe perfume oils for retail and wholesale. Order on WhatsApp for delivery in Nigeria.',
+    heroSubtitle: DEFAULT_HERO_SUBTITLE,
     heroSlides: DEFAULT_HERO_SLIDES,
     cacLabel: 'CAC Registered Business',
     cacRegNumber: '8147467',
@@ -146,8 +171,8 @@ const DEFAULT_SETTINGS = {
   },
   delivery: {
     zones: DEFAULT_DELIVERY_ZONES,
-    freeShippingThresholdNgn: 120000,
-    note: 'Delivery fees depend on destination zone and courier availability. You will see your exact delivery fee at checkout before placing your order.',
+    freeShippingThresholdNgn: DEFAULT_FREE_SHIPPING_THRESHOLD_NGN,
+    note: 'Delivery fees depend on your destination zone and are shown together with usual delivery times before you place an order.',
   },
   returnPolicy: DEFAULT_RETURN_POLICY,
   reviewsGallery: DEFAULT_WHATSAPP_REVIEWS,
@@ -155,9 +180,10 @@ const DEFAULT_SETTINGS = {
     title: 'Ramat Essence Luxe – Luxury Perfume Oils & Fragrances in Nigeria',
     description: 'Shop concentrated perfume oils, luxury extraits, discovery sets and gifts from Ramat Essence Luxe, delivered nationwide across Nigeria.',
   },
+  tracking: { metaPixelId: '', gaMeasurementId: '' },
 };
 
-const PUBLIC_KEYS = ['brand', 'contact', 'social', 'payments', 'delivery', 'returnPolicy', 'reviewsGallery', 'seo'];
+const PUBLIC_KEYS = ['brand', 'contact', 'social', 'payments', 'delivery', 'returnPolicy', 'reviewsGallery', 'seo', 'tracking'];
 
 function cleanUrlOrEmpty(value) {
   const s = String(value || '').trim();
@@ -187,6 +213,10 @@ async function getSettingsSections(db) {
   sections.brand.cacLabel = String(sections.brand.cacLabel ?? '').slice(0, 80);
   sections.brand.cacRegNumber = String(sections.brand.cacRegNumber ?? '8147467').slice(0, 40);
   sections.brand.cacBusinessName = String(sections.brand.cacBusinessName ?? 'RAMAT_ESSENCE-LUXE').slice(0, 120);
+  sections.tracking = {
+    metaPixelId: String(sections.tracking?.metaPixelId ?? '').trim().slice(0, 40),
+    gaMeasurementId: String(sections.tracking?.gaMeasurementId ?? '').trim().slice(0, 40),
+  };
   return sections;
 }
 
@@ -267,6 +297,7 @@ async function getPublicConfig(db, config) {
       title: String(s.seo.title || DEFAULT_SETTINGS.seo.title),
       description: String(s.seo.description || DEFAULT_SETTINGS.seo.description),
     },
+    tracking: resolvePublicTracking(s.tracking),
     integrations: {
       paystackEnabled: Boolean(publicKey && paystackSecret),
       bankTransferEnabled: bankReady,
@@ -366,6 +397,21 @@ function sanitizeSettingsInput(body, currentSections) {
       return cleaned;
     });
   }
+  if (body.tracking && typeof body.tracking === 'object') {
+    const t = body.tracking;
+    const metaPixelId = t.metaPixelId !== undefined ? str(t.metaPixelId, 40).replace(/\s+/g, '') : String(currentSections.tracking?.metaPixelId || '');
+    const gaMeasurementId = t.gaMeasurementId !== undefined ? str(t.gaMeasurementId, 40).replace(/\s+/g, '') : String(currentSections.tracking?.gaMeasurementId || '');
+    if (metaPixelId && !cleanMetaPixelId(metaPixelId)) {
+      throw new SettingsHttpError(400, 'Meta Pixel ID should be only digits (typically 15–16 digits), or left blank to turn it off.');
+    }
+    if (gaMeasurementId && !cleanGaMeasurementId(gaMeasurementId)) {
+      throw new SettingsHttpError(400, 'GA4 Measurement ID should look like G-XXXXXXXXXX, or left blank to turn it off.');
+    }
+    next.tracking = {
+      metaPixelId: cleanMetaPixelId(metaPixelId),
+      gaMeasurementId: cleanGaMeasurementId(gaMeasurementId),
+    };
+  }
   if (body.seo && typeof body.seo === 'object') {
     next.seo = {
       title: body.seo.title !== undefined ? str(body.seo.title, 160) : currentSections.seo.title,
@@ -376,6 +422,10 @@ function sanitizeSettingsInput(body, currentSections) {
 }
 
 module.exports = {
+  cleanMetaPixelId,
+  cleanGaMeasurementId,
+  DEFAULT_HERO_SUBTITLE,
+  DEFAULT_FREE_SHIPPING_THRESHOLD_NGN,
   DEFAULT_SETTINGS,
   DEFAULT_RETURN_POLICY,
   DEFAULT_DELIVERY_ZONES,

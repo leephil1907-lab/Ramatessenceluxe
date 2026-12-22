@@ -48,7 +48,14 @@ describe('Round 3 clean single-bottle shop, CAC verification fields & admin CRUD
 
     // Real ml and honest prices on label-verified studio bottles.
     const bySlug = Object.fromEntries(publicProducts.map((p) => [p.slug, p]));
-    assert.equal(bySlug['velvet-dominion-pure-perfume-oil-50ml'].priceNgn, 28000);
+    const velvet = bySlug['velvet-dominion-pure-perfume-oil-50ml'];
+    assert.ok(velvet, 'Velvet Dominion stays in the active 12');
+    assert.equal(velvet.priceNgn, 28000);
+    assert.equal(velvet.defaultSize, '30ml');
+    assert.equal(velvet.sizeMl, 30);
+    assert.ok(velvet.name.includes('30ml') && !velvet.name.includes('50ml'), 'Velvet Dominion name updated to 30ml');
+    assert.equal(velvet.imageUrl, '/assets/products/velvet-dominion-pure-perfume-oil-30ml.webp');
+    assert.ok(velvet.variants.every((v) => v.size === '30ml'), 'Velvet Dominion variant is 30ml');
     assert.equal(bySlug['yum-boujee-marshmallow-50ml'].priceNgn, 28000);
     assert.equal(bySlug['eden-royale-eau-de-parfum-50ml'].priceNgn, 24000);
     assert.equal(bySlug['oud-inferno-concentrated-oil-20ml'].priceNgn, 16000);
@@ -167,7 +174,7 @@ describe('Simulated Render live DB upgrade from Round 2 state', { concurrency: f
     const orig = JSON.parse(execSync('git show HEAD:server/seed/products.json', { encoding: 'utf8' }));
     const app = await startTestApp({ resendApiKey: '' });
     try {
-      await app.ctx.db.query("DELETE FROM store_settings WHERE key IN ('_catalog_round3_v1', '_store_defaults_r3_v1', '_catalog_seed_v1', '_posts_round3_v1')");
+      await app.ctx.db.query("DELETE FROM store_settings WHERE key IN ('_catalog_round3_v1', '_store_defaults_r3_v1', '_catalog_seed_v1', '_posts_round3_v1', '_catalog_round5_v1', '_store_defaults_r5_v1')");
       await app.ctx.db.query("DELETE FROM products WHERE sku LIKE '%-R3'");
       for (const p of orig) {
         await app.ctx.db.query(
@@ -212,8 +219,12 @@ describe('Simulated Render live DB upgrade from Round 2 state', { concurrency: f
       const cfg = await (await app.request('GET', '/api/config')).json();
       const imgs = cfg.brand.heroSlides.map((s) => s.image);
       assert.ok(!imgs.some((u) => u.includes('hero-pov-lifestyle') || u.includes('hero-gift-luxury') || u.includes('brand-signature-flyer')), 'POV and shopping-bag slides removed from legacy live settings');
-      assert.equal(imgs[0], '/assets/brand/hero-lady-yellow.webp');
-      assert.ok(cfg.brand.heroSubtitle.includes('CAC-registered'), 'Business write-up refreshed');
+      assert.equal(imgs[0], '/assets/brand/hero-golden-morning.webp');
+      assert.ok(!imgs.includes('/assets/brand/hero-lady-yellow.webp'), 'Model-only slide removed from Round 5 hero defaults');
+      assert.ok(cfg.brand.heroSubtitle.includes('Delivered across Nigeria'), 'Business write-up refreshed to Round 5 subtext');
+      assert.equal(cfg.delivery.freeShippingThresholdNgn, 50000, 'Round 5 lowers 120k free shipping default to 50k');
+      const vd = publicList.find((p) => p.slug === 'velvet-dominion-pure-perfume-oil-50ml');
+      assert.equal(vd.defaultSize, '30ml');
       assert.equal(cfg.brand.cacRegNumber, '8147467');
     } finally {
       await app.close();

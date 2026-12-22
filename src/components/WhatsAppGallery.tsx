@@ -71,7 +71,7 @@ export const WhatsAppGallery: React.FC<Props> = ({ limit, layout = 'full', showH
       )}
 
       {layout === 'preview' ? (
-        <div className="grid grid-cols-1 items-start gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-2 items-start gap-3 sm:gap-5 lg:grid-cols-4">
           {images.map((src, idx) => (
             <GalleryCard key={`${src}-${idx}`} src={src} index={idx} onOpen={() => setActiveIdx(idx)} />
           ))}
@@ -187,14 +187,14 @@ const GalleryCard: React.FC<{ src: string; index: number; onOpen: () => void }> 
         <ZoomIn size={11} /> Read full size
       </span>
     </div>
-    <div className="flex items-center justify-between border-t border-sand/70 bg-white px-3.5 py-2.5">
-      <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-ink">
-        <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[#25d366] text-white">
+    <div className="flex items-center justify-between gap-1 border-t border-sand/70 bg-white px-2.5 py-2 sm:px-3.5 sm:py-2.5">
+      <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold text-ink sm:text-[11px]">
+        <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#25d366] text-white">
           <MessageCircle size={10} />
         </span>
-        Real WhatsApp Feedback
+        <span>WhatsApp Review</span>
       </span>
-      <span className="text-[10px] font-medium text-stone-400">#{String(index + 1).padStart(2, '0')}</span>
+      <span className="hidden text-[10px] font-medium text-stone-400 min-[380px]:inline">#{String(index + 1).padStart(2, '0')}</span>
     </div>
   </button>
 );

@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { CheckCircle2, CreditCard, Landmark, Loader2, Lock, MessageCircle, ShieldCheck, ShoppingBag } from 'lucide-react';
 import type { DeliveryZone } from '../lib/types';
 import { apiFetch, formatNgn, rememberOrderToken, rememberPendingPayment } from '../lib/api';
@@ -6,6 +6,7 @@ import { Link, navigate, waLink } from '../lib/router';
 import { computeDeliveryFee } from '../lib/pricing';
 import { usePageMeta, useStore } from '../lib/store';
 import { SelectDropdown } from '../components/SelectDropdown';
+import { trackBeginCheckout } from '../lib/analytics';
 
 const field = 'mt-2 w-full border border-[#dfd5c3] bg-white px-4 py-3 text-sm text-ink outline-none transition focus:border-gold';
 
@@ -82,6 +83,22 @@ export const CheckoutPage: React.FC = () => {
   const showZonePicker = selectedZone && (paymentMethod !== 'whatsapp' || zones.length > 0);
 
   const overStockItems = resolvedCart.filter((r) => r.maxStock <= 0 || r.quantity > r.maxStock);
+
+  const checkoutTrackedRef = useRef(false);
+  useEffect(() => {
+    if (checkoutTrackedRef.current || !resolvedCart.length) return;
+    checkoutTrackedRef.current = true;
+    trackBeginCheckout(
+      resolvedCart.map((r) => ({
+        id: r.product.id,
+        name: r.product.name,
+        category: r.product.category,
+        priceNgn: r.unitPriceNgn,
+        quantity: r.quantity,
+      })),
+      cartSubtotal
+    );
+  }, [resolvedCart, cartSubtotal]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -307,6 +324,9 @@ export const CheckoutPage: React.FC = () => {
                   {selectedZone ? (deliveryFee === 0 ? 'Free' : formatNgn(deliveryFee)) : 'Confirmed with team'}
                 </span>
               </div>
+              {selectedZone?.eta && (
+                <p className="text-right text-[11px] text-stone-500">Usual delivery time for {selectedZone.name}: {selectedZone.eta}</p>
+              )}
               <div className="flex justify-between border-t border-sand pt-3 text-lg font-bold text-ink sm:text-xl">
                 <span>Total (NGN)</span>
                 <span>{formatNgn(cartSubtotal + (showZonePicker || selectedZone ? deliveryFee : 0))}</span>

@@ -110,7 +110,7 @@ export const AboutPage: React.FC = () => {
               <div className="grid grid-cols-2 gap-3 sm:gap-5">
                 {[
                   { src: '/assets/products/mixed-fragrance-quilted-crystal.webp', alt: 'Mixed Fragrance Quilted Crystal bottle on white marble', label: 'Mixed Fragrance · 50ml' },
-                  { src: '/assets/products/velvet-dominion-pure-perfume-oil-50ml.webp', alt: 'Velvet Dominion pure perfume oil on white marble', label: 'Velvet Dominion Oil · 50ml' },
+                  { src: '/assets/products/velvet-dominion-pure-perfume-oil-30ml.webp', alt: 'Velvet Dominion 30ml perfume oil on white marble', label: 'Velvet Dominion Oil · 30ml' },
                   { src: '/assets/products/eden-royale-eau-de-parfum-50ml.webp', alt: 'Eden Royale Eau de Parfum on white marble', label: 'Eden Royale EDP · 50ml' },
                   { src: '/assets/products/yum-boujee-marshmallow-81-50ml.webp', alt: 'Yum Boujee Marshmallow pink perfume bottle on white marble', label: 'Yum Boujee · 50ml' },
                 ].map((item) => (

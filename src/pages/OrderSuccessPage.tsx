@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { trackConfirmedPurchase } from '../lib/analytics';
 import { CheckCircle2, Clock, Copy, CreditCard, FileText, Loader2, MessageCircle, PackageSearch, Printer, Receipt, Upload, X } from 'lucide-react';
 import type { Order } from '../lib/types';
 import {
@@ -86,6 +87,22 @@ export const OrderSuccessPage: React.FC<{ isCallback?: boolean }> = ({ isCallbac
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  useEffect(() => {
+    if (order && order.paymentStatus === 'paid') {
+      trackConfirmedPurchase({
+        orderNumber: order.orderNumber,
+        paymentStatus: order.paymentStatus,
+        totalNgn: order.totalNgn,
+        items: (order.items || []).map((it) => ({
+          productId: it.productId,
+          name: it.name,
+          unitPriceNgn: it.unitPriceNgn,
+          quantity: it.quantity,
+        })),
+      });
+    }
+  }, [order?.orderNumber, order?.paymentStatus]);
 
   useEffect(() => {
     if (isCallback) {

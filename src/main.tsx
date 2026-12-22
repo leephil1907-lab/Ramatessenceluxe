@@ -6,6 +6,7 @@ import './fonts';
 import './index.css';
 
 import { StoreProvider, useStore } from './lib/store';
+import { syncTrackingIds, trackPageView } from './lib/analytics';
 import { Redirect, useRouteLocation, waLink } from './lib/router';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
@@ -29,6 +30,19 @@ import { NotFoundPage } from './pages/NotFoundPage';
 const AppRoutes: React.FC = () => {
   const loc = useRouteLocation();
   const { config } = useStore();
+
+  useEffect(() => {
+    syncTrackingIds(config.tracking);
+  }, [config.tracking?.metaPixelId, config.tracking?.gaMeasurementId]);
+
+  useEffect(() => {
+    if (loc.pathname.startsWith('/admin')) return;
+    if (!config.tracking?.metaPixelId && !config.tracking?.gaMeasurementId) return;
+    const t = setTimeout(() => {
+      trackPageView(`${loc.pathname}${loc.search}`);
+    }, 100);
+    return () => clearTimeout(t);
+  }, [loc.pathname, loc.search, config.tracking?.metaPixelId, config.tracking?.gaMeasurementId]);
 
   useEffect(() => {
     if (loc.hash) {

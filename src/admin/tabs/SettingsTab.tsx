@@ -4,7 +4,7 @@ import type { AdminSettingsResponse, HeroSlide, SettingsSections } from '../../l
 import { adminFetch, money } from '../adminApi';
 import { inputCls, labelCls, StatusBadge } from '../components/Modal';
 
-type SubTab = 'brand' | 'gallery' | 'contact' | 'payments' | 'delivery' | 'social' | 'policies';
+type SubTab = 'brand' | 'gallery' | 'contact' | 'payments' | 'delivery' | 'social' | 'policies' | 'tracking';
 
 export const SettingsTab: React.FC = () => {
   const [sections, setSections] = useState<SettingsSections | null>(null);
@@ -128,6 +128,7 @@ export const SettingsTab: React.FC = () => {
     { id: 'delivery', label: 'Delivery & Fees' },
     { id: 'social', label: 'Social Links' },
     { id: 'policies', label: 'Policies & SEO' },
+    { id: 'tracking', label: 'Ad Tracking' },
   ];
 
   const bankReady = Boolean(sections.payments.bankName && sections.payments.accountName && sections.payments.accountNumber);
@@ -174,7 +175,7 @@ export const SettingsTab: React.FC = () => {
             <div className="grid gap-5 sm:grid-cols-2">
               <label className={labelCls}>Brand Name<input value={sections.brand.name} onChange={(e) => updateSection('brand', { ...sections.brand, name: e.target.value })} className={inputCls} /></label>
               <label className={labelCls}>Tagline (footer &amp; story page)<input value={sections.brand.tagline} onChange={(e) => updateSection('brand', { ...sections.brand, tagline: e.target.value })} className={inputCls} /></label>
-              <label className={labelCls}>Hero Eyebrow Slogan<input value={sections.brand.slogan} onChange={(e) => updateSection('brand', { ...sections.brand, slogan: e.target.value })} className={inputCls} placeholder="Evoke the essence of uniqueness" /></label>
+              <label className={labelCls}>Brand Slogan (header ribbon &amp; footer)<input value={sections.brand.slogan} onChange={(e) => updateSection('brand', { ...sections.brand, slogan: e.target.value })} className={inputCls} placeholder="Evoke the essence of uniqueness" /></label>
               <label className={labelCls}>Hero Main Headline<input value={sections.brand.heroTitle} onChange={(e) => updateSection('brand', { ...sections.brand, heroTitle: e.target.value })} className={inputCls} /></label>
               <label className={`${labelCls} sm:col-span-2`}>Hero Subtitle (short paragraph below headline)<textarea rows={3} value={sections.brand.heroSubtitle} onChange={(e) => updateSection('brand', { ...sections.brand, heroSubtitle: e.target.value })} className={inputCls} /></label>
               <label className={`${labelCls} sm:col-span-2`}>
@@ -217,7 +218,7 @@ export const SettingsTab: React.FC = () => {
                 <div>
                   <h4 className="font-editorial text-2xl font-bold text-ink">Cinematic Hero Photo Slides ({heroSlides.length} of 12)</h4>
                   <p className="mt-1 max-w-2xl text-xs leading-relaxed text-stone-600">
-                    These photos rotate in the <strong>Inside Ramat Luxe</strong> showcase card inside the homepage hero alongside your business write-up (your <strong>yellow-sweater muse</strong> stays in the main portrait arch). Default slides showcase your muse, your sunlit gold-medallion signature bottle and your quilted crystal flacon.
+                    These photos rotate in the main <strong>hero carousel</strong> beside “Smell Like Luxury. Feel Like Royalty.” Default slides lead with clear perfume bottle shots — recommended for best results on both phones and desktops.
                     <strong> You can add your next ~5 photos right here</strong> — upload them from your phone/computer or paste an image link, then click <strong>Save Changes</strong> at the top!
                   </p>
                 </div>
@@ -364,7 +365,7 @@ export const SettingsTab: React.FC = () => {
             <div>
               <h3 className="font-editorial text-2xl font-bold text-ink">WhatsApp Customer Feedback Gallery</h3>
               <p className="mt-1 max-w-3xl text-xs leading-relaxed text-stone-600">
-                These <strong>{galleryList.length}</strong> real WhatsApp screenshots appear in “Real Conversations Only — WhatsApp Customer Feedback Gallery” on your Reviews page, with the first 4 also previewed on the homepage.
+                These <strong>{galleryList.length}</strong> real WhatsApp screenshots appear in “Real Conversations Only — WhatsApp Customer Feedback Gallery” on your Reviews page and on your homepage too.
                 Each screenshot keeps its natural shape and size (never cropped), so tall chats and short wide messages like “I love the perfume…” both look clean.
               </p>
               <p className="mt-2 text-xs font-semibold text-emerald-800">
@@ -513,6 +514,45 @@ export const SettingsTab: React.FC = () => {
           </div>
         )}
 
+        {subTab === 'tracking' && (
+          <div className="space-y-6">
+            <div>
+              <h3 className="font-editorial text-2xl font-bold text-ink">Meta Pixel &amp; Google Analytics (Before Running Ads)</h3>
+              <p className="mt-1 max-w-3xl text-xs leading-relaxed text-stone-600">
+                Leave either box blank to keep that tracker completely off (nothing loads at all when blank). Tracking only activates with a real Meta Pixel ID (numbers only) and/or GA4 Measurement ID (starts with G-).
+              </p>
+            </div>
+            <div className="grid gap-5 sm:grid-cols-2">
+              <label className={labelCls}>
+                Meta Pixel ID
+                <input
+                  value={sections.tracking?.metaPixelId || ''}
+                  onChange={(e) => updateSection('tracking', { ...sections.tracking, metaPixelId: e.target.value, gaMeasurementId: sections.tracking?.gaMeasurementId || '' })}
+                  className={inputCls}
+                  placeholder="e.g. 1234567890123456 (leave blank to disable)"
+                  autoComplete="off"
+                />
+              </label>
+              <label className={labelCls}>
+                GA4 Measurement ID
+                <input
+                  value={sections.tracking?.gaMeasurementId || ''}
+                  onChange={(e) => updateSection('tracking', { ...sections.tracking, metaPixelId: sections.tracking?.metaPixelId || '', gaMeasurementId: e.target.value })}
+                  className={inputCls}
+                  placeholder="G-XXXXXXXXXX (leave blank to disable)"
+                  autoComplete="off"
+                />
+              </label>
+            </div>
+            <div className="rounded-xl border border-sand bg-cream p-4 text-xs leading-relaxed text-stone-700">
+              <p className="font-semibold text-ink">What is measured once IDs are saved:</p>
+              <p className="mt-1">Page views on every page and navigation, ViewContent on perfume pages, Add to cart when items enter the bag, and InitiateCheckout / begin_checkout on checkout.</p>
+              <p className="mt-2"><strong>Purchases</strong> are only reported after our server confirms an order is <strong>paid</strong> (never on unpaid orders or upload receipts alone).</p>
+              <p className="mt-2 text-stone-500">Advanced option: you can also set <code>META_PIXEL_ID</code> and <code>GA_MEASUREMENT_ID</code> in Render Environment Variables — non-empty values there take priority over these boxes.</p>
+            </div>
+          </div>
+        )}
+
         {subTab === 'delivery' && (
           <div className="space-y-5">
             <div>
@@ -522,7 +562,7 @@ export const SettingsTab: React.FC = () => {
 
             <div className="grid gap-4 sm:grid-cols-2">
               <label className={labelCls}>
-                Free Delivery Threshold (in ₦ — e.g. 120000 = ₦120,000; 0 turns it off)
+                Free Delivery Threshold (in ₦ — e.g. 50000 = ₦50,000; 0 turns it off)
                 <input type="number" min={0} value={sections.delivery.freeShippingThresholdNgn} onChange={(e) => updateSection('delivery', { ...sections.delivery, freeShippingThresholdNgn: Math.max(0, Number(e.target.value)) })} className={inputCls} />
               </label>
               <div className="flex items-end pb-2 text-xs text-stone-600">

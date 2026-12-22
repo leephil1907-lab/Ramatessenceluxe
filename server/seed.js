@@ -12,6 +12,8 @@ const {
   saveSection,
   getSettingRecord,
   setSettingRecord,
+  DEFAULT_HERO_SUBTITLE,
+  DEFAULT_FREE_SHIPPING_THRESHOLD_NGN,
 } = require('./settings');
 
 const PRODUCTS_SEED = JSON.parse(fs.readFileSync(path.join(__dirname, 'seed', 'products.json'), 'utf8'));
@@ -24,6 +26,12 @@ const {
 
 const DISCLAIMER_SNIPPET = ' (An independent Ramat Essence Luxe inspired-by blend crafted in our own signature style — not an original designer-brand bottle.)';
 const OLD_DEFAULT_SUBTITLE = 'Long-lasting extraits, concentrated perfume oils, and curated gift sets priced in Naira (₦), delivered nationwide across Nigeria.';
+const OLD_ROUND3_HERO_SUBTITLE = 'A proudly CAC-registered Nigerian fragrance house — Ramat Essence Luxe perfume oils for retail and wholesale. Order on WhatsApp for delivery in Nigeria.';
+const VD_30ML_NAME = 'Velvet Dominion Perfume Oil (30ml)';
+const VD_30ML_CONCENTRATION = 'Perfume Oil · 30ml';
+const VD_30ML_SHORT = 'Pure Velvet Dominion 30ml perfume oil in quilted crystal glass with a diamond-cut cap — golden honey, amber and soft musk.';
+const VD_30ML_DESC = 'Velvet Dominion is pure golden warmth — Velvet Dominion 30ml Perfume Oil. Juicy citrus and gentle saffron sparkle first, melting into honeyed amber and soft floral notes that stay close to skin for hours. Presented on white marble in our quilted-glass 30ml bottle with a jewel cap.';
+const VD_30ML_IMAGE = '/assets/products/velvet-dominion-pure-perfume-oil-30ml.webp';
 
 function parseMl(sizeText) {
   const m = String(sizeText || '').match(/(\d+)\s*ml/i);
@@ -396,16 +404,106 @@ async function ensureRound3Catalog(db) {
   }
 }
 
+
+// Round 5 storefront settings refresh (runs ONCE via its own marker, never touches old markers).
+// Updates hero slides to bottle-first carousel, hero subtext, and lowers the old 120k free-shipping
+// default to 50k (only when the stored value is still the untouched 120,000 default).
+async function ensureRound5Defaults(db) {
+  const marker = await getSettingRecord(db, '_store_defaults_r5_v1', null);
+  if (marker) return;
+
+  const current = await getSettingsSections(db);
+  const curSlides = Array.isArray(current.brand.heroSlides) ? current.brand.heroSlides : [];
+  const hasCustomUploaded = curSlides.some((s) => s && typeof s.image === 'string' && s.image.startsWith('/media/'));
+  const heroSlides = hasCustomUploaded
+    ? curSlides.filter((s) => s && typeof s.image === 'string' && !/hero-pov-lifestyle|hero-gift-luxury|brand-signature-flyer|hero-bottle|hero-lady-yellow|\/wa-review-/i.test(s.image))
+    : DEFAULT_HERO_SLIDES;
+
+  const curSubtitle = String(current.brand.heroSubtitle || '').trim();
+  const heroSubtitle = (!curSubtitle || curSubtitle === OLD_DEFAULT_SUBTITLE || curSubtitle === OLD_ROUND3_HERO_SUBTITLE)
+    ? DEFAULT_HERO_SUBTITLE
+    : current.brand.heroSubtitle;
+
+  const nextBrand = {
+    ...current.brand,
+    heroTitle: 'Smell Like Luxury. Feel Like Royalty.',
+    heroSubtitle,
+    heroSlides: heroSlides.length ? heroSlides : DEFAULT_HERO_SLIDES,
+  };
+  await saveSection(db, 'brand', nextBrand);
+
+  const threshold = Number(current.delivery?.freeShippingThresholdNgn);
+  const nextDelivery = {
+    ...current.delivery,
+    zones: Array.isArray(current.delivery?.zones) && current.delivery.zones.length ? current.delivery.zones : DEFAULT_DELIVERY_ZONES,
+    freeShippingThresholdNgn: (!threshold || threshold === 120000) ? DEFAULT_FREE_SHIPPING_THRESHOLD_NGN : threshold,
+  };
+  await saveSection(db, 'delivery', nextDelivery);
+
+  await setSettingRecord(db, '_store_defaults_r5_v1', { appliedAt: new Date().toISOString() }, false);
+}
+
+// Round 5 Velvet Dominion size switch (50ml -> 30ml) on existing catalog rows in place,
+// keeping the product active, preserving its live price and stock, and pointing to the new
+// retouched 30ML sticker image. Never deactivates or inserts extra products (keeps 12 active).
+async function ensureRound5Catalog(db) {
+  const marker = await getSettingRecord(db, '_catalog_round5_v1', null);
+  if (marker) return;
+
+  await db.withTransaction(async (client) => {
+    const found = await client.query(
+      `SELECT id, price_kobo, stock_qty, active FROM products
+       WHERE LOWER(slug) = LOWER('velvet-dominion-pure-perfume-oil-50ml') OR UPPER(sku) = UPPER('REL-VD50-R3')`
+    );
+    for (const row of found.rows) {
+      const vs = await client.query('SELECT price_kobo, stock_qty FROM product_variants WHERE product_id = $1 ORDER BY sort_order ASC, size ASC', [row.id]);
+      const priceKobo = vs.rowCount ? Number(vs.rows[0].price_kobo) : Number(row.price_kobo);
+      const stockQty = vs.rowCount
+        ? vs.rows.reduce((sum, v) => sum + Math.max(0, Number(v.stock_qty) || 0), 0)
+        : Math.max(0, Number(row.stock_qty) || 0);
+
+      await client.query('DELETE FROM product_variants WHERE product_id = $1', [row.id]);
+      await client.query(
+        `INSERT INTO product_variants(product_id, size, price_kobo, stock_qty, sort_order)
+         VALUES ($1, '30ml', $2, $3, 0) ON CONFLICT (product_id, size) DO NOTHING`,
+        [row.id, priceKobo, stockQty]
+      );
+      await client.query(
+        `UPDATE products SET
+           name = $1, concentration = $2, short_description = $3, description = $4,
+           image_url = $5, gallery_urls = $6::jsonb, default_size = '30ml', size_ml = 30,
+           badge = 'Pure Perfume Oil', active = TRUE, stock_qty = $7
+         WHERE id = $8`,
+        [VD_30ML_NAME, VD_30ML_CONCENTRATION, VD_30ML_SHORT, VD_30ML_DESC, VD_30ML_IMAGE, JSON.stringify([VD_30ML_IMAGE]), stockQty, row.id]
+      );
+    }
+    // Also update deactivated combo row variant text only if present (never reactivates it).
+    await client.query(
+      `UPDATE products SET
+         short_description = REPLACE(short_description, 'Velvet Dominion (50ml perfume oil)', 'Velvet Dominion (30ml perfume oil)')
+       WHERE slug = 'oud-inferno-velvet-dominion'`
+    );
+    await client.query(
+      `UPDATE blog_posts SET cover_image = $1 WHERE cover_image = '/assets/products/velvet-dominion-pure-perfume-oil-50ml.webp'`,
+      [VD_30ML_IMAGE]
+    );
+  });
+
+  await setSettingRecord(db, '_catalog_round5_v1', { appliedAt: new Date().toISOString(), velvetSize: '30ml' }, false);
+}
+
 async function ensureSeed(db, config = {}) {
   await ensureSettingsDefaults(db);
   await ensureRound2Defaults(db);
   await ensureRound3Defaults(db);
+  await ensureRound5Defaults(db);
   await ensureAdminUsers(db, config);
   await ensureCatalogAndContent(db);
   await ensureRound3Catalog(db);
+  await ensureRound5Catalog(db);
 }
 
-module.exports = { ensureSeed, ensureRound3Defaults, ensureRound3Catalog, parseMl, normalizeNotes, productInsertParams, insertPostIfMissing, POSTS_SEED, PRODUCTS_SEED };
+module.exports = { ensureSeed, ensureRound3Defaults, ensureRound3Catalog, ensureRound5Defaults, ensureRound5Catalog, parseMl, normalizeNotes, productInsertParams, insertPostIfMissing, POSTS_SEED, PRODUCTS_SEED };
 
 if (require.main === module) {
   (async () => {
