@@ -147,7 +147,7 @@ export const CheckoutPage: React.FC = () => {
         <ShoppingBag size={40} className="mx-auto text-gold" />
         <h1 className="mt-4 font-editorial text-4xl font-bold">Your bag is empty</h1>
         <p className="mt-2 text-sm text-stone-600">Add your favourite fragrances before heading to checkout.</p>
-        <Link to="/shop" className="btn-gold mt-7 inline-block px-7 py-3.5 text-xs font-bold uppercase tracking-widest">Shop the Fragrance Vault</Link>
+        <Link to="/shop" className="btn-gold mt-7 inline-block px-7 py-3.5 text-xs font-bold uppercase tracking-widest">Shop Our Collection</Link>
       </div>
     );
   }
@@ -277,7 +277,7 @@ export const CheckoutPage: React.FC = () => {
                 <li key={`${r.product.id}-${r.size}`} className="flex items-center gap-3">
                   <div className="relative h-16 w-14 shrink-0 bg-cream">
                     <img src={r.product.imageUrl} alt={r.product.name} className="h-full w-full object-cover" />
-                    <span className="absolute -top-2 -right-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-obsidian px-1 text-[10px] font-bold text-amber">{r.quantity}</span>
+                    <span className="absolute -top-2 -right-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#f7bf17] px-1 text-[10px] font-bold text-ink">{r.quantity}</span>
                   </div>
                   <div className="min-w-0 flex-1">
                     <p className="line-clamp-1 text-xs font-bold text-ink">{r.product.name}</p>

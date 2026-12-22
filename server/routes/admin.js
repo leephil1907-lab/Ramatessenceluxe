@@ -71,8 +71,11 @@ function productParams(b, existing) {
   const sku = b.sku !== undefined ? text(b.sku, 60) : (base.sku || '');
   if (!sku || !/^[A-Za-z0-9\-_]+$/.test(sku)) throw new HttpError(400, 'SKU is required and must contain only letters, numbers, dashes, or underscores.');
 
-  const imageUrl = b.imageUrl !== undefined ? text(b.imageUrl, 800) : (base.imageUrl || '');
-  const rawGallery = b.gallery !== undefined ? toStrList(b.gallery) : (base.gallery || []);
+  // Accept both camelCase (admin UI) and snake_case (image_url / gallery_urls API integrations).
+  const imageUrlRaw = b.image_url !== undefined ? b.image_url : b.imageUrl;
+  const imageUrl = imageUrlRaw !== undefined ? text(imageUrlRaw, 800) : (base.imageUrl || '');
+  const galleryRaw = b.gallery_urls !== undefined ? b.gallery_urls : b.gallery;
+  const rawGallery = galleryRaw !== undefined ? toStrList(galleryRaw) : (base.gallery || []);
   const gallery = Array.from(new Set([imageUrl, ...rawGallery.map((u) => String(u).trim()).filter(Boolean)].filter(Boolean))).slice(0, 12);
   if (!imageUrl) throw new HttpError(400, 'Please add at least a main product photo (upload a JPG/PNG or enter an image URL).');
 

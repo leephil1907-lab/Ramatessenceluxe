@@ -16,6 +16,14 @@ const {
 
 const PRODUCTS_SEED = JSON.parse(fs.readFileSync(path.join(__dirname, 'seed', 'products.json'), 'utf8'));
 const POSTS_SEED = JSON.parse(fs.readFileSync(path.join(__dirname, 'seed', 'posts.json'), 'utf8'));
+const {
+  PRODUCT_UPDATES,
+  NEW_PRODUCTS,
+  DEACTIVATED_SLUGS,
+} = require('./seed/round3Catalog');
+
+const DISCLAIMER_SNIPPET = ' (An independent Ramat Essence Luxe inspired-by blend crafted in our own signature style — not an original designer-brand bottle.)';
+const OLD_DEFAULT_SUBTITLE = 'Long-lasting extraits, concentrated perfume oils, and curated gift sets priced in Naira (₦), delivered nationwide across Nigeria.';
 
 function parseMl(sizeText) {
   const m = String(sizeText || '').match(/(\d+)\s*ml/i);
@@ -39,7 +47,7 @@ function productInsertParams(p, id) {
   return [
     id, p.sku, p.slug, p.name, p.brand || 'Ramat Essence Luxe', p.category || 'Eau de Parfum',
     p.concentration || '', p.description || p.shortDescription || '', p.shortDescription || '',
-    JSON.stringify(notes), p.sizeMl || parseMl(p.defaultSize) || 1, Math.round(Number(p.priceNgn || 0) * 100),
+    JSON.stringify(notes), (p.sizeMl !== undefined && p.sizeMl !== null) ? Number(p.sizeMl) : (parseMl(p.defaultSize) || 1), Math.round(Number(p.priceNgn !== undefined ? p.priceNgn : (variants[0] ? variants[0].priceNgn : 0)) * 100),
     p.imageUrl || '', JSON.stringify(p.gallery && p.gallery.length ? p.gallery : [p.imageUrl].filter(Boolean)),
     totalStock, Boolean(p.active), Boolean(p.featured), Boolean(p.newArrival),
     p.inspiredBy || '', p.scentFamily || 'Amber & Gourmand', p.gender || 'Unisex',
@@ -153,7 +161,7 @@ async function ensureCatalogAndContent(db) {
       for (const p of PRODUCTS_SEED) {
         const existing = await client.query('SELECT id FROM products WHERE LOWER(slug) = LOWER($1) OR UPPER(sku) = UPPER($2)', [p.slug, p.sku]);
         if (!existing.rowCount) {
-          const params = productInsertParams({ ...p, active: true }, require('crypto').randomUUID());
+          const params = productInsertParams({ ...p, active: p.active !== false, priceNgn: p.priceNgn !== undefined ? p.priceNgn : (p.variants && p.variants[0] ? p.variants[0].priceNgn : p.priceNgn) }, require('crypto').randomUUID());
           await client.query(INSERT_PRODUCT_SQL, params);
         }
       }
@@ -170,8 +178,14 @@ async function ensureCatalogAndContent(db) {
             [row.id, v.size, Math.round(Number(v.priceNgn) * 100), Math.max(0, Math.round(Number(v.stock) || 0)), idx++]
           );
         }
-        const defaultSize = row.default_size || (variants[0] && variants[0].size) || '';
-        await client.query('UPDATE products SET default_size = $1 WHERE id = $2 AND (default_size IS NULL OR default_size = $3)', [defaultSize, row.id, '']);
+        const defaultSize = (variants.find((v) => v.size === row.default_size) ? row.default_size : null) || (variants[0] && variants[0].size) || '';
+        const chosenVariant = variants.find((v) => v.size === defaultSize) || variants[0];
+        await client.query(
+          `UPDATE products SET default_size = $1,
+            price_kobo = COALESCE($2, price_kobo)
+           WHERE id = $3`,
+          [defaultSize, chosenVariant ? Math.round(Number(chosenVariant.priceNgn) * 100) : null, row.id]
+        );
       }
       // Journal posts seeded once into blog_posts table so they are DB-backed and editable.
       for (const post of POSTS_SEED) {
@@ -249,14 +263,149 @@ async function ensureRound2Defaults(db) {
   await setSettingRecord(db, '_store_defaults_r2_v1', { appliedAt: new Date().toISOString() }, false);
 }
 
+async function ensureRound3Defaults(db) {
+  const marker = await getSettingRecord(db, '_store_defaults_r3_v1', null);
+  if (marker) return;
+
+  const current = await getSettingsSections(db);
+  const cleanedSlides = (Array.isArray(current.brand.heroSlides) ? current.brand.heroSlides : [])
+    .filter((s) => s && typeof s.image === 'string' && !/hero-pov-lifestyle|hero-gift-luxury|brand-signature-flyer|\/wa-review-/i.test(s.image));
+
+  // If the existing slides were just our old default bottle/muse pair, use the fresh
+  // bright 3-slide set (lady in yellow first). If admin uploaded custom images,
+  // keep their clean custom slides and still strip POV text-banners, shopping bags & flyers.
+  const nonDefaultImages = cleanedSlides.filter(
+    (s) => !['/assets/brand/hero-bottle.webp', '/assets/brand/hero-lady-yellow.webp', '/assets/brand/hero-gift-luxury.webp', '/assets/brand/brand-signature-flyer.webp'].includes(s.image)
+  );
+  const heroSlides = !cleanedSlides.length || !nonDefaultImages.length
+    ? DEFAULT_HERO_SLIDES
+    : cleanedSlides.slice(0, 12);
+
+  const heroSubtitle = (!current.brand.heroSubtitle || current.brand.heroSubtitle === OLD_DEFAULT_SUBTITLE)
+    ? DEFAULT_SETTINGS.brand.heroSubtitle
+    : current.brand.heroSubtitle;
+
+  const nextBrand = {
+    ...current.brand,
+    heroSlides,
+    heroSubtitle,
+    cacLabel: current.brand.cacLabel || 'CAC Registered Business',
+    cacRegNumber: current.brand.cacRegNumber || '8147467',
+    cacBusinessName: current.brand.cacBusinessName || 'RAMAT_ESSENCE-LUXE',
+  };
+  await saveSection(db, 'brand', nextBrand);
+  await setSettingRecord(db, '_store_defaults_r3_v1', { appliedAt: new Date().toISOString() }, false);
+}
+
+async function ensureRound3Catalog(db) {
+  const marker = await getSettingRecord(db, '_catalog_round3_v1', null);
+  if (!marker) {
+    const crypto = require('crypto');
+    await db.withTransaction(async (client) => {
+      // Strip the old negative disclaimer line from every product description.
+      await client.query(
+        `UPDATE products SET description = REPLACE(description, $1, '') WHERE description LIKE '%not an original designer-brand bottle%'`,
+        [DISCLAIMER_SNIPPET]
+      );
+
+      // Curate the 4 existing seed items that get clean images (runs once).
+      for (const u of PRODUCT_UPDATES) {
+        const r = await client.query('SELECT id FROM products WHERE UPPER(sku) = UPPER($1)', [u.sku]);
+        if (!r.rowCount) continue;
+        const productId = r.rows[0].id;
+
+        // Replace their old variant list (safe: order_items keep their own snapshots).
+        await client.query('DELETE FROM product_variants WHERE product_id = $1', [productId]);
+        let vi = 0;
+        for (const v of u.variants) {
+          await client.query(
+            `INSERT INTO product_variants(product_id, size, price_kobo, stock_qty, sort_order)
+             VALUES ($1, $2, $3, $4, $5) ON CONFLICT (product_id, size) DO NOTHING`,
+            [productId, v.size, Math.round(Number(v.priceNgn) * 100), Math.max(0, Math.round(Number(v.stock) || 0)), vi++]
+          );
+        }
+        const chosen = u.variants.find((v) => v.size === u.defaultSize) || u.variants[0];
+        const sizeMl = (u.sizeMl !== undefined && u.sizeMl !== null) ? Number(u.sizeMl) : (parseMl(chosen.size) || 1);
+
+        await client.query(
+          `UPDATE products SET
+            name = $1, category = $2, concentration = $3, short_description = $4, description = $5,
+            image_url = $6, gallery_urls = $7::jsonb, scent_family = $8, gender = $9, longevity_hours = $10,
+            inspired_by = $11, badge = $12, featured = $13, bestseller = $14, new_arrival = $15,
+            sort_order = $16, default_size = $17, price_kobo = $18, size_ml = $19, notes = $20::jsonb,
+            active = TRUE, stock_qty = $21
+           WHERE id = $22`,
+          [
+            u.name, u.category, u.concentration, u.shortDescription, u.description,
+            u.imageUrl, JSON.stringify([u.imageUrl]), u.scentFamily, u.gender, u.longevityHours,
+            u.inspiredBy || '', u.badge || '', Boolean(u.featured), Boolean(u.bestseller), Boolean(u.newArrival),
+            Number(u.sortOrder || 0), chosen.size, Math.round(Number(chosen.priceNgn) * 100), sizeMl,
+            JSON.stringify(normalizeNotes(u.notes)),
+            u.variants.reduce((sum, v) => sum + Math.max(0, Math.round(Number(v.stock) || 0)), 0),
+            productId,
+          ]
+        );
+      }
+
+      // Insert the 8 brand-new studio single bottles (never duplicating by sku or slug).
+      for (const p of NEW_PRODUCTS) {
+        const found = await client.query(
+          'SELECT id FROM products WHERE LOWER(slug) = LOWER($1) OR UPPER(sku) = UPPER($2)',
+          [p.slug, p.sku]
+        );
+        let productId;
+        if (!found.rowCount) {
+          const id = crypto.randomUUID();
+          const params = productInsertParams({ ...p, active: true, priceNgn: p.variants[0].priceNgn }, id);
+          await client.query(INSERT_PRODUCT_SQL, params);
+          productId = id;
+          let vi = 0;
+          for (const v of p.variants) {
+            await client.query(
+              `INSERT INTO product_variants(product_id, size, price_kobo, stock_qty, sort_order)
+               VALUES ($1, $2, $3, $4, $5) ON CONFLICT (product_id, size) DO NOTHING`,
+              [productId, v.size, Math.round(Number(v.priceNgn) * 100), Math.max(0, Math.round(Number(v.stock) || 0)), vi++]
+            );
+          }
+        }
+      }
+
+      // Hide bags, uncapped nozzle refills and cluttered non-studio seed photos from public shop.
+      await client.query('UPDATE products SET active = FALSE, featured = FALSE, bestseller = FALSE WHERE slug = ANY($1::text[])', [DEACTIVATED_SLUGS]);
+    });
+    await setSettingRecord(db, '_catalog_round3_v1', { activeTarget: 12, updatedAt: new Date().toISOString() }, false);
+  }
+
+  // Give blog cards bright white/gold/marble covers on live databases once.
+  const postMarker = await getSettingRecord(db, '_posts_round3_v1', null);
+  if (!postMarker) {
+    const covers = [
+      '/assets/brand/hero-gold-signature.webp',
+      '/assets/products/velvet-dominion-pure-perfume-oil-50ml.webp',
+      '/assets/products/yum-boujee-marshmallow-81-50ml.webp',
+    ];
+    const rows = await db.query('SELECT slug, cover_image FROM blog_posts ORDER BY created_at ASC');
+    let idx = 0;
+    for (const row of rows.rows) {
+      if (!row.cover_image || row.cover_image.includes('aistudio') || row.cover_image.includes('hero-bottle')) {
+        await db.query('UPDATE blog_posts SET cover_image = $1 WHERE slug = $2', [covers[idx % covers.length], row.slug]);
+      }
+      idx++;
+    }
+    await setSettingRecord(db, '_posts_round3_v1', { updatedAt: new Date().toISOString() }, false);
+  }
+}
+
 async function ensureSeed(db, config = {}) {
   await ensureSettingsDefaults(db);
   await ensureRound2Defaults(db);
+  await ensureRound3Defaults(db);
   await ensureAdminUsers(db, config);
   await ensureCatalogAndContent(db);
+  await ensureRound3Catalog(db);
 }
 
-module.exports = { ensureSeed, parseMl, normalizeNotes, productInsertParams, insertPostIfMissing, POSTS_SEED, PRODUCTS_SEED };
+module.exports = { ensureSeed, ensureRound3Defaults, ensureRound3Catalog, parseMl, normalizeNotes, productInsertParams, insertPostIfMissing, POSTS_SEED, PRODUCTS_SEED };
 
 if (require.main === module) {
   (async () => {

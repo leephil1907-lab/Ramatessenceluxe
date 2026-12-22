@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { Heart, Menu, MessageCircle, Search, ShoppingBag, User, X } from 'lucide-react';
+import { ChevronRight, Heart, Menu, MessageCircle, Search, ShoppingBag, Sparkles, User, X } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { Link, navigate, useRouteLocation, waLink } from '../lib/router';
 import { useStore } from '../lib/store';
-import { formatNgn } from '../lib/api';
+import { CacBadge } from './CacBadge';
 
 const NAV_LINKS = [
   { label: 'Home', to: '/' },
@@ -15,222 +16,293 @@ const NAV_LINKS = [
 ];
 
 export const Header: React.FC = () => {
-  const { config, cartCount, setCartOpen, user, wishlist, products } = useStore();
+  const { cartCount, config, user, wishlist, setCartOpen } = useStore();
   const loc = useRouteLocation();
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const pathname = loc.pathname;
+  const [open, setOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const [searchText, setSearchText] = useState('');
+  const [searchVal, setSearchVal] = useState('');
 
   useEffect(() => {
-    setMobileOpen(false);
+    setOpen(false);
     setSearchOpen(false);
-  }, [loc.pathname, loc.search]);
+  }, [loc.key]);
 
   useEffect(() => {
-    document.body.style.overflow = mobileOpen ? 'hidden' : '';
-    return () => { document.body.style.overflow = ''; };
-  }, [mobileOpen]);
+    if (!open) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [open]);
 
-  const isActive = (to: string) => {
-    if (to === '/') return loc.pathname === '/';
-    return loc.pathname === to || loc.pathname.startsWith(`${to}/`);
+  const closeAndGo = () => {
+    setOpen(false);
   };
 
   const submitSearch = (e: React.FormEvent) => {
     e.preventDefault();
-    const q = searchText.trim();
+    const q = searchVal.trim();
     navigate(q ? `/shop?search=${encodeURIComponent(q)}` : '/shop');
     setSearchOpen(false);
-    setMobileOpen(false);
+    setOpen(false);
   };
 
-  const freeThreshold = config.delivery?.freeShippingThresholdNgn || 0;
-  const stripText = freeThreshold > 0
-    ? `Nationwide delivery in Nigeria · Free delivery on orders over ${formatNgn(freeThreshold)}`
-    : 'Nationwide delivery in Nigeria · Concentrated oils & luxury extraits';
+  const freeThreshold = config.delivery?.freeShippingThresholdNgn || 120000;
 
   return (
     <>
-      <header className="sticky top-0 z-50 w-full shadow-[0_1px_0_rgba(20,16,13,0.06)]">
-        <div className="bg-obsidian text-white/80">
-          <div className="mx-auto flex max-w-[1360px] items-center justify-between px-4 py-2 text-[11px] sm:px-6 xl:px-8">
-            <span className="truncate font-medium tracking-wide">{stripText}</span>
-            <div className="hidden items-center gap-4 sm:flex">
+      <header className="sticky top-0 z-[90] w-full bg-white/98 shadow-[0_4px_24px_-14px_rgba(185,138,47,0.3)] backdrop-blur-md">
+        {/* Top sunny gold ribbon */}
+        <div className="border-b border-[#ecd179] bg-gradient-to-r from-[#f7bf17] via-[#ffd55c] to-[#f7bf17] text-ink">
+          <div className="mx-auto flex h-9 max-w-[1380px] items-center justify-between gap-2 px-3 text-[10.5px] font-bold sm:px-6 sm:text-xs">
+            <p className="truncate tracking-wide">{config.brand.slogan || 'Evoke the essence of uniqueness'}</p>
+            <div className="flex shrink-0 items-center gap-3 sm:gap-5">
+              <span className="hidden md:inline text-[11px] font-semibold text-[#4d3609]">
+                Free delivery on orders over ₦{freeThreshold.toLocaleString('en-NG')}
+              </span>
               <a
-                href={waLink(config.contact.whatsappDigits || config.contact.whatsapp, 'Hello Ramat Essence Luxe, I have a question about your fragrances.')}
+                href={waLink(config.contact.whatsapp, 'Hello Ramat Essence Luxe! I would love help choosing a fragrance.')}
                 target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 text-white/85 transition hover:text-amber"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-ink transition hover:opacity-80"
               >
-                <MessageCircle size={12} /> WhatsApp Concierge
+                <MessageCircle size={12} /> <span className="hidden sm:inline">Chat on</span> WhatsApp
               </a>
-              <span className="text-white/25">|</span>
-              <span className="font-semibold tracking-wider text-gold-soft">NGN (₦)</span>
             </div>
           </div>
         </div>
 
-        <div className="border-b border-[#ece5d8] bg-paper/95 backdrop-blur-md">
-          <div className="mx-auto flex h-[86px] max-w-[1360px] items-center justify-between gap-2 px-3 sm:h-[104px] sm:px-6 xl:gap-4 xl:px-8">
-            <div className="flex shrink-0 items-center xl:hidden">
-              <button
-                type="button"
-                aria-label="Open menu"
-                onClick={() => setMobileOpen(true)}
-                className="flex h-10 w-10 items-center justify-center rounded-sm border border-[#e6decd] bg-cream/60 text-ink transition hover:border-gold sm:h-11 sm:w-11"
-              >
-                <Menu size={20} />
-              </button>
-            </div>
-
-            <Link to="/" className="flex min-w-0 items-center gap-2 sm:gap-3.5" aria-label={`${config.brand.name} home`}>
-              <img
-                src="/assets/brand/medallion.png"
-                alt="Ramat Essence Luxe official emblem"
-                className="h-[54px] w-[54px] shrink-0 object-contain drop-shadow-[0_3px_10px_rgba(185,138,47,0.32)] sm:h-20 sm:w-20"
-              />
-              <span className="min-w-0">
-                <span className="block font-editorial text-[18px] leading-[1.04] font-bold tracking-tight text-ink sm:text-[29px] xl:text-[28px]">
-                  Ramat Essence<span className="hidden sm:inline"> Luxe</span>
-                </span>
-                <span className="block font-editorial text-[16px] leading-[1.05] font-bold tracking-[0.12em] text-gold sm:hidden">Luxe</span>
-                <span className="mt-1 hidden truncate text-[9px] font-semibold uppercase tracking-[0.22em] text-gold sm:block lg:text-[10px] lg:tracking-[0.26em]">
-                  {config.brand.slogan || 'Evoke the essence of uniqueness'}
-                </span>
+        {/* Main bar: logo strictly LEFT, actions + menu strictly RIGHT */}
+        <div className="mx-auto flex h-16 max-w-[1380px] items-center justify-between gap-2 px-3 sm:h-20 sm:px-6 lg:px-8">
+          <Link to="/" className="flex min-w-0 shrink-0 items-center gap-2 sm:gap-2.5" aria-label="Ramat Essence Luxe home">
+            <img
+              src="/assets/brand/medallion.png"
+              alt="Ramat Essence Luxe crest"
+              className="h-9 w-9 shrink-0 rounded-full object-contain sm:h-12 sm:w-12"
+            />
+            <span className="flex min-w-0 flex-col leading-none">
+              <span className="truncate font-editorial text-[16px] font-bold tracking-[0.04em] text-ink sm:text-[22px]">
+                RAMAT ESSENCE
               </span>
-            </Link>
+              <span className="mt-0.5 text-[8.5px] font-bold tracking-[0.34em] text-gold sm:text-[10px]">
+                LUXE · PERFUMERY
+              </span>
+            </span>
+          </Link>
 
-            <nav className="hidden items-center gap-5 xl:flex xl:shrink-0" aria-label="Primary navigation">
-              {NAV_LINKS.map((item) => (
+          {/* Desktop nav */}
+          <nav className="hidden items-center gap-5 xl:flex 2xl:gap-7" aria-label="Primary navigation">
+            {NAV_LINKS.map((item) => {
+              const isActive = pathname === item.to || (item.to !== '/' && pathname.startsWith(item.to));
+              return (
                 <Link
                   key={item.to}
                   to={item.to}
-                  className={`relative py-2 text-[14px] transition-colors ${
-                    isActive(item.to) ? 'font-bold text-ink' : 'font-medium text-stone-600 hover:text-ink'
+                  className={`relative py-2 text-[13px] font-semibold tracking-wide transition ${
+                    isActive ? 'text-gold' : 'text-ink/80 hover:text-gold'
                   }`}
                 >
                   {item.label}
-                  {isActive(item.to) && <span className="absolute inset-x-0 -bottom-1 h-[2px] bg-gold" />}
+                  {isActive && <span className="absolute inset-x-0 -bottom-0.5 mx-auto h-[2.5px] rounded-full bg-amber" />}
                 </Link>
-              ))}
-            </nav>
+              );
+            })}
+          </nav>
 
-            <div className="flex shrink-0 items-center gap-1 sm:gap-2.5">
-              <button
-                type="button"
-                aria-label="Search fragrances"
-                onClick={() => setSearchOpen((v) => !v)}
-                className="flex h-10 w-9 items-center justify-center rounded-sm text-ink transition hover:bg-cream sm:h-11 sm:w-11"
-              >
-                <Search size={19} />
-              </button>
-
-              <Link
-                to="/shop?saved=1"
-                aria-label="Wishlist"
-                title={`Wishlist (${wishlist.length})`}
-                className="relative hidden h-11 w-11 items-center justify-center text-ink transition hover:bg-cream md:flex"
-              >
-                <Heart size={19} />
-                {wishlist.length > 0 && (
-                  <span className="absolute top-1.5 right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-gold px-1 text-[9px] font-bold text-white">
-                    {wishlist.length}
-                  </span>
-                )}
-              </Link>
-
-              <Link
-                to={user ? '/account' : '/auth'}
-                className="hidden items-center gap-2 border border-[#e3dac7] px-3 py-2.5 text-xs font-semibold tracking-wide text-ink transition hover:border-gold xl:inline-flex"
-              >
-                <User size={14} />
-                {user ? (user.fullName ? user.fullName.split(' ')[0] : 'Account') : 'Sign In'}
-              </Link>
-
-              <button
-                type="button"
-                onClick={() => setCartOpen(true)}
-                className="inline-flex items-center gap-1.5 rounded-sm bg-obsidian px-2.5 py-2.5 text-xs font-semibold tracking-wide text-white transition hover:bg-[#2a231d] sm:gap-2 sm:px-4 sm:py-3"
-                aria-label={`Open shopping bag (${cartCount} items)`}
-              >
-                <ShoppingBag size={15} className="text-white" />
-                <span className="hidden sm:inline">Bag</span>
-                <span className="font-bold text-amber">({cartCount})</span>
-              </button>
-            </div>
+          {/* Right icon cluster */}
+          <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
+            <button
+              type="button"
+              onClick={() => setSearchOpen((v) => !v)}
+              aria-label="Search fragrances"
+              className="flex h-9 w-9 items-center justify-center rounded-full text-ink transition hover:bg-cream hover:text-gold sm:h-10 sm:w-10"
+            >
+              <Search size={19} />
+            </button>
+            <Link
+              to="/shop?saved=1"
+              aria-label="Saved fragrances"
+              className="relative hidden h-10 w-10 items-center justify-center rounded-full text-ink transition hover:bg-cream hover:text-gold md:flex"
+            >
+              <Heart size={19} />
+              {wishlist.length > 0 && (
+                <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-gold px-1 text-[9px] font-bold text-white">
+                  {wishlist.length}
+                </span>
+              )}
+            </Link>
+            <Link
+              to={user ? '/account' : '/auth'}
+              aria-label={user ? 'My account' : 'Sign in'}
+              className="hidden h-10 w-10 items-center justify-center rounded-full text-ink transition hover:bg-cream hover:text-gold sm:flex xl:w-auto xl:gap-1.5 xl:px-3"
+            >
+              <User size={19} className="shrink-0" />
+              <span className="hidden text-xs font-semibold 2xl:inline">{user ? (user.fullName ? user.fullName.split(' ')[0] : 'Account') : 'Sign In'}</span>
+            </Link>
+            <button
+              type="button"
+              onClick={() => setCartOpen(true)}
+              aria-label={`Open shopping bag (${cartCount} items)`}
+              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#e7d29c] bg-[#fffbf0] px-2.5 text-xs font-bold text-ink transition hover:border-gold hover:bg-amber sm:h-10 sm:px-3.5"
+            >
+              <ShoppingBag size={17} />
+              <span className="tabular-nums">{cartCount}</span>
+            </button>
+            {/* Hamburger strictly on the right for mobile & tablet */}
+            <button
+              type="button"
+              onClick={() => setOpen(true)}
+              aria-label="Open menu"
+              aria-expanded={open}
+              className="ml-0.5 flex h-10 w-10 items-center justify-center rounded-full bg-[#f7bf17] text-ink shadow-sm transition hover:bg-[#f2b20c] xl:hidden"
+            >
+              <Menu size={21} />
+            </button>
           </div>
-
-          {searchOpen && (
-            <div className="border-t border-[#ece5d8] bg-paper px-4 py-4 sm:px-6 lg:px-10">
-              <form onSubmit={submitSearch} className="mx-auto flex max-w-3xl items-center gap-3">
-                <div className="relative flex-1">
-                  <Search size={17} className="absolute top-1/2 left-3.5 -translate-y-1/2 text-stone-400" />
-                  <input
-                    type="search"
-                    autoFocus
-                    value={searchText}
-                    onChange={(e) => setSearchText(e.target.value)}
-                    placeholder={`Search ${products.length || 'our'} fragrances — oud, amber, vanilla, fresh...`}
-                    className="w-full border border-[#dfd5c3] bg-white py-3 pr-4 pl-10 text-sm text-ink outline-none focus:border-gold"
-                  />
-                </div>
-                <button type="submit" className="btn-gold px-6 py-3 text-xs font-bold uppercase tracking-wider">Search</button>
-                <button type="button" onClick={() => setSearchOpen(false)} aria-label="Close search" className="p-2 text-stone-500">
-                  <X size={20} />
-                </button>
-              </form>
-            </div>
-          )}
         </div>
+
+        {/* Slim desktop sub-bar with CAC verified badge + quick scent links */}
+        <div className="hidden border-t border-[#f5ebd3] bg-[#fffdf8] xl:block">
+          <div className="mx-auto flex h-10 max-w-[1380px] items-center justify-between px-8">
+            <div className="flex items-center gap-5 text-[11.5px] font-medium text-stone-600">
+              <span className="inline-flex items-center gap-1 font-semibold text-gold"><Sparkles size={12} /> Shop by collection:</span>
+              <Link to="/shop?category=Eau%20de%20Parfum" className="transition hover:text-gold">Eau de Parfum</Link>
+              <Link to="/shop?category=Perfume%20Oils" className="transition hover:text-gold">Pure Perfume Oils</Link>
+              <Link to="/shop?category=Discovery%20Sets" className="transition hover:text-gold">Gift & Discovery Sets</Link>
+              <Link to="/shop" className="transition hover:text-gold">All Scents</Link>
+              <Link to="/discovery" className="font-semibold text-ink transition hover:text-gold">Discovery Guide →</Link>
+            </div>
+            <CacBadge compact tone="white" className="!py-1" />
+          </div>
+        </div>
+
+        {/* Inline search bar */}
+        <AnimatePresence>
+          {searchOpen && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: 'auto', opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.22 }}
+              className="overflow-hidden border-t border-[#f0e3c6] bg-cream"
+            >
+              <form onSubmit={submitSearch} className="mx-auto flex max-w-xl items-center gap-2 px-4 py-3">
+                <input
+                  type="search"
+                  value={searchVal}
+                  onChange={(e) => setSearchVal(e.target.value)}
+                  placeholder="Search oud, vanilla, oils, gift sets..."
+                  aria-label="Search store products"
+                  autoFocus
+                  className="min-w-0 flex-1 rounded-full border border-[#e4d2a3] bg-white px-4 py-2.5 text-sm text-ink outline-none focus:border-gold"
+                />
+                <button type="submit" className="btn-gold shrink-0 rounded-full px-4 py-2.5 text-xs font-bold uppercase tracking-wider">Search</button>
+              </form>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </header>
 
-      {/* Mobile navigation drawer */}
-      {mobileOpen && (
-        <div className="fixed inset-0 z-[110] xl:hidden">
-          <div className="absolute inset-0 bg-black/50 backdrop-blur-[2px]" onClick={() => setMobileOpen(false)} />
-          <div className="relative flex h-full w-[86vw] max-w-sm flex-col bg-paper shadow-2xl">
-            <div className="flex items-center justify-between border-b border-sand px-5 py-4">
-              <div className="flex items-center gap-2.5">
-                <img src="/assets/brand/medallion.png" alt="" className="h-11 w-11 object-contain" />
-                <span className="font-editorial text-lg font-bold">Ramat Essence Luxe</span>
-              </div>
-              <button type="button" onClick={() => setMobileOpen(false)} aria-label="Close menu" className="p-2 text-ink">
-                <X size={22} />
-              </button>
-            </div>
-            <nav className="flex-1 overflow-y-auto px-5 py-4" aria-label="Mobile navigation">
-              {NAV_LINKS.map((item) => (
-                <Link
-                  key={item.to}
-                  to={item.to}
-                  onClick={() => setMobileOpen(false)}
-                  className={`block border-b border-sand/70 py-4 font-editorial text-2xl font-semibold ${isActive(item.to) ? 'text-gold' : 'text-ink'}`}
+      {/* Right-side slide-in drawer (mobile & tablet) */}
+      <AnimatePresence>
+        {open && (
+          <>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              onClick={() => setOpen(false)}
+              className="fixed inset-0 z-[210] bg-[#3b2c10]/45 backdrop-blur-[2px] xl:hidden"
+            />
+            <motion.aside
+              initial={{ x: '100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '100%' }}
+              transition={{ type: 'spring', damping: 30, stiffness: 320 }}
+              className="fixed inset-y-0 right-0 z-[220] flex w-[min(88vw,360px)] flex-col bg-white shadow-2xl xl:hidden"
+              aria-label="Mobile menu"
+            >
+              <div className="flex items-center justify-between border-b border-[#f2e6cb] bg-[#fffaf0] px-5 py-4">
+                <div className="flex items-center gap-2.5">
+                  <img src="/assets/brand/medallion.png" alt="" className="h-9 w-9 rounded-full object-contain" />
+                  <div>
+                    <p className="font-editorial text-lg font-bold leading-none text-ink">Ramat Essence Luxe</p>
+                    <p className="mt-1 text-[10px] font-semibold tracking-wider text-gold">{config.brand.tagline}</p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setOpen(false)}
+                  aria-label="Close menu"
+                  className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-ink shadow-sm"
                 >
-                  {item.label}
-                </Link>
-              ))}
-              <div className="mt-6 flex flex-col gap-3">
-                <Link to={user ? '/account' : '/auth'} onClick={() => setMobileOpen(false)} className="flex items-center justify-center gap-2 border border-[#dfd5c3] py-3 text-sm font-semibold text-ink">
-                  <User size={15} /> {user ? 'My Account' : 'Sign In / Create Account'}
-                </Link>
-                <Link to="/shop?saved=1" onClick={() => setMobileOpen(false)} className="flex items-center justify-center gap-2 border border-[#dfd5c3] py-3 text-sm font-semibold text-ink">
-                  <Heart size={15} /> Saved Scents ({wishlist.length})
+                  <X size={20} />
+                </button>
+              </div>
+
+              <div className="flex-1 overflow-y-auto px-5 py-4">
+                <div className="mb-4">
+                  <CacBadge tone="white" className="w-full !justify-start !rounded-xl" />
+                </div>
+
+                <nav className="flex flex-col divide-y divide-[#f5ecda]" aria-label="Mobile navigation">
+                  {NAV_LINKS.map((item) => {
+                    const isActive = pathname === item.to || (item.to !== '/' && pathname.startsWith(item.to));
+                    return (
+                      <Link
+                        key={item.to}
+                        to={item.to}
+                        onClick={closeAndGo}
+                        className={`flex items-center justify-between py-3.5 text-[15px] font-semibold transition ${isActive ? 'text-gold' : 'text-ink'}`}
+                      >
+                        {item.label}
+                        <ChevronRight size={16} className="text-gold" />
+                      </Link>
+                    );
+                  })}
+                </nav>
+
+                <div className="mt-5 rounded-2xl border border-[#f0e0b9] bg-cream p-4">
+                  <p className="text-[10px] font-bold uppercase tracking-widest text-gold">Popular Categories</p>
+                  <div className="mt-2.5 flex flex-wrap gap-2">
+                    {['Eau de Parfum', 'Perfume Oils', 'Discovery Sets'].map((cat) => (
+                      <Link
+                        key={cat}
+                        to={`/shop?category=${encodeURIComponent(cat)}`}
+                        onClick={closeAndGo}
+                        className="rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-ink ring-1 ring-[#ead8aa]"
+                      >
+                        {cat}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+
+                <Link to="/account" onClick={closeAndGo} className="mt-4 flex items-center gap-2 text-sm font-semibold text-ink hover:text-gold">
+                  <User size={16} className="text-gold" /> {user ? 'My Account' : 'Sign In / Create Account'}
                 </Link>
               </div>
-            </nav>
-            <div className="space-y-1.5 border-t border-sand bg-cream p-5 text-xs text-stone-600">
-              <p className="font-bold text-ink">{config.brand.cacLabel || 'CAC Registered Business'}</p>
-              <p>Online store · Nationwide delivery in Nigeria</p>
-              {config.contact.email && (
-                <a href={`mailto:${config.contact.email}`} className="block break-all font-semibold text-ink hover:text-gold">{config.contact.email}</a>
-              )}
-              <a href={waLink(config.contact.whatsappDigits || config.contact.whatsapp)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 pt-1 font-semibold text-gold">
-                <MessageCircle size={14} /> Chat with us on WhatsApp
-              </a>
-            </div>
-          </div>
-        </div>
-      )}
+
+              <div className="border-t border-[#f0e3c6] bg-[#fffdf7] p-4">
+                <a
+                  href={waLink(config.contact.whatsapp, 'Hello Ramat Essence Luxe! Please help me pick a fragrance.')}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-gold flex w-full items-center justify-center gap-2 rounded-full py-3 text-xs font-bold uppercase tracking-wider"
+                >
+                  <MessageCircle size={15} /> Shop on WhatsApp
+                </a>
+              </div>
+            </motion.aside>
+          </>
+        )}
+      </AnimatePresence>
     </>
   );
 };

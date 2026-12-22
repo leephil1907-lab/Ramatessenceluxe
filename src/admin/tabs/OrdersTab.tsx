@@ -435,7 +435,7 @@ export const OrdersTab: React.FC<{ focus: NavigateOptions | null; onClearFocus: 
                       type="button"
                       disabled={actionBusy === 'inv-' + detail.id}
                       onClick={() => openInvoiceForOrder(detail)}
-                      className="inline-flex items-center gap-1.5 bg-obsidian px-3.5 py-2 text-xs font-bold text-amber hover:bg-[#2a231d]"
+                      className="inline-flex items-center gap-1.5 bg-[#f7bf17] px-3.5 py-2 text-xs font-bold text-ink hover:bg-[#f0b40c]"
                     >
                       <FileText size={13} /> View / Print Invoice
                     </button>
@@ -561,7 +561,7 @@ export const OrdersTab: React.FC<{ focus: NavigateOptions | null; onClearFocus: 
         footer={
           <div className="flex justify-end gap-2">
             <button type="button" onClick={() => setPendingConfirm(null)} className="border border-sand bg-white px-4 py-2 text-xs font-semibold">Cancel</button>
-            <button type="button" onClick={() => pendingConfirm?.onConfirm()} className="bg-obsidian px-5 py-2 text-xs font-bold text-amber">Confirm</button>
+            <button type="button" onClick={() => pendingConfirm?.onConfirm()} className="bg-[#f7bf17] px-5 py-2 text-xs font-bold text-ink">Confirm</button>
           </div>
         }
       >

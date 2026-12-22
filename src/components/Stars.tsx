@@ -12,7 +12,7 @@ export const Stars: React.FC<{ rating: number; size?: number; className?: string
             key={i}
             size={size}
             strokeWidth={1.6}
-            className={filled ? 'fill-amber text-amber' : 'text-stone-300'}
+            className={filled ? 'fill-[#d49a1f] text-[#b98a2f]' : 'text-[#e2d7c3]'}
           />
         );
       })}

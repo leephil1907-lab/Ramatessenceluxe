@@ -3,6 +3,7 @@ import { ArrowRight, Heart, Mail, MessageCircle, ShieldCheck, Sparkles, Truck } 
 import { Link, waLink } from '../lib/router';
 import { usePageMeta, useStore } from '../lib/store';
 import { VERIFIED_SOCIAL } from '../lib/brandDefaults';
+import { CacBadge } from '../components/CacBadge';
 
 function SocialMark({ name }: { name: 'instagram' | 'tiktok' | 'facebook' }) {
   if (name === 'instagram') {
@@ -40,27 +41,25 @@ export const AboutPage: React.FC = () => {
 
   return (
     <div>
-      <section className="bg-obsidian text-white">
+      <section className="bg-gradient-to-br from-[#fff4cf] via-[#fffaf0] to-white text-ink border-b border-[#efdfba]">
         <div className="mx-auto grid max-w-[1360px] items-center gap-10 px-5 py-14 sm:px-8 lg:grid-cols-2 lg:px-10 lg:py-20">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold">Our Maison · {config.brand.slogan || 'Evoke the essence of uniqueness'}</p>
             <h1 className="mt-4 font-editorial text-4xl leading-[1.08] font-bold sm:text-6xl">{config.brand.tagline}</h1>
-            <p className="mt-6 text-sm leading-[1.9] text-white/80 sm:text-base">
+            <p className="mt-6 text-sm leading-[1.9] text-stone-700 sm:text-base">
               Ramat Essence Luxe is an online-first luxury fragrance house inspired by warmth, royalty and unmistakable presence. We curate long-wearing perfume extraits, concentrated alcohol-free perfume oils and thoughtfully designed gift sets — made to shine in Nigeria’s vibrant, tropical climate.
             </p>
-            <p className="mt-4 text-sm leading-[1.9] text-white/80">
+            <p className="mt-4 text-sm leading-[1.9] text-stone-700">
               Every order is packed with care and delivered nationwide through trusted logistics partners. Shop online in Naira with transparent pricing, and reach our team directly on WhatsApp for personal scent advice.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-3">
-              <span className="inline-flex items-center gap-2 border border-gold/45 bg-gold/10 px-3.5 py-2 text-xs font-bold text-gold-soft">
-                <ShieldCheck size={15} className="text-amber" /> {cacLabel}
-              </span>
+              <CacBadge tone="white" />
             </div>
             <div className="mt-7 flex flex-wrap gap-3">
               <Link to="/shop" className="btn-gold inline-flex items-center gap-2 px-6 py-3.5 text-xs font-bold uppercase tracking-widest sm:px-7">
                 Shop Collection <ArrowRight size={14} />
               </Link>
-              <Link to="/contact" className="inline-flex items-center gap-2 border border-white/25 px-5 py-3.5 text-xs font-bold uppercase tracking-widest text-white hover:border-amber hover:text-amber sm:px-6">
+              <Link to="/contact" className="inline-flex items-center gap-2 rounded-full border border-[#dfc584] bg-white px-6 py-3.5 text-xs font-bold uppercase tracking-widest text-ink transition hover:border-gold hover:bg-[#fff8e2]">
                 Talk to Us
               </Link>
             </div>
@@ -69,29 +68,29 @@ export const AboutPage: React.FC = () => {
             <img
               src="/assets/brand/hero-lady-yellow.webp"
               alt="Ramat Essence Luxe muse in a signature mustard-yellow sweater — real brand portrait"
-              className="aspect-[4/5] w-full rounded-sm border border-gold/25 object-cover object-[center_12%] shadow-2xl"
+              className="aspect-[4/5] w-full rounded-3xl border border-gold/30 object-cover object-[center_12%] shadow-2xl"
             />
-            <div className="mt-4 overflow-hidden rounded-sm border border-white/10 bg-[#1b1612]">
+            <div className="mt-4 overflow-hidden rounded-2xl border border-[#ead49b] bg-white shadow-sm">
               <img
-                src="/assets/brand/hero-bottle.webp"
-                alt="Ramat Essence Luxe signature gold bottle on dark marble"
-                className="aspect-[16/8] w-full object-cover object-center"
+                src="/assets/brand/hero-gold-signature.webp"
+                alt="Ramat Essence Luxe signature gold bottle on white marble"
+                className="aspect-[4/3] w-full object-cover object-center"
               />
-              <p className="px-4 py-3 text-center font-editorial text-sm italic text-gold-soft">Signature Ramat Essence Luxe bottle — crafted for presence.</p>
+              <p className="px-4 py-3 text-center font-editorial text-sm italic text-gold">Signature Ramat Essence Luxe bottle — crafted for presence.</p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Real brand photography & signature flyer — no stock/AI lifestyle stand-ins */}
+      {/* Bright studio photography collage — our own Ramat Essence Luxe bottles */}
       <section className="border-b border-sand bg-cream py-14 sm:py-16">
         <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-10">
-          <div className="grid items-center gap-8 md:grid-cols-12">
+          <div className="grid items-center gap-10 md:grid-cols-12">
             <div className="md:col-span-5">
-              <p className="text-xs font-bold uppercase tracking-[0.26em] text-gold">The Signature Flyer</p>
+              <p className="text-xs font-bold uppercase tracking-[0.26em] text-gold">The Ramat Signature</p>
               <h2 className="mt-3 font-editorial text-3xl font-bold text-ink sm:text-4xl">Your Presence Deserves a Signature Scent</h2>
               <p className="mt-4 text-sm leading-relaxed text-stone-700">
-                From everyday perfumes to rich perfume oils and bespoke gift sets, every blend is curated to leave a lasting impression. Chat with us on WhatsApp to explore current availability, original blended inspirations and doorstep delivery options.
+                From signature eau de parfums to rich concentrated perfume oils and curated gift sets, every bottle is crafted to leave a lasting impression. Chat with us on WhatsApp to discover your blend and arrange doorstep delivery nationwide.
               </p>
               <div className="mt-6 space-y-3 text-sm">
                 <a href={`mailto:${email}`} className="flex items-center gap-2.5 font-semibold text-ink transition hover:text-gold">
@@ -103,13 +102,24 @@ export const AboutPage: React.FC = () => {
                   </a>
                 )}
               </div>
+              <div className="mt-7">
+                <CacBadge tone="white" />
+              </div>
             </div>
             <div className="md:col-span-7">
-              <img
-                src="/assets/brand/brand-signature-flyer.webp"
-                alt="Official Ramat Essence Luxe signature scent flyer with WhatsApp contact details"
-                className="mx-auto max-h-[560px] w-auto max-w-full rounded-sm border border-gold-soft/50 bg-white object-contain shadow-sm"
-              />
+              <div className="grid grid-cols-2 gap-3 sm:gap-5">
+                {[
+                  { src: '/assets/products/mixed-fragrance-quilted-crystal.webp', alt: 'Mixed Fragrance Quilted Crystal bottle on white marble', label: 'Mixed Fragrance · 50ml' },
+                  { src: '/assets/products/velvet-dominion-pure-perfume-oil-50ml.webp', alt: 'Velvet Dominion pure perfume oil on white marble', label: 'Velvet Dominion Oil · 50ml' },
+                  { src: '/assets/products/eden-royale-eau-de-parfum-50ml.webp', alt: 'Eden Royale Eau de Parfum on white marble', label: 'Eden Royale EDP · 50ml' },
+                  { src: '/assets/products/yum-boujee-marshmallow-81-50ml.webp', alt: 'Yum Boujee Marshmallow pink perfume bottle on white marble', label: 'Yum Boujee · 50ml' },
+                ].map((item) => (
+                  <Link key={item.src} to="/shop" className="group overflow-hidden rounded-2xl border border-[#ecd698] bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
+                    <img src={item.src} alt={item.alt} className="aspect-[4/5] w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy" />
+                    <p className="px-3 py-2.5 text-center text-[11px] font-bold uppercase tracking-wider text-gold sm:text-xs">{item.label}</p>
+                  </Link>
+                ))}
+              </div>
             </div>
           </div>
         </div>
@@ -137,12 +147,12 @@ export const AboutPage: React.FC = () => {
         </div>
 
         {/* Verified socials, single Gmail, CAC trust — no Maps embed or fake Google links */}
-        <div className="mt-12 grid gap-6 rounded-sm bg-obsidian p-7 text-white sm:p-10 lg:grid-cols-12 lg:items-center">
+        <div className="mt-12 grid gap-6 rounded-3xl border border-[#ecd9a8] bg-gradient-to-br from-[#fff7dc] via-[#fffdf7] to-white p-7 text-ink shadow-sm sm:p-10 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-7">
             <p className="text-xs font-semibold uppercase tracking-[0.24em] text-gold">Verified Business Profiles</p>
-            <h3 className="mt-3 font-editorial text-3xl font-bold text-white sm:text-4xl">Follow the House of Ramat Essence Luxe</h3>
-            <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/70">
-              Follow our exact official pages for new arrivals, customer clips and live restock updates. For emails, our one official address is <strong className="text-white">{email}</strong> — also the Gmail linked to our Google Business presence.
+            <h3 className="mt-3 font-editorial text-3xl font-bold text-ink sm:text-4xl">Follow the House of Ramat Essence Luxe</h3>
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-stone-600">
+              Follow our official pages for new arrivals, customer clips and live restock updates. For emails, our one official address is <strong className="text-ink">{email}</strong>.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               {socialLinks.map((s) => (
@@ -151,18 +161,18 @@ export const AboutPage: React.FC = () => {
                   href={s.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2.5 border border-white/15 bg-white/[0.03] px-4 py-3 text-xs font-semibold text-gold-soft transition hover:border-amber hover:text-amber"
+                  className="inline-flex items-center gap-2.5 rounded-full border border-[#e8d19b] bg-white px-4 py-3 text-xs font-semibold text-ink transition hover:border-gold hover:bg-amber/20"
                 >
                   <SocialMark name={s.key} />
-                  <span>{s.label} <span className="font-normal text-white/60">· {s.handle}</span></span>
+                  <span>{s.label} <span className="font-normal text-stone-500">· {s.handle}</span></span>
                 </a>
               ))}
             </div>
           </div>
-          <div className="border border-gold/30 bg-white/[0.03] p-6 text-center lg:col-span-5">
+          <div className="flex flex-col items-center rounded-2xl border border-[#e8d19b] bg-white p-6 text-center shadow-sm lg:col-span-5">
             <img src="/assets/brand/medallion.png" alt="Ramat Essence Luxe gold seal" className="mx-auto h-24 w-24 object-contain sm:h-28 sm:w-28" />
-            <p className="mt-3 font-editorial text-2xl font-bold text-gold-soft">{cacLabel}</p>
-            <p className="mt-2 text-xs leading-relaxed text-white/70">Priced transparently in Naira (₦) · Nationwide delivery across Nigeria</p>
+            <div className="mt-3 flex justify-center"><CacBadge tone="cream" /></div>
+            <p className="mt-3 text-xs leading-relaxed text-stone-600">Priced transparently in Naira (₦) · Nationwide delivery across Nigeria</p>
           </div>
         </div>
       </section>

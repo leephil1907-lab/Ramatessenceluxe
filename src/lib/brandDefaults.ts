@@ -5,22 +5,22 @@ import type { HeroSlide } from './types';
 // WhatsApp Customer Feedback Gallery ONLY — never in hero slides by default.
 export const DEFAULT_HERO_SLIDES: HeroSlide[] = [
   {
-    image: '/assets/brand/hero-bottle.webp',
-    caption: 'Signature Extrait · Crafted to Make an Entrance',
-    position: 'center center',
-    mobilePosition: '76% center',
-  },
-  {
     image: '/assets/brand/hero-lady-yellow.webp',
-    caption: 'The Ramat Muse · Bold, Warm & Unforgettable',
-    position: 'center 16%',
-    mobilePosition: 'center top',
+    caption: 'The Ramat Muse · Confidence in Yellow',
+    position: 'center 14%',
+    mobilePosition: 'center 12%',
   },
   {
-    image: '/assets/brand/hero-pov-lifestyle.webp',
-    caption: "POV: One spray and the compliments won't stop.",
+    image: '/assets/brand/hero-gold-signature.webp',
+    caption: 'House Signature · Our Iconic Gold-Medallion Flacon',
     position: 'center center',
-    mobilePosition: 'center top',
+    mobilePosition: 'center center',
+  },
+  {
+    image: '/assets/products/mixed-fragrance-quilted-crystal.webp',
+    caption: 'Mixed Fragrance · Quilted Crystal Elegance',
+    position: 'center center',
+    mobilePosition: 'center center',
   },
 ];
 

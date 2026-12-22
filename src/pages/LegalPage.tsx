@@ -16,7 +16,7 @@ export const LegalPage: React.FC<{ kind: 'privacy' | 'terms' | 'delivery-returns
 
   return (
     <div>
-      <section className="bg-obsidian px-5 py-14 text-white sm:px-8">
+      <section className="bg-gradient-to-br from-[#fff4cf] via-[#fffaf0] to-white text-ink border-b border-[#efdfba] px-5 py-14 sm:px-8">
         <div className="mx-auto max-w-4xl">
           <p className="text-xs font-semibold uppercase tracking-[0.28em] text-gold">{meta.kicker}</p>
           <h1 className="mt-3 font-editorial text-5xl font-bold sm:text-6xl">{meta.title}</h1>
@@ -41,7 +41,7 @@ export const LegalPage: React.FC<{ kind: 'privacy' | 'terms' | 'delivery-returns
                   <div className="mt-5 overflow-x-auto">
                     <table className="w-full border-collapse bg-white text-xs sm:text-sm">
                       <thead>
-                        <tr className="bg-obsidian text-left text-white">
+                        <tr className="bg-[#fff4cf] text-left text-ink">
                           <th className="px-4 py-3 font-semibold">Delivery Zone</th>
                           <th className="px-4 py-3 text-right font-semibold">Standard Fee</th>
                         </tr>
@@ -113,7 +113,7 @@ export const LegalPage: React.FC<{ kind: 'privacy' | 'terms' | 'delivery-returns
               <p>By browsing or placing an order on Ramat Essence Luxe, you agree to these Terms of Service. Ramat Essence Luxe operates as an online fragrance store serving customers across supported locations in Nigeria.</p>
               <div>
                 <h2 className="font-editorial text-3xl font-bold text-ink">Products &amp; Honest Labelling</h2>
-                <p className="mt-2">We sell luxury fragrance extraits, concentrated perfume oils, travel sprays and gift packaging under the Ramat Essence Luxe brand. Where a product is described as inspired by or referencing the scent character of well-known niche or designer fragrances, it is an independent Ramat Essence Luxe interpretation — it is <strong>not</strong> an original bottle produced or endorsed by the designer brand named.</p>
+                <p className="mt-2">We craft and sell signature perfumes, concentrated perfume oils, travel sprays and gift sets under the Ramat Essence Luxe name. Where a scent description references the mood or character of a familiar fragrance profile, that description simply helps you picture the notes and feel of our own Ramat Essence Luxe blend.</p>
               </div>
               <div>
                 <h2 className="font-editorial text-3xl font-bold text-ink">Pricing &amp; Orders</h2>

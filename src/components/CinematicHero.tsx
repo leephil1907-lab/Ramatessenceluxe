@@ -1,274 +1,285 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { ArrowRight, BadgeCheck, MessageCircle, Sparkles, Truck } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, ChevronLeft, ChevronRight, MessageCircle, ShieldCheck, Sparkles, Truck } from 'lucide-react';
 import { Link, waLink } from '../lib/router';
 import { useStore } from '../lib/store';
+import { CacBadge, CacSealIcon } from './CacBadge';
+import { formatNgn } from '../lib/api';
 import { DEFAULT_HERO_SLIDES } from '../lib/brandDefaults';
-import type { HeroSlide } from '../lib/types';
-
-const KNOWN_RATIOS: Record<string, number> = {
-  '/assets/brand/hero-bottle.webp': 1344 / 756,
-  '/assets/brand/hero-lady-yellow.webp': 1078 / 1861,
-  '/assets/brand/hero-pov-lifestyle.webp': 1080 / 1440,
-};
 
 export const CinematicHero: React.FC = () => {
   const { config } = useStore();
-  const slides: HeroSlide[] = useMemo(() => {
-    const raw = config.brand.heroSlides;
-    return Array.isArray(raw) && raw.length ? raw.filter((s) => s && s.image) : DEFAULT_HERO_SLIDES;
-  }, [config.brand.heroSlides]);
+  const rawSlides = Array.isArray(config.brand.heroSlides) ? config.brand.heroSlides : [];
+  const cleanSlides = rawSlides.filter((s) => s && s.image && !/hero-pov-lifestyle|hero-gift-luxury|brand-signature-flyer/i.test(s.image));
+  const slides = cleanSlides.length ? cleanSlides : DEFAULT_HERO_SLIDES;
 
-  const [index, setIndex] = useState(0);
+  const [slideIdx, setSlideIdx] = useState(0);
   const [paused, setPaused] = useState(false);
-  const [ratios, setRatios] = useState<Record<string, number>>(KNOWN_RATIOS);
-  const checkedRef = useRef<Set<string>>(new Set(Object.keys(KNOWN_RATIOS)));
-
-  // Measure portrait vs landscape aspect ratios of slides (including admin-added photos)
-  // so portrait subjects are showcased full-height with a warm ambient backdrop on desktop.
-  useEffect(() => {
-    slides.forEach((s) => {
-      if (checkedRef.current.has(s.image)) return;
-      checkedRef.current.add(s.image);
-      const img = new Image();
-      img.onload = () => {
-        if (img.naturalWidth > 0 && img.naturalHeight > 0) {
-          setRatios((prev) => ({ ...prev, [s.image]: img.naturalWidth / img.naturalHeight }));
-        }
-      };
-      img.src = s.image;
-    });
-  }, [slides]);
 
   useEffect(() => {
-    if (index >= slides.length) setIndex(0);
-  }, [index, slides.length]);
+    setSlideIdx(0);
+  }, [slides.length]);
 
   useEffect(() => {
-    if (slides.length <= 1 || paused) return;
-    const timer = setInterval(() => {
-      setIndex((prev) => (prev + 1) % slides.length);
-    }, 6500);
-    return () => clearInterval(timer);
-  }, [slides.length, paused]);
+    if (paused || slides.length <= 1) return;
+    const t = setInterval(() => setSlideIdx((i) => (i + 1) % slides.length), 4200);
+    return () => clearInterval(t);
+  }, [paused, slides.length]);
 
-  const safeIndex = index < slides.length ? index : 0;
-  const current = slides[safeIndex] || DEFAULT_HERO_SLIDES[0];
-  const ratio = ratios[current.image] || (current.image.includes('bottle') ? 1.78 : 0.6);
-  const isLandscape = ratio >= 1;
-  const pos = current.position || 'center center';
-  const mPos = current.mobilePosition || pos;
-  const cacText = config.brand.cacLabel || 'CAC Registered Business';
+  const activeSlide = slides[slideIdx % slides.length];
+  const defaultTagline = 'Smell Like Luxury. Feel Like Royalty.';
+  const tagline = config.brand.tagline || defaultTagline;
+  const freeThreshold = config.delivery?.freeShippingThresholdNgn || 120000;
+  const whatsappUrl = waLink(config.contact.whatsappDigits || config.contact.whatsapp, 'Hello Ramat Essence Luxe! I would love to order a fragrance.');
+
+  const marqueeItems = [
+    'Smell Like Luxury. Feel Like Royalty.',
+    config.brand.slogan || 'Evoke the essence of uniqueness',
+    `CAC Registered Business · BN ${(config.brand.cacRegNumber || '8147467')}`,
+    'Nationwide Delivery Across Nigeria',
+    `Free Delivery on Orders Above ${formatNgn(freeThreshold)}`,
+  ];
 
   return (
-    <section
-      aria-label="Ramat Essence Luxe featured showcase"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocusCapture={() => setPaused(true)}
-      onBlurCapture={() => setPaused(false)}
-    >
-      <div className="relative h-[680px] w-full overflow-hidden bg-[#14100d] text-white md:h-[640px] lg:h-[680px] xl:h-[700px]">
-        <AnimatePresence mode="sync">
-          <motion.div
-            key={current.image}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 1.05, ease: 'easeOut' }}
-            className="absolute inset-0"
-          >
-            {/* Ambient blurred wash — fills every edge with colours from the real brand photo */}
-            <img
-              src={current.image}
-              alt=""
-              aria-hidden="true"
-              className="absolute inset-0 h-full w-full scale-125 object-cover opacity-75 blur-2xl"
-            />
-            <div className="absolute inset-0 bg-[#14100d]/45" />
+    <section className="relative w-full overflow-hidden bg-white">
+      {/* Bright white, ivory & golden light stage */}
+      <div
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(ellipse at 12% 18%, rgba(247,191,23,0.18) 0%, rgba(255,250,235,0.5) 34%, rgba(255,255,255,0) 62%), radial-gradient(ellipse at 88% 30%, rgba(255,205,56,0.24) 0%, rgba(255,248,225,0.55) 38%, rgba(255,255,255,0) 66%), linear-gradient(180deg, #fffdf7 0%, #ffffff 70%)',
+        }}
+      />
 
-            {/* MOBILE photo: portrait fills edge-to-edge at top; landscape shown full without cutting bottle */}
-            {isLandscape ? (
+      {/* Drifting golden orbs (lively framer-motion motion) */}
+      <motion.div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-20 top-10 h-72 w-72 rounded-full bg-amber/15 blur-3xl"
+        animate={{ x: [0, 36, 0], y: [0, -22, 0], scale: [1, 1.12, 1] }}
+        transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
+      />
+      <motion.div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-16 bottom-20 h-80 w-80 rounded-full bg-gold-soft/25 blur-3xl"
+        animate={{ x: [0, -30, 0], y: [0, 26, 0] }}
+        transition={{ duration: 11, repeat: Infinity, ease: 'easeInOut' }}
+      />
+
+      <div className="relative mx-auto max-w-[1340px] px-4 pb-10 pt-7 sm:px-8 sm:pt-10 lg:px-10 lg:pb-14 lg:pt-12">
+        <div className="grid items-center gap-9 lg:grid-cols-12 lg:gap-10">
+          {/* Marketing write-up side */}
+          <motion.div
+            initial={{ opacity: 0, y: 26 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-7 xl:col-span-6"
+          >
+            <div className="flex flex-wrap items-center gap-2.5">
+              <CacBadge tone="white" />
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#ead59e] bg-white px-3 py-2 text-[11px] font-bold text-ink">
+                <BadgeCheck size={13} className="text-gold" /> Proudly Nigerian
+              </span>
+            </div>
+
+            <motion.p
+              initial={{ opacity: 0, x: -16 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.12, duration: 0.5 }}
+              className="mt-5 text-[11px] font-bold uppercase tracking-[0.28em] text-gold sm:text-xs"
+            >
+              {config.brand.slogan || 'Evoke the essence of uniqueness'}
+            </motion.p>
+
+            <motion.h1
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.18, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-3 font-editorial text-[46px] font-bold leading-[0.98] tracking-tight text-ink sm:text-[64px] xl:text-[76px]"
+            >
+              {tagline === defaultTagline ? (
+                <>
+                  Smell Like <span className="text-gold">Luxury.</span>
+                  <br />
+                  Feel Like <span className="italic text-[#d99a0a]">Royalty.</span>
+                </>
+              ) : (
+                tagline
+              )}
+            </motion.h1>
+
+            <motion.p
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.28, duration: 0.55 }}
+              className="mt-5 max-w-xl text-sm leading-[1.75] text-stone-600 sm:text-[15.5px]"
+            >
+              {config.brand.heroSubtitle}
+            </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.36, duration: 0.55 }}
+              className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center"
+            >
+              <Link
+                to="/shop"
+                className="btn-gold inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-xs font-bold uppercase tracking-[0.14em] sm:py-4 sm:text-[13px]"
+              >
+                Shop Our Collection <ArrowRight size={16} />
+              </Link>
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-[#cddfcb] bg-white px-6 py-3 text-xs font-bold uppercase tracking-[0.12em] text-[#15803d] transition hover:border-[#25D366] hover:bg-[#f2fff6] sm:py-3.5 sm:text-[13px]"
+              >
+                <MessageCircle size={17} className="text-[#25D366]" /> Order on WhatsApp
+              </a>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.46, duration: 0.6 }}
+              className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2.5 text-xs font-semibold text-stone-700"
+            >
+              <span className="inline-flex items-center gap-1.5">
+                <Truck size={15} className="text-gold" /> Nationwide Delivery
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Sparkles size={14} className="text-gold" /> Free Delivery Over {formatNgn(freeThreshold)}
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <CacSealIcon size={18} /> BN {config.brand.cacRegNumber || '8147467'}
+              </span>
+            </motion.div>
+          </motion.div>
+
+          {/* Muse portrait side: lady in yellow in an ivory-gold arch frame */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95, y: 20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+            className="relative mx-auto w-full max-w-[410px] sm:max-w-[480px] lg:col-span-5 xl:col-span-6 xl:max-w-[520px]"
+          >
+            {/* Rotating golden aura rings behind her */}
+            <motion.svg
+              aria-hidden="true"
+              viewBox="0 0 200 200"
+              className="pointer-events-none absolute -inset-4 h-[calc(100%+32px)] w-[calc(100%+32px)] opacity-45"
+              animate={{ rotate: 360 }}
+              transition={{ duration: 48, repeat: Infinity, ease: 'linear' }}
+            >
+              <circle cx="100" cy="100" r="96" fill="none" stroke="#e5b53c" strokeWidth="0.8" strokeDasharray="4 6" />
+            </motion.svg>
+
+            <div className="relative overflow-hidden rounded-t-[190px] rounded-b-[34px] border-[5px] border-[#f5c945] bg-[#f3eadb] shadow-[0_32px_70px_-24px_rgba(185,138,47,0.55)] sm:rounded-t-[240px]">
               <motion.img
-                src={current.image}
-                alt={`${current.caption || config.brand.name} — Ramat Essence Luxe`}
+                src="/assets/brand/hero-lady-yellow.webp"
+                alt="Ramat Essence Luxe muse in her signature yellow sweater — Smell Like Luxury, Feel Like Royalty"
                 initial={{ scale: 1.08 }}
                 animate={{ scale: 1 }}
-                transition={{ duration: 7.5, ease: 'easeOut' }}
-                style={{ objectPosition: mPos }}
-                className="absolute inset-x-0 top-0 h-[56%] w-full object-cover md:hidden"
+                transition={{ duration: 1.4, ease: 'easeOut' }}
+                className="aspect-[4/5] w-full object-cover object-[center_18%] brightness-[1.07] contrast-[1.03]"
               />
-            ) : (
-              <motion.img
-                src={current.image}
-                alt={`${current.caption || config.brand.name} — Ramat Essence Luxe`}
-                initial={{ scale: 1.04, opacity: 0.85 }}
-                animate={{ scale: 1, opacity: 1 }}
-                transition={{ duration: 7, ease: 'easeOut' }}
-                style={{ objectPosition: mPos }}
-                className="absolute inset-0 h-full w-full object-contain md:hidden"
-              />
-            )}
 
-            {/* DESKTOP photo: landscape goes cinematic full-bleed; portrait gets editorial right-side showcase */}
-            {isLandscape ? (
-              <motion.img
-                src={current.image}
-                alt={`${current.caption || config.brand.name} — Ramat Essence Luxe`}
-                initial={{ scale: 1.07 }}
-                animate={{ scale: 1 }}
-                transition={{ duration: 8, ease: 'easeOut' }}
-                style={{ objectPosition: pos }}
-                className="hidden h-full w-full object-cover md:block"
-              />
-            ) : (
-              <div className="absolute inset-y-0 right-0 hidden w-[48%] items-center justify-center md:flex lg:right-[4%] lg:w-[45%]">
-                <motion.img
-                  src={current.image}
-                  alt={`${current.caption || config.brand.name} — Ramat Essence Luxe`}
-                  initial={{ scale: 1.05, opacity: 0.8 }}
-                  animate={{ scale: 1, opacity: 1 }}
-                  transition={{ duration: 7.5, ease: 'easeOut' }}
-                  style={{ objectPosition: pos }}
-                  className="h-[92%] w-full object-contain drop-shadow-[0_30px_60px_rgba(0,0,0,0.65)]"
-                />
-              </div>
-            )}
+              {/* Soft sunlight veil */}
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#fff7db]/20 via-transparent to-[#fff6d6]/10" />
 
-            {/* Legibility gradients — light-touch at the top so faces & banners stay bright */}
-            <div
-              className="absolute inset-0 md:hidden"
-              style={{
-                background:
-                  'linear-gradient(180deg, rgba(20,16,13,0.18) 0%, rgba(20,16,13,0) 22%, rgba(20,16,13,0.04) 48%, rgba(20,16,13,0.62) 59%, rgba(20,16,13,0.94) 74%, #14100d 100%)',
-              }}
-            />
-            <div
-              className="absolute inset-0 hidden md:block"
-              style={{
-                background: isLandscape
-                  ? 'linear-gradient(90deg, rgba(20,16,13,0.94) 0%, rgba(20,16,13,0.8) 32%, rgba(20,16,13,0.42) 58%, rgba(20,16,13,0.1) 100%)'
-                  : 'linear-gradient(90deg, rgba(20,16,13,0.94) 0%, rgba(20,16,13,0.85) 34%, rgba(20,16,13,0.3) 62%, rgba(20,16,13,0.25) 100%)',
-              }}
-            />
-          </motion.div>
-        </AnimatePresence>
-
-        {/* Shared text overlay — exactly one h1 for SEO & settings */}
-        <div className="pointer-events-none absolute inset-0 z-10 flex items-end md:items-center">
-          <div className="mx-auto w-full max-w-[1360px] px-5 pb-[76px] sm:px-8 md:px-10 md:pb-0">
-            <div className="max-w-[88%] sm:max-w-md md:max-w-[46%] lg:max-w-[540px]">
+              {/* Periodic cinematic light sheen */}
               <motion.div
-                key={`copy-${current.image}`}
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.15 }}
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 rotate-12 bg-gradient-to-r from-transparent via-white/30 to-transparent"
+                animate={{ x: ['0%', '420%'] }}
+                transition={{ duration: 2.2, repeat: Infinity, repeatDelay: 5.5, ease: 'easeInOut' }}
+              />
+            </div>
+
+            {/* Floating signature tag */}
+            <motion.div
+              animate={{ y: [0, -8, 0] }}
+              transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+              className="absolute -top-2 right-1 rounded-2xl border border-[#ecd48c] bg-white px-3.5 py-2.5 text-center shadow-[0_14px_30px_-14px_rgba(185,138,47,0.45)] sm:-right-3 sm:top-10"
+            >
+              <p className="text-[10px] font-bold uppercase tracking-widest text-gold">Evoke Your</p>
+              <p className="font-editorial text-lg font-bold leading-tight text-ink">Own Essence</p>
+            </motion.div>
+
+            {/* Live heroSlides showcase card — visibly rotates admin-edited slides from Settings */}
+            {activeSlide && (
+              <div
+                onMouseEnter={() => setPaused(true)}
+                onMouseLeave={() => setPaused(false)}
+                className="absolute bottom-3 left-3 w-[196px] rounded-2xl border border-[#ecd48c] bg-white/95 p-2 shadow-[0_18px_40px_-18px_rgba(185,138,47,0.35)] backdrop-blur-sm sm:-left-6 sm:bottom-6 sm:w-[248px] sm:p-2.5"
               >
-                <p className="hidden items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.28em] text-gold-soft sm:flex">
-                  <Sparkles size={12} className="text-amber" />
-                  {config.brand.slogan || 'Evoke the essence of uniqueness'}
-                </p>
-                <h1 className="font-editorial text-[36px] leading-[1.03] font-bold tracking-tight text-white sm:mt-4 sm:text-[54px] lg:text-[66px]">
-                  {config.brand.heroTitle || 'Smell Like Luxury. Feel Like Royalty.'}
-                </h1>
-                <p className="mt-2.5 max-w-lg text-[11px] leading-snug text-white/80 sm:mt-5 sm:text-sm sm:leading-relaxed md:line-clamp-none lg:text-base">
-                  {config.brand.heroSubtitle}
-                </p>
-
-                <div className="pointer-events-auto mt-4 flex flex-wrap items-center gap-2.5 sm:mt-8 sm:gap-3.5">
-                  <Link to="/shop" className="btn-gold inline-flex items-center gap-2 px-5 py-2.5 text-[11px] font-bold uppercase tracking-[0.14em] shadow-lg sm:px-7 sm:py-4 sm:text-xs">
-                    Shop Collection <ArrowRight size={14} />
+                <div className="block">
+                  <Link to="/shop" className="block">
+                    <div className="relative h-20 w-full overflow-hidden rounded-xl bg-cream sm:h-28">
+                      <AnimatePresence mode="wait">
+                        <motion.img
+                          key={activeSlide.image + slideIdx}
+                          src={activeSlide.image}
+                          alt={activeSlide.caption || 'Ramat Essence Luxe highlight'}
+                          initial={{ opacity: 0, scale: 1.1 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          exit={{ opacity: 0, scale: 0.98 }}
+                          transition={{ duration: 0.45, ease: 'easeOut' }}
+                          style={{
+                            objectPosition:
+                              typeof window !== 'undefined' && window.innerWidth < 640
+                                ? activeSlide.mobilePosition || activeSlide.position || 'center'
+                                : activeSlide.position || 'center',
+                          }}
+                          className="h-full w-full object-cover"
+                        />
+                      </AnimatePresence>
+                    </div>
                   </Link>
-                  {config.contact.whatsappDigits ? (
-                    <a
-                      href={waLink(config.contact.whatsappDigits, 'Hello Ramat Essence Luxe, I would like help choosing a fragrance.')}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-2 border border-white/35 bg-obsidian/45 px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.12em] text-white backdrop-blur-sm transition hover:border-amber hover:text-amber sm:px-6 sm:py-4 sm:text-xs"
-                    >
-                      <MessageCircle size={14} /> WhatsApp
-                    </a>
-                  ) : (
-                    <Link to="/discovery" className="inline-flex items-center gap-2 border border-white/35 bg-obsidian/45 px-4 py-2.5 text-[11px] font-bold uppercase tracking-wider text-white backdrop-blur-sm">
-                      Discovery Sets
+                  <div className="mt-2 px-1 pb-0.5">
+                    <p className="text-[9px] font-bold uppercase tracking-widest text-gold">Inside Ramat Luxe</p>
+                    <Link to="/shop" className="mt-0.5 line-clamp-2 block text-[11px] font-bold leading-snug text-ink sm:text-xs">
+                      {activeSlide.caption || config.brand.name}
                     </Link>
-                  )}
+                    {slides.length > 1 && (
+                      <div className="mt-1.5 flex items-center gap-1.5">
+                        {slides.map((s, i) => (
+                          <button
+                            key={i}
+                            type="button"
+                            onClick={() => setSlideIdx(i)}
+                            aria-label={`Show highlight ${i + 1}`}
+                            className={`h-1.5 rounded-full transition-all ${i === slideIdx ? 'w-5 bg-gold' : 'w-1.5 bg-[#ead9b0]'}`}
+                          />
+                        ))}
+                      </div>
+                    )}
+                  </div>
                 </div>
-
-                <div className="mt-3.5 hidden flex-wrap items-center gap-3 text-[11px] text-white/85 sm:flex">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-obsidian/60 px-3 py-1 font-semibold text-gold-soft backdrop-blur-sm">
-                    <ShieldCheck size={12} className="text-amber" /> {cacText}
-                  </span>
-                  <span className="hidden items-center gap-1.5 text-white/70 md:inline-flex">
-                    Nationwide delivery · Naira (₦) pricing
-                  </span>
-                </div>
-              </motion.div>
-            </div>
-          </div>
-        </div>
-
-        {/* Bottom controls bar */}
-        <div className="absolute inset-x-0 bottom-0 z-20">
-          <div className="mx-auto flex max-w-[1360px] items-center justify-between px-5 pb-4 sm:px-8 md:px-10 md:pb-7">
-            <div className="flex items-center gap-2">
-              {slides.map((s, i) => (
-                <button
-                  key={`${s.image}-${i}`}
-                  type="button"
-                  aria-label={`Go to slide ${i + 1}`}
-                  aria-current={i === safeIndex ? 'true' : undefined}
-                  onClick={() => setIndex(i)}
-                  className={`h-1.5 rounded-full transition-all duration-300 ${i === safeIndex ? 'w-8 bg-amber' : 'w-3 bg-white/40 hover:bg-white/70'}`}
-                />
-              ))}
-              {current.caption && (
-                <span className="ml-3 hidden max-w-xs truncate text-[11px] italic tracking-wide text-white/65 lg:inline">
-                  {current.caption}
-                </span>
-              )}
-            </div>
-            {slides.length > 1 && (
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  aria-label="Previous hero slide"
-                  onClick={() => setIndex((prev) => (prev - 1 + slides.length) % slides.length)}
-                  className="flex h-9 w-9 items-center justify-center border border-white/20 bg-obsidian/60 text-white backdrop-blur-sm transition hover:border-amber hover:text-amber"
-                >
-                  <ChevronLeft size={17} />
-                </button>
-                <button
-                  type="button"
-                  aria-label="Next hero slide"
-                  onClick={() => setIndex((prev) => (prev + 1) % slides.length)}
-                  className="flex h-9 w-9 items-center justify-center border border-white/20 bg-obsidian/60 text-white backdrop-blur-sm transition hover:border-amber hover:text-amber"
-                >
-                  <ChevronRight size={17} />
-                </button>
               </div>
             )}
-          </div>
+          </motion.div>
         </div>
-
       </div>
 
-      {/* Bottom trust bar */}
-      <div className="border-y border-white/10 bg-[#1a1612] text-white">
-        <div className="mx-auto grid max-w-[1360px] grid-cols-1 divide-y divide-white/10 px-5 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:px-8 lg:px-10">
-          <div className="flex items-center gap-3 py-4 sm:pr-6">
-            <ShieldCheck size={18} className="shrink-0 text-amber" />
-            <span className="text-xs font-medium text-white/85">{cacText} · Verified online boutique</span>
-          </div>
-          <div className="flex items-center gap-3 py-4 sm:px-6">
-            <Sparkles size={18} className="shrink-0 text-amber" />
-            <span className="text-xs font-medium text-white/85">Rich extraits &amp; concentrated perfume oils</span>
-          </div>
-          <div className="flex items-center gap-3 py-4 sm:pl-6">
-            <Truck size={18} className="shrink-0 text-amber" />
-            <span className="text-xs font-medium text-white/85">Nationwide doorstep delivery across Nigeria</span>
-          </div>
-        </div>
+      {/* Sunny yellow & gold marquee ribbon */}
+      <div className="relative overflow-hidden border-y border-[#e4a60b] bg-gradient-to-r from-[#f7bf17] via-[#ffd859] to-[#f7bf17] py-3 text-ink">
+        <motion.div
+          className="flex w-max items-center"
+          animate={{ x: ['0%', '-50%'] }}
+          transition={{ duration: 28, repeat: Infinity, ease: 'linear' }}
+        >
+          {[0, 1].map((copy) => (
+            <div key={copy} className="flex items-center" aria-hidden={copy === 1}>
+              {[...marqueeItems, ...marqueeItems].map((text, i) => (
+                <span key={`${copy}-${i}`} className="mx-5 flex items-center gap-5 text-xs font-bold uppercase tracking-[0.16em] sm:text-[13px]">
+                  <span>{text}</span>
+                  <span className="text-[#a87415]">✦</span>
+                </span>
+              ))}
+            </div>
+          ))}
+        </motion.div>
       </div>
     </section>
   );

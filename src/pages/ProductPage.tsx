@@ -9,6 +9,7 @@ import { usePageMeta, useStore } from '../lib/store';
 import { Stars } from '../components/Stars';
 import { ProductCard } from '../components/ProductCard';
 import { NotFoundPage } from './NotFoundPage';
+import { CacBadge } from '../components/CacBadge';
 
 const PLACEHOLDER = '/assets/brand/placeholder-1000x1250.svg';
 
@@ -164,13 +165,13 @@ export const ProductPage: React.FC<{ slug: string }> = ({ slug }) => {
       </nav>
 
       <button type="button" onClick={() => { if (window.history.length > 1) window.history.back(); else navigate('/shop'); }} className="mt-5 text-xs font-semibold text-stone-700 hover:text-gold">
-        ← Back to Fragrance Vault
+        ← Back to Shop
       </button>
 
       <div className="mt-7 grid items-start gap-10 lg:grid-cols-12 lg:gap-14">
         {/* Image gallery */}
         <div className="lg:col-span-6">
-          <div className="relative aspect-[4/5] overflow-hidden bg-[#f1ede4]">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-[#efe4cd] bg-cream shadow-sm">
             <img
               src={mainImgErr ? PLACEHOLDER : (activeImage || product.imageUrl || PLACEHOLDER)}
               alt={product.name}
@@ -178,7 +179,7 @@ export const ProductPage: React.FC<{ slug: string }> = ({ slug }) => {
               className="h-full w-full object-cover"
             />
             {(product.badge || product.bestseller) && (
-              <span className="absolute top-4 left-4 bg-obsidian/85 px-3 py-1.5 text-xs font-medium tracking-wide text-amber">
+              <span className="absolute top-4 left-4 rounded-full border border-[#ead294] bg-[#fff9e8]/95 px-3 py-1.5 text-xs font-bold tracking-wide text-[#865d16] shadow-sm">
                 {product.badge || 'Bestseller'}
               </span>
             )}
@@ -204,7 +205,7 @@ export const ProductPage: React.FC<{ slug: string }> = ({ slug }) => {
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-gold">
             {product.concentration && product.concentration.trim().toLowerCase() !== product.category.trim().toLowerCase() ? `${product.category} · ${product.concentration}` : `${product.category} · ${product.scentFamily}`}
           </p>
-          <h1 className="mt-3 font-editorial text-[44px] leading-[1.05] font-bold text-ink sm:text-[56px]">
+          <h1 className="mt-3 font-editorial text-[34px] leading-[1.1] font-bold text-ink break-words sm:text-[52px]">
             {product.name}
           </h1>
           <p className="mt-3 text-sm text-stone-500">
@@ -268,7 +269,7 @@ export const ProductPage: React.FC<{ slug: string }> = ({ slug }) => {
           {/* Variants */}
           <div className="mt-8">
             <div className="flex items-center justify-between">
-              <p className="text-xs font-bold uppercase tracking-wider text-ink">Select Size / Edition</p>
+              <p className="text-xs font-bold uppercase tracking-wider text-ink">{product.variants.length > 1 ? 'Choose Your Scent / Size' : 'Bottle Size'}</p>
               <span className="text-xs font-medium text-stone-500">{selectedVariant?.size}</span>
             </div>
             <div className="mt-3 flex flex-wrap gap-2.5">
@@ -283,14 +284,14 @@ export const ProductPage: React.FC<{ slug: string }> = ({ slug }) => {
                     disabled={soldOut}
                     className={`flex flex-col items-start border px-4 py-3 text-left transition ${
                       active
-                        ? 'border-obsidian bg-obsidian text-white'
+                        ? 'border-gold bg-[#f7bf17] text-ink shadow-sm'
                         : soldOut
                           ? 'cursor-not-allowed border-sand bg-stone-50 text-stone-300'
                           : 'border-[#dfd5c3] bg-paper text-ink hover:border-gold'
                     }`}
                   >
                     <span className="text-xs font-bold">{v.size}</span>
-                    <span className={`mt-0.5 text-[11px] ${active ? 'text-amber' : soldOut ? 'text-stone-300' : 'text-stone-500'}`}>
+                    <span className={`mt-0.5 text-[11px] ${active ? 'text-ink' : soldOut ? 'text-stone-300' : 'text-stone-500'}`}>
                       {soldOut ? 'Sold out' : formatNgn(v.priceNgn)}
                     </span>
                   </button>
@@ -349,6 +350,7 @@ export const ProductPage: React.FC<{ slug: string }> = ({ slug }) => {
             <div className="flex items-start gap-2.5">
               <ShieldCheck size={16} className="mt-0.5 shrink-0 text-gold" />
               <span>Guest checkout · Bank transfer, Paystack (when enabled) or WhatsApp.</span>
+            <div className="sm:col-span-3 pt-2"><CacBadge compact tone="cream" /></div>
             </div>
             <div className="flex items-start gap-2.5">
               <RotateCcw size={16} className="mt-0.5 shrink-0 text-gold" />

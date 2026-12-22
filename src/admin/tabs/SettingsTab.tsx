@@ -157,7 +157,7 @@ export const SettingsTab: React.FC = () => {
             key={t.id}
             type="button"
             onClick={() => setSubTab(t.id)}
-            className={`shrink-0 px-4 py-2.5 text-xs font-bold transition ${subTab === t.id ? 'bg-obsidian text-amber' : 'bg-white text-stone-700 ring-1 ring-sand hover:border-gold'}`}
+            className={`shrink-0 px-4 py-2.5 text-xs font-bold transition ${subTab === t.id ? 'bg-[#f7bf17] text-ink' : 'bg-white text-stone-700 ring-1 ring-sand hover:border-gold'}`}
           >
             {t.label}
           </button>
@@ -186,7 +186,28 @@ export const SettingsTab: React.FC = () => {
                   placeholder="CAC Registered Business"
                   className={inputCls}
                 />
-                <span className="mt-1 block text-[11px] font-normal text-stone-500">Shown on the hero badge, footer, invoices, receipts and emails. Keep it as “CAC Registered Business” (never type an unverified RC number here).</span>
+                <span className="mt-1 block text-[11px] font-normal text-stone-500">Shown beside the CAC seal on the hero, footer, About and Contact pages.</span>
+              </label>
+              <label className={labelCls}>
+                <span className="inline-flex items-center gap-1.5">CAC Registration Number (BN)</span>
+                <input
+                  aria-label="CAC registration number"
+                  value={sections.brand.cacRegNumber || ''}
+                  onChange={(e) => updateSection('brand', { ...sections.brand, cacRegNumber: e.target.value })}
+                  placeholder="8147467"
+                  className={inputCls}
+                />
+              </label>
+              <label className={labelCls}>
+                <span className="inline-flex items-center gap-1.5">Registered Business Name (on CAC Certificate)</span>
+                <input
+                  aria-label="Registered business name on CAC certificate"
+                  value={sections.brand.cacBusinessName || ''}
+                  onChange={(e) => updateSection('brand', { ...sections.brand, cacBusinessName: e.target.value })}
+                  placeholder="RAMAT_ESSENCE-LUXE"
+                  className={inputCls}
+                />
+                <span className="mt-1 block text-[11px] font-normal text-stone-500">Shown in the CAC verification popup so customers can see the registration belongs to Ramat Essence Luxe.</span>
               </label>
             </div>
 
@@ -196,7 +217,7 @@ export const SettingsTab: React.FC = () => {
                 <div>
                   <h4 className="font-editorial text-2xl font-bold text-ink">Cinematic Hero Photo Slides ({heroSlides.length} of 12)</h4>
                   <p className="mt-1 max-w-2xl text-xs leading-relaxed text-stone-600">
-                    Real photos rotate smoothly on your homepage. Default slides feature your gold bottle, the <strong>yellow-sweater muse</strong> and your POV lifestyle shot.
+                    These photos rotate in the <strong>Inside Ramat Luxe</strong> showcase card inside the homepage hero alongside your business write-up (your <strong>yellow-sweater muse</strong> stays in the main portrait arch). Default slides showcase your muse, your sunlit gold-medallion signature bottle and your quilted crystal flacon.
                     <strong> You can add your next ~5 photos right here</strong> — upload them from your phone/computer or paste an image link, then click <strong>Save Changes</strong> at the top!
                   </p>
                 </div>
@@ -204,7 +225,7 @@ export const SettingsTab: React.FC = () => {
                   type="button"
                   disabled={heroSlides.length >= 12 || Boolean(uploading)}
                   onClick={() => setHeroSlides([...heroSlides, { image: '', caption: '', position: 'center center', mobilePosition: 'center top' }])}
-                  className="inline-flex items-center gap-1.5 bg-obsidian px-4 py-2.5 text-xs font-bold text-amber disabled:opacity-40"
+                  className="inline-flex items-center gap-1.5 bg-[#f7bf17] px-4 py-2.5 text-xs font-bold text-ink disabled:opacity-40"
                 >
                   <Plus size={14} /> Add Slide Slot
                 </button>
@@ -240,11 +261,11 @@ export const SettingsTab: React.FC = () => {
                     <div className="mt-3 grid items-start gap-4 md:grid-cols-12">
                       <div className="md:col-span-3">
                         {slide.image ? (
-                          <img src={slide.image} alt={`Hero slide ${idx + 1} preview`} className="h-32 w-full rounded-sm border border-sand bg-[#14100d] object-contain" />
+                          <img src={slide.image} alt={`Hero slide ${idx + 1} preview`} className="h-32 w-full rounded-xl border border-sand bg-cream object-contain" />
                         ) : (
                           <div className="flex h-32 w-full items-center justify-center rounded-sm border border-dashed border-stone-300 bg-white text-[11px] text-stone-400">No image yet</div>
                         )}
-                        <label className="mt-2 flex cursor-pointer items-center justify-center gap-1.5 border border-obsidian bg-white px-3 py-2 text-[11px] font-bold text-ink hover:bg-obsidian hover:text-amber">
+                        <label className="mt-2 flex cursor-pointer items-center justify-center gap-1.5 border border-[#e5b321] bg-white px-3 py-2 text-[11px] font-bold text-ink hover:bg-[#fff3cf] hover:text-ink">
                           {uploading === `slide-${idx}` ? <Loader2 size={12} className="animate-spin" /> : <Upload size={12} />}
                           {uploading === `slide-${idx}` ? 'Uploading…' : 'Upload Photo'}
                           <input
@@ -371,7 +392,7 @@ export const SettingsTab: React.FC = () => {
                   setGalleryList([...galleryList, v]);
                   setNewGalleryUrl('');
                 }}
-                className="inline-flex items-center gap-1.5 bg-obsidian px-4 py-3 text-xs font-bold text-amber disabled:opacity-40"
+                className="inline-flex items-center gap-1.5 bg-[#f7bf17] px-4 py-3 text-xs font-bold text-ink disabled:opacity-40"
               >
                 <Plus size={14} /> Add by Path/URL
               </button>
@@ -550,7 +571,7 @@ export const SettingsTab: React.FC = () => {
               <button
                 type="button"
                 onClick={() => updateSection('delivery', { ...sections.delivery, zones: [...sections.delivery.zones, { id: `zone-${Date.now()}`, name: 'New Delivery Area', feeNgn: 5000, eta: '' }] })}
-                className="inline-flex items-center gap-1.5 border border-obsidian px-4 py-2 text-xs font-bold text-ink hover:bg-obsidian hover:text-white"
+                className="inline-flex items-center gap-1.5 border border-[#e5b321] px-4 py-2 text-xs font-bold text-ink hover:bg-[#fff3cf] hover:text-ink"
               >
                 <Plus size={13} /> Add Delivery Zone
               </button>
@@ -597,7 +618,7 @@ export const SettingsTab: React.FC = () => {
       </div>
 
       {dirty && (
-        <div className="sticky bottom-3 z-20 flex flex-wrap items-center justify-between gap-3 border border-gold bg-obsidian px-5 py-3.5 text-white shadow-xl">
+        <div className="sticky bottom-3 z-20 flex flex-wrap items-center justify-between gap-3 border border-gold bg-white/95 px-5 py-3.5 text-ink shadow-xl backdrop-blur">
           <p className="flex items-center gap-2 text-xs font-semibold"><Loader2 size={0} /> You have unsaved changes.</p>
           <button type="button" disabled={saving} onClick={save} className="btn-gold px-6 py-2.5 text-xs font-bold uppercase tracking-wider">
             {saving ? 'Saving…' : 'Save All Settings'}

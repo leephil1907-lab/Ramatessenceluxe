@@ -4,6 +4,7 @@ import { apiFetch } from '../lib/api';
 import { Link, waLink } from '../lib/router';
 import { usePageMeta, useStore } from '../lib/store';
 import { VERIFIED_SOCIAL } from '../lib/brandDefaults';
+import { CacBadge } from '../components/CacBadge';
 
 export const ContactPage: React.FC = () => {
   const { config } = useStore();
@@ -26,11 +27,11 @@ export const ContactPage: React.FC = () => {
 
   return (
     <div>
-      <section className="bg-obsidian px-5 py-16 text-white sm:px-8 lg:py-20">
+      <section className="bg-gradient-to-br from-[#fff4cf] via-[#fffaf0] to-white text-ink border-b border-[#efdfba] px-5 py-14 sm:px-8 lg:py-16">
         <div className="mx-auto max-w-[1360px]">
           <p className="text-xs font-semibold uppercase tracking-[0.28em] text-gold">We Are Here to Help</p>
           <h1 className="mt-4 font-editorial text-5xl font-bold sm:text-6xl">Concierge &amp; Customer Care</h1>
-          <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/70 sm:text-base">
+          <p className="mt-4 max-w-xl text-sm leading-relaxed text-stone-600 sm:text-base">
             Questions about a scent, a bulk order, or tracking an existing purchase? Message us on WhatsApp for the fastest reply, or send a message using the form below.
           </p>
         </div>
@@ -66,7 +67,7 @@ export const ContactPage: React.FC = () => {
                 <a href={`mailto:${config.contact.email || 'ramatluxeessence44@gmail.com'}`} className="mt-1 block break-all text-sm font-semibold text-ink hover:text-gold">
                   {config.contact.email || 'ramatluxeessence44@gmail.com'}
                 </a>
-                <p className="mt-1.5 text-[11px] text-stone-500">Our one official Gmail — also linked to our Google Business profile.</p>
+                <p className="mt-1.5 text-[11px] text-stone-500">Our one official email address for orders and enquiries.</p>
               </div>
             </div>
 
@@ -75,9 +76,10 @@ export const ContactPage: React.FC = () => {
                 <ShieldCheck size={22} />
               </div>
               <div>
-                <h2 className="font-editorial text-xl font-bold text-ink sm:text-2xl">{config.brand.cacLabel || 'CAC Registered Business'}</h2>
+                <CacBadge tone="cream" />
+                <p className="mt-2 text-xs font-bold text-gold">Reg. No. BN {config.brand.cacRegNumber || '8147467'}</p>
                 <p className="mt-1 text-xs leading-relaxed text-stone-600">
-                  Registered with Nigeria’s Corporate Affairs Commission. Trusted online fragrance house — shop securely in Naira.
+                  Registered with Nigeria’s Corporate Affairs Commission under RAMAT_ESSENCE-LUXE (since 19 Dec 2024). Click the seal to view details and verify.
                 </p>
               </div>
             </div>

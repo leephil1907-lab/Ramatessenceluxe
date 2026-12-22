@@ -39,12 +39,9 @@ export const DiscoveryPage: React.FC = () => {
   );
 
   const discoverySets = useMemo(() => {
-    const matches = products.filter((p) => p.category === 'Discovery Sets' || p.category === 'Travel Sprays' || /set|trio|quartet|discovery|gift/i.test(p.category));
-    if (matches.length >= 4) return matches.slice(0, 4);
-    const giftCat = products.filter((p) => /Wholesale & Gift/i.test(p.category) || p.variants.length === 1);
-    const merged = [...matches];
-    for (const p of giftCat) if (!merged.some((m) => m.id === p.id) && merged.length < 4) merged.push(p);
-    return merged.slice(0, 4);
+    const matches = products.filter((p) => p.category === 'Discovery Sets');
+    const extras = products.filter((p) => (p.category === 'Eau de Parfum' || p.category === 'Perfume Oils') && !matches.some((m) => m.id === p.id));
+    return [...matches, ...extras].slice(0, 4);
   }, [products]);
 
   const [wsForm, setWsForm] = useState({ name: '', email: '', phone: '', estimatedUnits: 50, message: '' });
@@ -79,15 +76,15 @@ export const DiscoveryPage: React.FC = () => {
 
   return (
     <div>
-      {/* Dark editorial hero (Repo B style) */}
-      <section className="bg-obsidian text-white">
+      {/* Bright editorial hero */}
+      <section className="bg-gradient-to-br from-[#fff4cf] via-[#fffaf0] to-white text-ink border-b border-[#efdfba]">
         <div className="mx-auto max-w-[1360px] px-5 py-16 sm:px-8 lg:px-10 lg:py-20">
           <p className="text-xs font-semibold uppercase tracking-[0.26em] text-gold">Gifting · Discovery Sets · Bulk Supply</p>
           <h1 className="mt-5 max-w-3xl font-editorial text-5xl leading-[1.04] font-bold sm:text-6xl lg:text-[72px]">
             Curated Gift Boxes &amp; Scent Discovery
           </h1>
-          <p className="mt-5 max-w-xl text-sm leading-relaxed text-white/75 sm:text-base">
-            Explore perfume oils and extraits in travel-ready editions, surprise loved ones with gold-braided Ramat gift packaging, or grow your business with direct bulk supply.
+          <p className="mt-5 max-w-xl text-sm leading-relaxed text-stone-600 sm:text-base">
+            Explore concentrated perfume oils, signature eau de parfums and our Signature Pink Discovery Gift Box — or grow your business with direct bulk supply enquiries.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             {config.contact.whatsappDigits && (
@@ -101,7 +98,7 @@ export const DiscoveryPage: React.FC = () => {
               </a>
             )}
             {config.contact.email && (
-              <a href={`mailto:${config.contact.email}?subject=${encodeURIComponent('Wholesale & Gift Pricing Enquiry')}`} className="inline-flex items-center gap-2 border border-white/30 px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white transition hover:border-amber hover:text-amber">
+              <a href={`mailto:${config.contact.email}?subject=${encodeURIComponent('Wholesale & Gift Pricing Enquiry')}`} className="inline-flex items-center gap-2 rounded-full border border-[#dfc584] bg-white px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-ink transition hover:border-gold hover:bg-[#fff8e2]">
                 <Mail size={15} /> Email Our Team
               </a>
             )}
@@ -128,11 +125,11 @@ export const DiscoveryPage: React.FC = () => {
                   type="button"
                   onClick={() => setActiveFamily(f.name)}
                   className={`border px-5 py-3 text-left text-xs font-bold transition sm:text-sm ${
-                    active ? 'border-obsidian bg-obsidian text-amber' : 'border-[#ded3bf] bg-paper text-ink hover:border-gold'
+                    active ? 'border-gold bg-[#f7bf17] text-ink shadow-sm' : 'border-[#ead7ad] bg-white text-ink hover:border-gold'
                   }`}
                 >
-                  {f.name} <span className={`ml-1.5 text-[11px] font-normal ${active ? 'text-white/70' : 'text-stone-400'}`}>({f.count})</span>
-                  {guide ? <span className={`block text-[11px] font-normal ${active ? 'text-white/80' : 'text-stone-500'}`}>{guide.mood}</span> : null}
+                  {f.name} <span className={`ml-1.5 text-[11px] font-normal ${active ? 'text-ink' : 'text-stone-400'}`}>({f.count})</span>
+                  {guide ? <span className={`block text-[11px] font-normal ${active ? 'text-ink/80' : 'text-stone-500'}`}>{guide.mood}</span> : null}
                 </button>
               );
             })}
@@ -165,10 +162,10 @@ export const DiscoveryPage: React.FC = () => {
         <div className="mb-8 flex items-end justify-between">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-gold">Ready-to-Gift Editions</p>
-            <h2 className="mt-2 font-editorial text-4xl font-bold text-ink sm:text-5xl">Discovery Boxes &amp; Travel Sets</h2>
+            <h2 className="mt-2 font-editorial text-4xl font-bold text-ink sm:text-5xl">Discovery Box &amp; Curated Picks</h2>
           </div>
           <Link to="/shop?category=Discovery%20Sets" className="hidden items-center gap-2 text-xs font-bold uppercase tracking-widest text-ink hover:text-gold sm:inline-flex">
-            Browse in Vault <ArrowRight size={14} />
+            Shop Gift Sets <ArrowRight size={14} />
           </Link>
         </div>
 
@@ -211,54 +208,54 @@ export const DiscoveryPage: React.FC = () => {
       </section>
 
       {/* Wholesale form */}
-      <section id="wholesale" className="bg-obsidian py-16 text-white scroll-mt-24">
+      <section id="wholesale" className="bg-gradient-to-br from-[#fff3c7] via-[#fffaf0] to-white py-16 text-ink border-t border-[#efdfba] scroll-mt-24">
         <div className="mx-auto grid max-w-[1360px] items-start gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:px-10">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.26em] text-gold">Direct Bulk Supply</p>
             <h2 className="mt-3 font-editorial text-4xl font-bold sm:text-5xl">Launch or Restock Your Fragrance Boutique</h2>
-            <p className="mt-5 max-w-lg text-sm leading-relaxed text-white/70">
+            <p className="mt-5 max-w-lg text-sm leading-relaxed text-stone-600">
               Tell us what you need — bulk concentrated perfume oils, unbranded gift sets, or souvenir bundles for weddings and corporate events. Submit the form and our team will respond with current availability and pricing.
             </p>
-            <ul className="mt-7 space-y-3 text-xs text-white/80 sm:text-sm">
+            <ul className="mt-7 space-y-3 text-xs font-medium text-stone-700 sm:text-sm">
               <li>• 100ml sealed refill bottles &amp; multi-size gift editions</li>
               <li>• Flexible unit quantities tailored to your order size</li>
               <li>• Nationwide shipping arranged for wholesale buyers</li>
             </ul>
           </div>
 
-          <form onSubmit={submitWholesale} className="border border-white/15 bg-white/[0.04] p-6 sm:p-8">
+          <form onSubmit={submitWholesale} className="rounded-3xl border border-[#e8d199] bg-white p-6 text-ink shadow-sm sm:p-8">
             <h3 className="font-editorial text-2xl font-bold">Request Wholesale Pricing</h3>
             <div className="mt-5 grid gap-4 sm:grid-cols-2">
-              <label className="block text-xs font-semibold text-white/85 sm:col-span-2">
+              <label className="block text-xs font-semibold text-ink sm:col-span-2">
                 Your Name or Business Name *
-                <input required value={wsForm.name} onChange={(e) => setWsForm({ ...wsForm, name: e.target.value })} className="mt-1.5 w-full border border-white/20 bg-obsidian px-3.5 py-3 text-sm text-white outline-none focus:border-amber" />
+                <input required value={wsForm.name} onChange={(e) => setWsForm({ ...wsForm, name: e.target.value })} className="mt-1.5 w-full rounded-xl border border-[#e4d2a4] bg-[#fffdf8] px-3.5 py-3 text-sm text-ink outline-none focus:border-gold focus:bg-white" />
               </label>
-              <label className="block text-xs font-semibold text-white/85">
+              <label className="block text-xs font-semibold text-ink">
                 Email Address *
-                <input required type="email" value={wsForm.email} onChange={(e) => setWsForm({ ...wsForm, email: e.target.value })} className="mt-1.5 w-full border border-white/20 bg-obsidian px-3.5 py-3 text-sm text-white outline-none focus:border-amber" />
+                <input required type="email" value={wsForm.email} onChange={(e) => setWsForm({ ...wsForm, email: e.target.value })} className="mt-1.5 w-full rounded-xl border border-[#e4d2a4] bg-[#fffdf8] px-3.5 py-3 text-sm text-ink outline-none focus:border-gold focus:bg-white" />
               </label>
-              <label className="block text-xs font-semibold text-white/85">
+              <label className="block text-xs font-semibold text-ink">
                 Phone / WhatsApp
-                <input value={wsForm.phone} onChange={(e) => setWsForm({ ...wsForm, phone: e.target.value })} placeholder="080..." className="mt-1.5 w-full border border-white/20 bg-obsidian px-3.5 py-3 text-sm text-white outline-none focus:border-amber" />
+                <input value={wsForm.phone} onChange={(e) => setWsForm({ ...wsForm, phone: e.target.value })} placeholder="080..." className="mt-1.5 w-full rounded-xl border border-[#e4d2a4] bg-[#fffdf8] px-3.5 py-3 text-sm text-ink outline-none focus:border-gold focus:bg-white" />
               </label>
-              <label className="block text-xs font-semibold text-white/85 sm:col-span-2">
+              <label className="block text-xs font-semibold text-ink sm:col-span-2">
                 Estimated Units Needed
-                <input type="number" min={1} max={100000} value={wsForm.estimatedUnits} onChange={(e) => setWsForm({ ...wsForm, estimatedUnits: Number(e.target.value) })} className="mt-1.5 w-full border border-white/20 bg-obsidian px-3.5 py-3 text-sm text-white outline-none focus:border-amber" />
+                <input type="number" min={1} max={100000} value={wsForm.estimatedUnits} onChange={(e) => setWsForm({ ...wsForm, estimatedUnits: Number(e.target.value) })} className="mt-1.5 w-full rounded-xl border border-[#e4d2a4] bg-[#fffdf8] px-3.5 py-3 text-sm text-ink outline-none focus:border-gold focus:bg-white" />
               </label>
-              <label className="block text-xs font-semibold text-white/85 sm:col-span-2">
+              <label className="block text-xs font-semibold text-ink sm:col-span-2">
                 What scents or products are you interested in? *
-                <textarea required rows={4} minLength={10} value={wsForm.message} onChange={(e) => setWsForm({ ...wsForm, message: e.target.value })} placeholder="E.g. 100ml refill bottles of oud and vanilla blends, plus branded gift bags..." className="mt-1.5 w-full border border-white/20 bg-obsidian px-3.5 py-3 text-sm text-white outline-none focus:border-amber" />
+                <textarea required rows={4} minLength={10} value={wsForm.message} onChange={(e) => setWsForm({ ...wsForm, message: e.target.value })} placeholder="E.g. 100ml refill bottles of oud and vanilla blends, plus branded gift bags..." className="mt-1.5 w-full rounded-xl border border-[#e4d2a4] bg-[#fffdf8] px-3.5 py-3 text-sm text-ink outline-none focus:border-gold focus:bg-white" />
               </label>
             </div>
             {wsState.result && (
-              <div className={`mt-4 border px-4 py-3 text-xs leading-relaxed ${wsState.result.ok ? 'border-emerald-400/40 bg-emerald-500/15 text-emerald-100' : 'border-red-400/40 bg-red-500/15 text-red-100'}`}>
+              <div className={`mt-4 border px-4 py-3 text-xs leading-relaxed ${wsState.result.ok ? 'border-emerald-200 bg-emerald-50 text-emerald-900' : 'border-red-200 bg-red-50 text-red-800'}`}>
                 {wsState.result.text}
               </div>
             )}
             <button type="submit" disabled={wsState.loading} className="btn-gold mt-6 w-full py-4 text-xs font-bold uppercase tracking-widest">
               {wsState.loading ? 'Submitting Request…' : 'Submit Wholesale Request'}
             </button>
-            <p className="mt-3 text-center text-[11px] text-white/45">Or message us directly on WhatsApp — replies during business hours.</p>
+            <p className="mt-3 text-center text-[11px] text-stone-500">Or message us directly on WhatsApp — replies during business hours.</p>
           </form>
         </div>
       </section>

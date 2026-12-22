@@ -90,7 +90,7 @@ const NAV_GROUPS: { label: string; items: { id: ExtendedTab; label: string; icon
 const TAB_TITLES: Record<ExtendedTab, string> = {
   overview: 'Overview',
   orders: 'Orders & Payment Receipts',
-  products: 'Products & Fragrance Vault',
+  products: 'Products & Inventory',
   invoices: 'Invoices',
   customers: 'Customers',
   inbox: 'Contact Inbox',
@@ -134,17 +134,17 @@ const LoginScreen: React.FC<{ onSuccess: (email: string) => void }> = ({ onSucce
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-obsidian px-4 py-12 text-white">
-      <div className="w-full max-w-md border border-[#35291c] bg-[#1c1713] p-8 shadow-2xl sm:p-10">
+    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-[#fff2c2] via-[#fffaf0] to-white px-4 py-12 text-ink">
+      <div className="w-full max-w-md rounded-3xl border border-[#ead49b] bg-white p-8 shadow-xl sm:p-10">
         <div className="flex flex-col items-center text-center">
           <img src="/assets/brand/medallion.png" alt="Ramat Essence Luxe" className="h-20 w-20 rounded-full object-contain ring-1 ring-gold/40" />
-          <p className="mt-5 font-editorial text-3xl font-bold text-amber">Ramat Essence Luxe</p>
-          <p className="mt-1 text-[11px] font-bold uppercase tracking-[0.28em] text-stone-400">Store Control Panel</p>
+          <p className="mt-5 font-editorial text-3xl font-bold text-ink">Ramat Essence Luxe</p>
+          <p className="mt-1 text-[11px] font-bold uppercase tracking-[0.28em] text-gold">Admin Tab · Store Control</p>
         </div>
 
         <form onSubmit={submit} className="mt-8 space-y-5">
-          {error && <div className="border border-red-800 bg-red-950/60 px-4 py-3 text-xs text-red-200">{error}</div>}
-          <label className="block text-xs font-bold uppercase tracking-wider text-stone-300">
+          {error && <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-800">{error}</div>}
+          <label className="block text-xs font-bold uppercase tracking-wider text-ink">
             Admin Email
             <input
               type="email"
@@ -153,10 +153,10 @@ const LoginScreen: React.FC<{ onSuccess: (email: string) => void }> = ({ onSucce
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@yourstore.com"
-              className="mt-2 w-full border border-[#4a3b28] bg-[#14100d] px-4 py-3 text-sm font-normal text-white outline-none focus:border-gold"
+              className="mt-2 w-full rounded-xl border border-[#e2d2ad] bg-[#fffdf8] px-4 py-3 text-sm font-normal text-ink outline-none focus:border-gold"
             />
           </label>
-          <label className="block text-xs font-bold uppercase tracking-wider text-stone-300">
+          <label className="block text-xs font-bold uppercase tracking-wider text-ink">
             Password
             <input
               type="password"
@@ -165,14 +165,14 @@ const LoginScreen: React.FC<{ onSuccess: (email: string) => void }> = ({ onSucce
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              className="mt-2 w-full border border-[#4a3b28] bg-[#14100d] px-4 py-3 text-sm font-normal text-white outline-none focus:border-gold"
+              className="mt-2 w-full rounded-xl border border-[#e2d2ad] bg-[#fffdf8] px-4 py-3 text-sm font-normal text-ink outline-none focus:border-gold"
             />
           </label>
           <button type="submit" disabled={busy} className="btn-gold flex w-full items-center justify-center gap-2 py-3.5 text-xs font-bold uppercase tracking-[0.2em]">
             <Lock size={14} /> {busy ? 'Signing In…' : 'Sign In to Studio'}
           </button>
         </form>
-        <a href="/" className="mt-6 block text-center text-xs text-stone-400 hover:text-amber">← Back to Storefront</a>
+        <a href="/" className="mt-6 block text-center text-xs font-semibold text-stone-600 hover:text-gold">← Back to Storefront Website</a>
       </div>
     </div>
   );
@@ -237,9 +237,9 @@ const AdminApp: React.FC = () => {
 
   if (phase === 'checking') {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-obsidian text-amber">
+      <div className="flex min-h-screen flex-col items-center justify-center bg-[#fffaf0] text-gold">
         <img src="/assets/brand/medallion.png" alt="" className="h-20 w-20 animate-pulse rounded-full object-contain" />
-        <p className="mt-4 text-xs font-bold uppercase tracking-[0.25em] text-stone-300">Opening Studio…</p>
+        <p className="mt-4 text-xs font-bold uppercase tracking-[0.25em] text-gold">Opening Admin Studio…</p>
       </div>
     );
   }
@@ -247,16 +247,16 @@ const AdminApp: React.FC = () => {
   if (phase === 'login') return <LoginScreen onSuccess={(email) => { setAdminEmail(email); setPhase('ready'); }} />;
 
   const sidebar = (
-    <div className="flex h-full flex-col bg-obsidian text-stone-200">
-      <div className="flex items-center justify-between border-b border-[#2f261c] px-5 py-5">
+    <div className="flex h-full flex-col border-r border-[#efe3c6] bg-white text-ink">
+      <div className="flex items-center justify-between border-b border-[#f2e7cf] bg-[#fffbf2] px-5 py-5">
         <a href="/admin" onClick={(e) => { e.preventDefault(); goTab('overview'); }} className="flex items-center gap-3">
           <img src="/assets/brand/medallion.png" alt="Ramat Essence Luxe seal" className="h-14 w-14 shrink-0 object-contain" />
           <div>
-            <p className="font-editorial text-xl font-bold leading-tight text-amber">Ramat Essence Luxe</p>
-            <p className="text-[9px] font-bold uppercase tracking-[0.25em] text-stone-400">Admin Studio</p>
+            <p className="font-editorial text-xl font-bold leading-tight text-ink">Ramat Essence Luxe</p>
+            <p className="text-[9px] font-bold uppercase tracking-[0.25em] text-gold">Admin Tab</p>
           </div>
         </a>
-        <button type="button" onClick={() => setDrawerOpen(false)} className="p-2 text-stone-400 hover:text-white lg:hidden" aria-label="Close menu">
+        <button type="button" onClick={() => setDrawerOpen(false)} className="p-2 text-stone-500 hover:text-ink lg:hidden" aria-label="Close menu">
           <X size={20} />
         </button>
       </div>
@@ -275,12 +275,12 @@ const AdminApp: React.FC = () => {
                     type="button"
                     onClick={() => goTab(item.id)}
                     className={`flex w-full items-center justify-between rounded px-3 py-2.5 text-left text-xs font-semibold transition ${
-                      active ? 'bg-gold text-obsidian shadow' : 'text-stone-300 hover:bg-white/5 hover:text-amber'
+                      active ? 'bg-gold text-obsidian shadow' : 'text-stone-700 hover:bg-[#fff6d8] hover:text-ink'
                     }`}
                   >
                     <span className="flex items-center gap-3"><Icon size={16} /> {item.label}</span>
                     {item.id === 'orders' && pendingCount > 0 ? (
-                      <span className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold ${active ? 'bg-obsidian text-amber' : 'bg-amber text-obsidian'}`}>{pendingCount}</span>
+                      <span className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold ${active ? 'bg-white text-ink' : 'bg-amber text-ink'}`}>{pendingCount}</span>
                     ) : active ? <ChevronRight size={14} /> : null}
                   </button>
                 );
@@ -290,16 +290,16 @@ const AdminApp: React.FC = () => {
         ))}
       </nav>
 
-      <div className="border-t border-[#2f261c] p-4">
+      <div className="border-t border-[#f2e7cf] bg-[#fffdf8] p-4">
         <p className="truncate px-1 pb-2 text-[11px] text-stone-400">{adminEmail}</p>
         <div className="flex gap-2">
-          <a href="/" className="flex-1 border border-[#3f3325] px-3 py-2 text-center text-xs font-semibold text-stone-200 hover:border-gold hover:text-amber">
+          <a href="/" className="flex-1 rounded-lg bg-[#f7bf17] px-3 py-2 text-center text-xs font-bold text-ink hover:bg-[#f0b412]">
             View Store
           </a>
           <button
             type="button"
             onClick={() => { setAdminToken(''); setPhase('login'); }}
-            className="inline-flex items-center gap-1.5 border border-[#3f3325] px-3 py-2 text-xs font-semibold text-stone-300 hover:border-red-500 hover:text-red-300"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#e6d8ba] px-3 py-2 text-xs font-semibold text-stone-700 hover:border-red-300 hover:text-red-600"
           >
             <LogOut size={13} /> Logout
           </button>
@@ -332,10 +332,13 @@ const AdminApp: React.FC = () => {
               <h1 className="font-editorial text-2xl font-bold leading-tight text-ink">{TAB_TITLES[tab]}</h1>
             </div>
           </div>
-          <div className="hidden items-center gap-3 text-xs text-stone-600 sm:flex">
-            <span className="flex items-center gap-1.5 font-semibold text-emerald-800">
+          <div className="flex items-center gap-2 text-xs text-stone-600 sm:gap-3">
+            <span className="hidden items-center gap-1.5 font-semibold text-emerald-700 sm:flex">
               <span className="h-2 w-2 rounded-full bg-emerald-500" /> Database Live
             </span>
+            <a href="/" className="rounded-full bg-[#f7bf17] px-3 py-1.5 text-[11px] font-bold text-ink shadow-sm transition hover:bg-[#efb20c] sm:px-4 sm:py-2">
+              View Storefront →
+            </a>
           </div>
         </header>
 

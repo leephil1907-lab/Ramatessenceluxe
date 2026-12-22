@@ -59,7 +59,7 @@ export const OverviewTab: React.FC<{
           <button type="button" onClick={load} className="inline-flex items-center gap-2 border border-[#ddd2be] bg-white px-4 py-2.5 text-xs font-semibold text-ink hover:border-gold">
             <RefreshCw size={14} /> Refresh
           </button>
-          <button type="button" onClick={() => onNavigate('products', { newProduct: true })} className="inline-flex items-center gap-2 bg-obsidian px-4 py-2.5 text-xs font-bold text-amber hover:bg-[#2a231d]">
+          <button type="button" onClick={() => onNavigate('products', { newProduct: true })} className="inline-flex items-center gap-2 bg-[#f7bf17] px-4 py-2.5 text-xs font-bold text-ink hover:bg-[#f0b40c]">
             <Plus size={14} /> Add Product
           </button>
         </div>
