@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowRight, ChevronLeft, ChevronRight, MessageCircle, Sparkles } from 'lucide-react';
+import { ArrowRight, MessageCircle, Sparkles } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Link, waLink } from '../lib/router';
 import { useStore } from '../lib/store';
@@ -14,6 +14,7 @@ const DEFAULT_SLIDES_SET = [
   '/assets/brand/hero-gold-signature.webp',
   '/assets/products/velvet-dominion-pure-perfume-oil-30ml.webp',
   '/assets/products/oud-inferno-concentrated-oil-20ml.webp',
+  '/assets/products/eden-royale-eau-de-parfum-50ml.webp',
 ];
 
 const slideVariants = {
@@ -41,7 +42,6 @@ export const CinematicHero: React.FC = () => {
 
   const [index, setIndex] = useState(0);
   const [direction, setDirection] = useState(1);
-  const [paused, setPaused] = useState(false);
   const [isBelowLg, setIsBelowLg] = useState<boolean>(() => typeof window !== 'undefined' && window.innerWidth < 1024);
 
   useEffect(() => {
@@ -57,13 +57,13 @@ export const CinematicHero: React.FC = () => {
   }, [index, slides.length]);
 
   useEffect(() => {
-    if (paused || slides.length <= 1) return;
+    if (slides.length <= 1) return;
     const timer = setInterval(() => {
       setDirection(1);
       setIndex((prev) => (prev + 1) % slides.length);
-    }, 5500);
+    }, 5000);
     return () => clearInterval(timer);
-  }, [paused, slides.length]);
+  }, [slides.length]);
 
   const goTo = (nextIdx: number, dir: number) => {
     setDirection(dir);
@@ -109,7 +109,7 @@ export const CinematicHero: React.FC = () => {
               )}
             </h1>
 
-            <p className="mt-2 max-w-lg text-[12.5px] leading-[1.5] text-stone-600 sm:mt-3.5 sm:text-[15px] lg:text-[16px] lg:leading-[1.65]">
+            <p className="mt-2 max-w-lg text-[13px] leading-[1.55] text-stone-600 sm:mt-3.5 sm:text-[15px] lg:text-[16px] lg:leading-[1.65]">
               {subtext}
             </p>
 
@@ -143,10 +143,6 @@ export const CinematicHero: React.FC = () => {
             className="order-2 mt-3.5 w-full min-w-0 lg:col-span-7 lg:mt-0"
           >
             <div
-              onMouseEnter={() => setPaused(true)}
-              onMouseLeave={() => setPaused(false)}
-              onFocusCapture={() => setPaused(true)}
-              onBlurCapture={() => setPaused(false)}
               aria-label="Ramat Essence Luxe perfume bottle carousel"
               aria-roledescription="carousel"
               className="overflow-hidden rounded-2xl border border-[#e5dac5] bg-white shadow-[0_16px_36px_-24px_rgba(45,34,16,0.24)]"
@@ -185,26 +181,6 @@ export const CinematicHero: React.FC = () => {
                   <span>Find your signature scent</span>
                 </div>
 
-                {slides.length > 1 && (
-                  <>
-                    <button
-                      type="button"
-                      aria-label="Previous hero slide"
-                      onClick={() => goTo(safeIndex - 1, -1)}
-                      className="absolute bottom-3 left-2.5 flex h-8 w-8 items-center justify-center rounded-full border border-[#e6dcc8] bg-white/95 text-ink shadow-sm transition hover:border-gold hover:bg-cream sm:bottom-auto sm:left-4 sm:top-1/2 sm:h-10 sm:w-10 sm:-translate-y-1/2"
-                    >
-                      <ChevronLeft size={16} />
-                    </button>
-                    <button
-                      type="button"
-                      aria-label="Next hero slide"
-                      onClick={() => goTo(safeIndex + 1, 1)}
-                      className="absolute bottom-3 right-2.5 flex h-8 w-8 items-center justify-center rounded-full border border-[#e6dcc8] bg-white/95 text-ink shadow-sm transition hover:border-gold hover:bg-cream sm:bottom-auto sm:right-4 sm:top-1/2 sm:h-10 sm:w-10 sm:-translate-y-1/2"
-                    >
-                      <ChevronRight size={16} />
-                    </button>
-                  </>
-                )}
               </div>
 
               <div className="flex items-center justify-between gap-3 border-t border-[#efe8d9] bg-white px-3.5 py-1.5 sm:px-5 sm:py-3">

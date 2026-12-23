@@ -101,7 +101,7 @@ export const HomePage: React.FC = () => {
 
   const starterPackWaUrl = waLink(
     whatsappDigits,
-    'Hello Ramat Essence Luxe! I am interested in the ₦15,000 Wholesaler Starter Pack for resellers. Please send me the current pack contents and how to order.'
+    'Hello Ramat Essence Luxe! I would like to order the ₦15,000 Wholesaler Starter Pack (60ml of perfume oil in 20 bottles of 3ml). Please confirm the available scents and how to order.'
   );
 
   const steps = [
@@ -257,7 +257,7 @@ export const HomePage: React.FC = () => {
                 <ul className="mt-5 space-y-2.5 text-xs leading-relaxed text-stone-700 sm:text-sm">
                   <li className="flex items-start gap-2.5">
                     <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" />
-                    <span>A curated selection from our Ramat Essence Luxe perfume oils, chosen for easy everyday selling.</span>
+                    <span><strong>60ml of perfume oil in 20 bottles of 3ml</strong> — ready to resell piece by piece, or gifts.</span>
                   </li>
                   <li className="flex items-start gap-2.5">
                     <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" />
@@ -265,7 +265,7 @@ export const HomePage: React.FC = () => {
                   </li>
                   <li className="flex items-start gap-2.5">
                     <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" />
-                    <span>We confirm the current pack contents and available sizes on WhatsApp before you pay — no guesswork.</span>
+                    <span>Message us on WhatsApp and we will confirm the available scents before you pay — no guesswork.</span>
                   </li>
                 </ul>
                 <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -298,7 +298,7 @@ export const HomePage: React.FC = () => {
                     ))}
                   </div>
                   <p className="mt-3 text-center text-[11px] leading-relaxed text-stone-500">
-                    Bottles from our oil collection shown for reference. Message us on WhatsApp to confirm what is inside the current ₦15,000 pack.
+                    Pack contents: 60ml of perfume oil in 20 × 3ml bottles. Bottle photos from our oil collection shown for reference.
                   </p>
                 </div>
               </div>

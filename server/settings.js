@@ -53,6 +53,12 @@ const DEFAULT_HERO_SLIDES = [
     position: 'center center',
     mobilePosition: 'center 32%',
   },
+  {
+    image: '/assets/products/eden-royale-eau-de-parfum-50ml.webp',
+    caption: 'Eden Royale · 50ml Eau de Parfum',
+    position: 'center center',
+    mobilePosition: 'center 32%',
+  },
 ];
 
 const DEFAULT_HERO_SUBTITLE = 'Rich, long-wearing fragrances that stay with you from morning meetings to evening parties. Delivered across Nigeria.';
@@ -157,10 +163,10 @@ const DEFAULT_SETTINGS = {
     supportHours: 'Monday – Saturday · 9:00 AM – 7:00 PM (WAT)',
   },
   social: {
-    instagram: 'https://www.instagram.com/ramat_essence',
+    instagram: 'https://www.instagram.com/ramatessenceluxe',
     facebook: 'https://www.facebook.com/profile.php?id=61597999071946',
     tiktok: 'https://www.tiktok.com/@ramatesseceluxe',
-    googleBusiness: '',
+    googleBusiness: 'https://maps.app.goo.gl/wLdWUsgu3LgF5djXA?g_st=ac',
   },
   payments: {
     currency: 'NGN',

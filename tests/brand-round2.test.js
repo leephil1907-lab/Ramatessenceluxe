@@ -11,7 +11,7 @@ describe('Round 2 luxury brand defaults & settings persistence', { concurrency: 
       assert.equal(cfg.brand.cacRegNumber, '8147467');
       assert.equal(cfg.brand.cacBusinessName, 'RAMAT_ESSENCE-LUXE');
       assert.ok(!JSON.stringify(cfg).includes('32627683'), 'Private TIN never exposed in public config');
-      assert.ok(Array.isArray(cfg.brand.heroSlides) && cfg.brand.heroSlides.length === 4, '4 default hero slides');
+      assert.ok(Array.isArray(cfg.brand.heroSlides) && cfg.brand.heroSlides.length === 5, '5 default hero slides');
       assert.deepEqual(cfg.tracking, { metaPixelId: '', gaMeasurementId: '' }, 'No fake tracking IDs by default');
       const imgs = cfg.brand.heroSlides.map((s) => s.image);
       assert.deepEqual(imgs, [
@@ -19,6 +19,7 @@ describe('Round 2 luxury brand defaults & settings persistence', { concurrency: 
         '/assets/brand/hero-gold-signature.webp',
         '/assets/products/velvet-dominion-pure-perfume-oil-30ml.webp',
         '/assets/products/oud-inferno-concentrated-oil-20ml.webp',
+        '/assets/products/eden-royale-eau-de-parfum-50ml.webp',
       ], 'Hero slides lead with clean perfume bottle shots, never a model-only first slide');
       assert.ok(!imgs.some((u) => u.includes('aistudio') || u.includes('wa-review') || u.includes('pov') || u.includes('gift-luxury') || u.includes('gift-bags')), 'No shopping-bag/POV/WhatsApp text shots in hero defaults');
 
@@ -28,10 +29,10 @@ describe('Round 2 luxury brand defaults & settings persistence', { concurrency: 
 
       assert.equal(cfg.contact.email, 'ramatluxeessence44@gmail.com');
       assert.ok(!cfg.contact.secondaryEmail, 'Only the one official Gmail is exposed');
-      assert.equal(cfg.social.instagram, 'https://www.instagram.com/ramat_essence');
+      assert.equal(cfg.social.instagram, 'https://www.instagram.com/ramatessenceluxe');
       assert.equal(cfg.social.tiktok, 'https://www.tiktok.com/@ramatesseceluxe');
       assert.equal(cfg.social.facebook, 'https://www.facebook.com/profile.php?id=61597999071946');
-      assert.ok(!cfg.social.googleBusiness, 'No invented Google Business URL (Gmail only, never fake link)');
+      assert.equal(cfg.social.googleBusiness, 'https://maps.app.goo.gl/wLdWUsgu3LgF5djXA?g_st=ac', 'Client-provided Google Business Profile link');
 
       // Reviews summary is never affected by the WhatsApp screenshot gallery.
       const rev = await (await app.request('GET', '/api/reviews')).json();
@@ -71,7 +72,7 @@ describe('Round 2 luxury brand defaults & settings persistence', { concurrency: 
 
       // Home HTML carries Organization JSON-LD with verified social sameAs and no fake rating.
       const homeHtml = await (await app.request('GET', '/')).text();
-      assert.ok(homeHtml.includes('https://www.instagram.com/ramat_essence'));
+      assert.ok(homeHtml.includes('https://www.instagram.com/ramatessenceluxe'));
       assert.ok(!homeHtml.includes('aggregateRating'));
       assert.ok(!homeHtml.includes('google.com/maps'));
     } finally {
@@ -92,7 +93,7 @@ describe('Round 2 luxury brand defaults & settings persistence', { concurrency: 
 
       const sample = data.previews.payment_confirmed;
       assert.ok(sample && sample.html && sample.text);
-      assert.ok(sample.html.includes('instagram.com/ramat_essence'));
+      assert.ok(sample.html.includes('instagram.com/ramatessenceluxe'));
       assert.ok(sample.html.includes('tiktok.com/@ramatesseceluxe'));
       assert.ok(sample.html.includes('facebook.com/profile.php?id=61597999071946'));
       assert.ok(sample.html.includes('wa.me/2349066197997'));

@@ -1,5 +1,6 @@
-import React from 'react';
-import { Mail, MessageCircle, Sparkles } from 'lucide-react';
+import React, { useState } from 'react';
+import { Mail, MapPin, MessageCircle, Send, Sparkles } from 'lucide-react';
+import { apiFetch, formatNgn } from '../lib/api';
 import { Link, waLink } from '../lib/router';
 import { useStore } from '../lib/store';
 import { CacBadge } from './CacBadge';
@@ -31,6 +32,23 @@ export const Footer: React.FC = () => {
   const { config } = useStore();
   const whatsappNumber = config.contact.whatsappDigits || config.contact.whatsapp || '2349066197997';
   const email = config.contact.email || 'ramatluxeessence44@gmail.com';
+  const googleUrl = config.social.googleBusiness || '';
+  const freeThreshold = Number(config.delivery?.freeShippingThresholdNgn || 0);
+  const firstZoneEta = Array.isArray(config.delivery?.zones) ? config.delivery.zones[0]?.eta : '';
+
+  const [newsEmail, setNewsEmail] = useState('');
+  const [newsState, setNewsState] = useState<{ sending: boolean; result: { ok: boolean; text: string } | null }>({ sending: false, result: null });
+  const subscribe = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setNewsState({ sending: true, result: null });
+    try {
+      const res = await apiFetch<{ message?: string }>('/api/newsletter', { method: 'POST', body: { email: newsEmail } });
+      setNewsState({ sending: false, result: { ok: true, text: res.message || 'Thank you! You are on the list for private releases and restock updates.' } });
+      setNewsEmail('');
+    } catch (err) {
+      setNewsState({ sending: false, result: { ok: false, text: err instanceof Error ? err.message : 'Could not subscribe right now. Please try again.' } });
+    }
+  };
 
   const categoryLinks = [
     { label: 'Perfume Oils', to: '/shop?category=Perfume%20Oils' },
@@ -82,6 +100,34 @@ export const Footer: React.FC = () => {
             </a>
           </div>
         </div>
+        <form onSubmit={subscribe} className="mx-auto mt-5 w-full max-w-[1340px] border-t border-[#e8dfca] px-4 pt-5 sm:px-8 lg:px-10">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="min-w-0">
+              <p className="font-editorial text-lg font-bold text-ink">Join the Inner Circle</p>
+              <p className="mt-0.5 text-xs leading-relaxed text-stone-600">Private releases, restock alerts and reseller offers — straight to your inbox. No spam.</p>
+            </div>
+            <div className="flex w-full gap-2 sm:w-auto">
+              <label className="sr-only" htmlFor="footer-newsletter-email">Email address</label>
+              <input
+                id="footer-newsletter-email"
+                type="email"
+                required
+                value={newsEmail}
+                onChange={(e) => setNewsEmail(e.target.value)}
+                placeholder="Your email address"
+                className="min-w-0 flex-1 rounded-full border border-[#d9ccb2] bg-white px-4 py-2.5 text-sm text-ink outline-none focus:border-gold sm:w-64"
+              />
+              <button type="submit" disabled={newsState.sending} className="btn-obsidian inline-flex shrink-0 items-center gap-1.5 rounded-full px-5 py-2.5 text-xs font-bold uppercase tracking-wider disabled:opacity-60">
+                <Send size={13} /> {newsState.sending ? 'Joining…' : 'Join'}
+              </button>
+            </div>
+          </div>
+          {newsState.result && (
+            <p className={`mt-2.5 text-xs font-semibold ${newsState.result.ok ? 'text-emerald-800' : 'text-red-700'}`} role="status">
+              {newsState.result.text}
+            </p>
+          )}
+        </form>
       </div>
 
       {/* Compact link & trust columns */}
@@ -152,9 +198,38 @@ export const Footer: React.FC = () => {
               >
                 <MessageCircle size={13} className="shrink-0 text-[#1d8a54]" /> WhatsApp: 0906 619 7997
               </a>
+              {googleUrl && (
+                <a href={googleUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 font-semibold text-ink transition hover:text-gold">
+                  <MapPin size={13} className="shrink-0 text-gold" /> Find us on Google Maps — Ibafo, Ogun State
+                </a>
+              )}
             </div>
             <p className="mt-3 text-[10px] font-bold uppercase tracking-[0.16em] text-stone-500">Payment Options</p>
             <PaymentBadges className="mt-2" />
+          </div>
+        </div>
+
+        {/* Trust stats */}
+        <div className="mt-6 grid grid-cols-2 gap-4 border-t border-[#ece4d4] pt-5 text-center lg:grid-cols-4">
+          <div>
+            <p className="font-editorial text-lg font-bold text-ink">{freeThreshold > 0 ? formatNgn(freeThreshold) : '—'}</p>
+            <p className="mt-0.5 text-[10px] font-bold uppercase tracking-[0.16em] text-stone-500">Free delivery from</p>
+          </div>
+          <div>
+            <p className="font-editorial text-lg font-bold text-ink">{firstZoneEta || 'Nationwide'}</p>
+            <p className="mt-0.5 text-[10px] font-bold uppercase tracking-[0.16em] text-stone-500">Lagos delivery usually</p>
+          </div>
+          <div>
+            <p className="font-editorial text-lg font-bold text-ink">Paystack &amp; Bank</p>
+            <p className="mt-0.5 text-[10px] font-bold uppercase tracking-[0.16em] text-stone-500">Secure payment options</p>
+          </div>
+          <div>
+            <p className="font-editorial text-lg font-bold text-ink">
+              {googleUrl ? (
+                <a href={googleUrl} target="_blank" rel="noopener noreferrer" className="underline decoration-gold/50 underline-offset-4 transition hover:text-gold">Google Maps</a>
+              ) : 'Ibafo, Ogun'}
+            </p>
+            <p className="mt-0.5 text-[10px] font-bold uppercase tracking-[0.16em] text-stone-500">Find our store</p>
           </div>
         </div>
 

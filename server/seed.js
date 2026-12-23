@@ -245,14 +245,14 @@ async function ensureRound2Defaults(db) {
 
   const curSocial = current.social || {};
   const nextSocial = {
-    instagram: (!curSocial.instagram || /instagram\.com\/ramatessenceluxe/i.test(curSocial.instagram))
-      ? 'https://www.instagram.com/ramat_essence'
+    instagram: (!curSocial.instagram || /instagram\.com\/(ramat_essence|ramatessenceluxe)(\/|$|\?)/i.test(curSocial.instagram))
+      ? 'https://www.instagram.com/ramatessenceluxe'
       : curSocial.instagram,
     tiktok: (!curSocial.tiktok || /@ramatessenceluxe(\b|$)/i.test(curSocial.tiktok))
       ? 'https://www.tiktok.com/@ramatesseceluxe'
       : curSocial.tiktok,
     facebook: curSocial.facebook || 'https://www.facebook.com/profile.php?id=61597999071946',
-    googleBusiness: curSocial.googleBusiness || '',
+    googleBusiness: curSocial.googleBusiness || 'https://maps.app.goo.gl/wLdWUsgu3LgF5djXA?g_st=ac',
   };
   await saveSection(db, 'social', nextSocial);
 
@@ -443,6 +443,36 @@ async function ensureRound5Defaults(db) {
   await setSettingRecord(db, '_store_defaults_r5_v1', { appliedAt: new Date().toISOString() }, false);
 }
 
+// Round 8 storefront refresh (runs ONCE via its own marker, never touches old markers).
+// Sets the client-provided Instagram + Google Business Profile links and expands the
+// hero carousel to the 5-slide bottle set. Admin-custom uploaded (/media/) hero slides
+// and any other custom Instagram handle are preserved.
+const R8_INSTAGRAM_URL = 'https://www.instagram.com/ramatessenceluxe';
+const R8_GOOGLE_BUSINESS_URL = 'https://maps.app.goo.gl/wLdWUsgu3LgF5djXA?g_st=ac';
+
+async function ensureRound8Defaults(db) {
+  const marker = await getSettingRecord(db, '_store_defaults_r8_v1', null);
+  if (marker) return;
+
+  const current = await getSettingsSections(db);
+  const curSlides = Array.isArray(current.brand.heroSlides) ? current.brand.heroSlides : [];
+  const hasCustomUploaded = curSlides.some((s) => s && typeof s.image === 'string' && s.image.startsWith('/media/'));
+  if (!hasCustomUploaded) {
+    await saveSection(db, 'brand', { ...current.brand, heroSlides: DEFAULT_HERO_SLIDES });
+  }
+
+  const curIg = String(current.social?.instagram || '');
+  const knownIg = /instagram\.com\/(ramat_essence|ramatessenceluxe)(\/|$|\?)/i.test(curIg);
+  const nextSocial = {
+    ...(current.social || {}),
+    instagram: (!curIg || knownIg) ? R8_INSTAGRAM_URL : curIg,
+    googleBusiness: String(current.social?.googleBusiness || '').startsWith('https://') ? current.social.googleBusiness : R8_GOOGLE_BUSINESS_URL,
+  };
+  await saveSection(db, 'social', nextSocial);
+
+  await setSettingRecord(db, '_store_defaults_r8_v1', { appliedAt: new Date().toISOString() }, false);
+}
+
 // Round 5 Velvet Dominion size switch (50ml -> 30ml) on existing catalog rows in place,
 // keeping the product active, preserving its live price and stock, and pointing to the new
 // retouched 30ML sticker image. Never deactivates or inserts extra products (keeps 12 active).
@@ -497,13 +527,14 @@ async function ensureSeed(db, config = {}) {
   await ensureRound2Defaults(db);
   await ensureRound3Defaults(db);
   await ensureRound5Defaults(db);
+  await ensureRound8Defaults(db);
   await ensureAdminUsers(db, config);
   await ensureCatalogAndContent(db);
   await ensureRound3Catalog(db);
   await ensureRound5Catalog(db);
 }
 
-module.exports = { ensureSeed, ensureRound3Defaults, ensureRound3Catalog, ensureRound5Defaults, ensureRound5Catalog, parseMl, normalizeNotes, productInsertParams, insertPostIfMissing, POSTS_SEED, PRODUCTS_SEED };
+module.exports = { ensureSeed, ensureRound3Defaults, ensureRound3Catalog, ensureRound5Defaults, ensureRound5Catalog, ensureRound8Defaults, parseMl, normalizeNotes, productInsertParams, insertPostIfMissing, POSTS_SEED, PRODUCTS_SEED };
 
 if (require.main === module) {
   (async () => {

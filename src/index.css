@@ -15,6 +15,7 @@
 
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
   font-family: var(--font-sans);
   background-color: #ffffff;
   color: #201a12;
@@ -24,6 +25,14 @@ body {
   margin: 0;
   overflow-x: hidden;
   background-color: #ffffff;
+  color: #201a12;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: #e5d3ad;
   color: #201a12;
 }
 

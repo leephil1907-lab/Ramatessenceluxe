@@ -6,7 +6,7 @@ const { startTestApp } = require('./helpers');
 const { ensureSeed } = require('../server/seed');
 
 describe('Round 5 storefront conversion, 30ml migration & ad tracking config', { concurrency: false }, () => {
-  it('serves bottle-first 4-slide hero defaults, 30ml Velvet Dominion, 50k free shipping threshold, delivery zones & 7 real review images', async () => {
+  it('serves bottle-first 5-slide hero defaults, 30ml Velvet Dominion, 50k free shipping threshold, delivery zones & 7 real review images', async () => {
     const app = await startTestApp({ resendApiKey: '' });
     try {
       const cfg = await (await app.request('GET', '/api/config')).json();
@@ -17,7 +17,7 @@ describe('Round 5 storefront conversion, 30ml migration & ad tracking config', {
         assert.ok(z.eta && z.eta.includes('business days'), `${z.name} has usual delivery time (${z.eta})`);
       }
 
-      assert.ok(Array.isArray(cfg.brand.heroSlides) && cfg.brand.heroSlides.length === 4, '4 hero slides preserved');
+      assert.ok(Array.isArray(cfg.brand.heroSlides) && cfg.brand.heroSlides.length === 5, '5 hero slides preserved');
       const imgs = cfg.brand.heroSlides.map((s) => s.image);
       assert.equal(imgs[0], '/assets/brand/hero-golden-morning.webp', 'First big hero slide is a perfume bottle shot');
       assert.ok(!imgs.some((u) => /hero-lady-yellow|hero-pov-lifestyle|hero-gift-luxury|brand-signature-flyer|hero-bottle|wa-review-/i.test(u)), 'No model-only lady or forbidden images in default hero');
@@ -190,6 +190,51 @@ describe('Round 5 storefront conversion, 30ml migration & ad tracking config', {
       await ensureSeed(db, { isProduction: false });
       const cfg2 = await (await app.request('GET', '/api/config')).json();
       assert.equal(cfg2.delivery.freeShippingThresholdNgn, 88000, 'Once-only marker never overwrites post-migration Admin edits');
+    } finally {
+      await app.close();
+    }
+  });
+  it('Round 8 migration sets client Instagram + Google links and 5 hero slides on live DBs, then preserves later Admin edits', async () => {
+    const app = await startTestApp({ resendApiKey: '' });
+    try {
+      const db = app.ctx.db;
+      const adminCfg = await (await app.adminApi('GET', '/api/admin/settings')).json();
+      const curSocial = adminCfg.settings.social || {};
+
+      // Simulate the pre-Round-8 live DB: old Instagram, no Google link, old 4 slides.
+      await db.query("DELETE FROM store_settings WHERE key = '_store_defaults_r8_v1'");
+      await app.adminApi('PUT', '/api/admin/settings', {
+        social: {
+          instagram: 'https://www.instagram.com/ramat_essence',
+          googleBusiness: '',
+          facebook: curSocial.facebook || '',
+          tiktok: curSocial.tiktok || '',
+        },
+      });
+      const brand = adminCfg.settings.brand;
+      brand.heroSlides = (brand.heroSlides || []).slice(0, 4);
+      await db.query("UPDATE store_settings SET value = $1::jsonb WHERE key = 'brand'", [JSON.stringify(brand)]);
+
+      await ensureSeed(db, { isProduction: false });
+      let cfg = await (await app.request('GET', '/api/config')).json();
+      assert.equal(cfg.social.instagram, 'https://www.instagram.com/ramatessenceluxe');
+      assert.equal(cfg.social.googleBusiness, 'https://maps.app.goo.gl/wLdWUsgu3LgF5djXA?g_st=ac');
+      assert.equal(cfg.brand.heroSlides.length, 5);
+      assert.equal(cfg.brand.heroSlides[4].image, '/assets/products/eden-royale-eau-de-parfum-50ml.webp');
+
+      // Later Admin edits are never overwritten (once-only marker).
+      await app.adminApi('PUT', '/api/admin/settings', {
+        social: {
+          instagram: 'https://www.instagram.com/my-custom-handle',
+          googleBusiness: 'https://maps.app.goo.gl/customised123',
+          facebook: curSocial.facebook || '',
+          tiktok: curSocial.tiktok || '',
+        },
+      });
+      await ensureSeed(db, { isProduction: false });
+      cfg = await (await app.request('GET', '/api/config')).json();
+      assert.equal(cfg.social.instagram, 'https://www.instagram.com/my-custom-handle');
+      assert.equal(cfg.social.googleBusiness, 'https://maps.app.goo.gl/customised123');
     } finally {
       await app.close();
     }
