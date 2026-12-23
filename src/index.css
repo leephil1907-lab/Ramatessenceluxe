@@ -8,7 +8,7 @@
   --color-sand: #ebe3d3;
   --color-ink: #201a12;
   --color-obsidian: #2b241a;
-  --color-gold: #8d6c28;
+  --color-gold: #7e6023;
   --color-gold-soft: #d9c69e;
   --color-amber: #c2a05a;
 }
@@ -35,6 +35,19 @@ body {
   background-color: #e5d3ad;
   color: #201a12;
 }
+
+/* Contrast pass (WCAG AA): stone-400 placeholders/hints darkened from
+   #a8a29e (≈2.5:1) to #746a57; WhatsApp greens deepened so white button
+   text reaches 4.5:1 while staying recognisably WhatsApp green. */
+:root {
+  --color-stone-400: #746a57;
+}
+[class~="text-[#1f8a4c]"] { color: #146c3b; }
+[class~="text-[#1d8a54]"] { color: #14663e; }
+[class~="bg-[#1d8a54]"] { background-color: #14663e; }
+[class~="hover:bg-[#167246]"]:hover { background-color: #0f5a34; }
+[class~="bg-[#1da86a]"] { background-color: #12805c; }
+[class~="hover:bg-[#178c59]"]:hover { background-color: #0d6e4f; }
 
 .font-editorial {
   font-family: var(--font-editorial);
@@ -165,6 +178,9 @@ body {
 .dark .btn-obsidian:hover:not(:disabled) {
   background: linear-gradient(135deg, #57482f 0%, #3d3120 100%);
 }
+.dark .text-gold { color: #c19a55; }
+.dark [class~="hover:text-gold"]:hover { color: #c19a55; }
+.dark [class~="bg-ink"] { background-color: #2e2517; color: #fdf9ef; }
 .dark .skeleton-shimmer {
   background: linear-gradient(90deg, #241d14 25%, #2e2519 50%, #241d14 75%);
   background-size: 200% 100%;
