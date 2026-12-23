@@ -474,6 +474,7 @@ function createApp(options = {}) {
       .replace(/<meta property="og:url"[^>]*>/i, `<meta property="og:url" content="${escapeHtml(url)}" />`)
       .replace(/<meta property="og:image"[^>]*>/i, `<meta property="og:image" content="${escapeHtml(image)}" />`)
       .replace(/<meta name="twitter:title"[^>]*>/i, `<meta name="twitter:title" content="${escapeHtml(title)}" />`)
+      .replace(/<meta name="twitter:description"[^>]*>/i, `<meta name="twitter:description" content="${escapeHtml(desc)}" />`)
       .replace(/<meta name="twitter:image"[^>]*>/i, `<meta name="twitter:image" content="${escapeHtml(image)}" />`)
       .replace(/<link rel="canonical"[^>]*>/i, `<link rel="canonical" href="${escapeHtml(url)}" />`)
       .replace('</head>', `${ldJson}</head>`);
