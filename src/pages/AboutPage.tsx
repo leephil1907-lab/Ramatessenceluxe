@@ -34,7 +34,7 @@ export const AboutPage: React.FC = () => {
   const cacLabel = config.brand.cacLabel || 'CAC Registered Business';
   const email = config.contact.email || 'ramatluxeessence44@gmail.com';
   const socialLinks = [
-    { key: 'instagram' as const, label: 'Instagram', handle: '@ramat_essence', url: config.social.instagram || VERIFIED_SOCIAL.instagram },
+    { key: 'instagram' as const, label: 'Instagram', handle: '@ramatessenceluxe', url: config.social.instagram || VERIFIED_SOCIAL.instagram },
     { key: 'tiktok' as const, label: 'TikTok', handle: '@ramatesseceluxe', url: config.social.tiktok || VERIFIED_SOCIAL.tiktok },
     { key: 'facebook' as const, label: 'Facebook', handle: 'Ramat Essence Luxe', url: config.social.facebook || VERIFIED_SOCIAL.facebook },
   ];

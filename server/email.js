@@ -129,7 +129,7 @@ function emailBrand(settingsOrBrand, siteUrl) {
     whatsappUrl: wa ? `https://wa.me/${wa}` : '',
     whatsappDisplay: contact.whatsappDisplay || (wa ? `+${wa}` : ''),
     social: {
-      instagram: social.instagram !== undefined ? String(social.instagram || '') : 'https://www.instagram.com/ramat_essence',
+      instagram: social.instagram !== undefined ? String(social.instagram || '') : 'https://www.instagram.com/ramatessenceluxe',
       tiktok: social.tiktok !== undefined ? String(social.tiktok || '') : 'https://www.tiktok.com/@ramatesseceluxe',
       facebook: social.facebook !== undefined ? String(social.facebook || '') : 'https://www.facebook.com/profile.php?id=61597999071946',
     },
@@ -182,7 +182,7 @@ function emailShell(opts = {}) {
   const b = emailBrand(settings ? { brand: mergedBrand, contact: settings.contact, social: settings.social } : {
     brand: { name: explicitBrand || 'Ramat Essence Luxe', tagline: tagline || 'Smell Like Luxury. Feel Like Royalty.', slogan: slogan || 'Evoke the essence of uniqueness', cacLabel: 'CAC Registered Business' },
     contact: { email: 'ramatluxeessence44@gmail.com', whatsapp: '2349066197997' },
-    social: { instagram: 'https://www.instagram.com/ramat_essence', tiktok: 'https://www.tiktok.com/@ramatesseceluxe', facebook: 'https://www.facebook.com/profile.php?id=61597999071946' },
+    social: { instagram: 'https://www.instagram.com/ramatessenceluxe', tiktok: 'https://www.tiktok.com/@ramatesseceluxe', facebook: 'https://www.facebook.com/profile.php?id=61597999071946' },
   }, siteUrl);
 
   if (tagline !== undefined) b.tagline = tagline;

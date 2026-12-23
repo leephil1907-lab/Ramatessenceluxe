@@ -628,12 +628,13 @@ export const SettingsTab: React.FC = () => {
           <div className="space-y-5">
             <div>
               <h3 className="font-editorial text-2xl font-bold text-ink">Official Social Media Links</h3>
-              <p className="mt-1 text-xs text-stone-500">Pre-filled with your verified Ramat Essence Luxe pages below (Instagram, TikTok with the extra “s”, and Facebook).</p>
+              <p className="mt-1 text-xs text-stone-500">Pre-filled with your verified Ramat Essence Luxe pages below (Instagram, TikTok with the extra “s”, Facebook and your Google Business Profile).</p>
             </div>
             <div className="grid gap-5 sm:grid-cols-2">
-              <label className={labelCls}>Instagram URL<input value={sections.social.instagram} onChange={(e) => updateSection('social', { ...sections.social, instagram: e.target.value })} placeholder="https://www.instagram.com/ramat_essence" className={inputCls} /></label>
+              <label className={labelCls}>Instagram URL<input value={sections.social.instagram} onChange={(e) => updateSection('social', { ...sections.social, instagram: e.target.value })} placeholder="https://www.instagram.com/ramatessenceluxe" className={inputCls} /></label>
               <label className={labelCls}>TikTok URL<input value={sections.social.tiktok} onChange={(e) => updateSection('social', { ...sections.social, tiktok: e.target.value })} placeholder="https://www.tiktok.com/@ramatesseceluxe" className={inputCls} /></label>
               <label className={labelCls}>Facebook URL (optional)<input value={sections.social.facebook} onChange={(e) => updateSection('social', { ...sections.social, facebook: e.target.value })} placeholder="https://www.facebook.com/profile.php?id=61597999071946" className={inputCls} /></label>
+              <label className={labelCls}>Google Business Profile URL<input value={sections.social.googleBusiness || ''} onChange={(e) => updateSection('social', { ...sections.social, googleBusiness: e.target.value })} placeholder="https://maps.app.goo.gl/..." className={inputCls} /></label>
             </div>
           </div>
         )}

@@ -8,7 +8,7 @@ import { CacBadge } from '../components/CacBadge';
 
 export const ContactPage: React.FC = () => {
   const { config } = useStore();
-  usePageMeta('Contact Us — Ramat Essence Luxe', 'Reach Ramat Essence Luxe on WhatsApp, email or our online contact form. Online store with nationwide delivery in Nigeria.');
+  usePageMeta('Contact Us — Ramat Essence Luxe', 'Reach Ramat Essence Luxe on WhatsApp, email or our online contact form. Visit us in Ibafo, Ogun State or order online for nationwide delivery in Nigeria.');
 
   const [form, setForm] = useState({ name: '', email: '', phone: '', message: '' });
   const [state, setState] = useState<{ sending: boolean; result: { ok: boolean; text: string } | null }>({ sending: false, result: null });
@@ -89,7 +89,7 @@ export const ContactPage: React.FC = () => {
               <ul className="mt-4 space-y-2.5 text-xs font-semibold">
                 <li>
                   <a href={config.social.instagram || VERIFIED_SOCIAL.instagram} target="_blank" rel="noreferrer" className="flex items-center justify-between rounded-sm bg-cream px-3.5 py-3 text-ink transition hover:text-gold">
-                    <span>Instagram</span><span className="font-mono text-[11px] font-normal text-stone-600">@ramat_essence</span>
+                    <span>Instagram</span><span className="font-mono text-[11px] font-normal text-stone-600">@ramatessenceluxe</span>
                   </a>
                 </li>
                 <li>
@@ -100,6 +100,11 @@ export const ContactPage: React.FC = () => {
                 <li>
                   <a href={config.social.facebook || VERIFIED_SOCIAL.facebook} target="_blank" rel="noreferrer" className="flex items-center justify-between rounded-sm bg-cream px-3.5 py-3 text-ink transition hover:text-gold">
                     <span>Facebook</span><span className="font-normal text-stone-600">Ramat Essence Luxe</span>
+                  </a>
+                </li>
+                <li>
+                  <a href={config.social.googleBusiness || VERIFIED_SOCIAL.googleBusiness} target="_blank" rel="noreferrer" className="flex items-center justify-between rounded-sm bg-cream px-3.5 py-3 text-ink transition hover:text-gold">
+                    <span>Google Business Profile</span><span className="font-normal text-stone-600">Ibafo, Ogun State ↗</span>
                   </a>
                 </li>
               </ul>
@@ -120,9 +125,16 @@ export const ContactPage: React.FC = () => {
                 <Store size={22} />
               </div>
               <div>
-                <h2 className="font-editorial text-2xl font-bold text-ink">Online Store — Nationwide Delivery</h2>
+                <h2 className="font-editorial text-2xl font-bold text-ink">Visit Us in Ibafo, Ogun State</h2>
                 <p className="mt-1 text-xs leading-relaxed text-stone-600 sm:text-sm">
-                  Ramat Essence Luxe is an online store with nationwide delivery across supported locations in Nigeria. We do not operate walk-in retail boutiques — order online for doorstep delivery.
+                  Bankola Plaza, Opposite Orita Aje, beside Strong Tower Hospital, Ibafo 110113, Ogun State.
+                </p>
+                <p className="mt-1.5 text-xs font-semibold text-stone-700">Open 24 hours · Closed Sundays</p>
+                <a href={config.social.googleBusiness || VERIFIED_SOCIAL.googleBusiness} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-1.5 text-xs font-bold text-gold underline underline-offset-4 transition hover:text-ink">
+                  Get directions on Google Maps →
+                </a>
+                <p className="mt-2 text-xs leading-relaxed text-stone-600 sm:text-sm">
+                  You can also order online for delivery anywhere in Nigeria.
                 </p>
               </div>
             </div>

@@ -28,6 +28,12 @@ export const DEFAULT_HERO_SLIDES: HeroSlide[] = [
     position: 'center center',
     mobilePosition: 'center 32%',
   },
+  {
+    image: '/assets/products/eden-royale-eau-de-parfum-50ml.webp',
+    caption: 'Eden Royale · 50ml Eau de Parfum',
+    position: 'center center',
+    mobilePosition: 'center 32%',
+  },
 ];
 
 export const DEFAULT_REVIEWS_GALLERY: string[] = [
@@ -41,7 +47,8 @@ export const DEFAULT_REVIEWS_GALLERY: string[] = [
 ];
 
 export const VERIFIED_SOCIAL = {
-  instagram: 'https://www.instagram.com/ramat_essence',
+  instagram: 'https://www.instagram.com/ramatessenceluxe',
+  googleBusiness: 'https://maps.app.goo.gl/wLdWUsgu3LgF5djXA?g_st=ac',
   tiktok: 'https://www.tiktok.com/@ramatesseceluxe',
   facebook: 'https://www.facebook.com/profile.php?id=61597999071946',
 };
