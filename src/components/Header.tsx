@@ -3,6 +3,7 @@ import { ChevronRight, Heart, Menu, MessageCircle, Search, ShoppingBag, Sparkles
 import { AnimatePresence, motion } from 'framer-motion';
 import { Link, navigate, useRouteLocation, waLink } from '../lib/router';
 import { useStore } from '../lib/store';
+import { ThemeToggle } from './ThemeToggle';
 
 const NAV_LINKS = [
   { label: 'Home', to: '/' },
@@ -79,13 +80,8 @@ export const Header: React.FC = () => {
       <div className="mx-auto flex h-16 max-w-[1380px] items-center justify-between gap-2 px-3 sm:h-[74px] sm:px-6 lg:px-8">
         <Link to="/" className="flex min-w-0 shrink-0 items-center gap-2 sm:gap-2.5" aria-label="Ramat Essence Luxe home">
           <img src="/assets/brand/medallion.png" alt="Ramat Essence Luxe crest" className="h-10 w-10 shrink-0 rounded-full object-contain sm:h-12 sm:w-12" />
-          <span className="flex flex-col justify-center leading-none">
-            <span className="whitespace-nowrap font-editorial text-[20px] font-bold tracking-[0.01em] text-ink sm:text-[24px]">
-              Ramat Essence
-            </span>
-            <span className="mt-1 text-[10px] font-bold tracking-[0.32em] text-gold sm:text-[11px]">
-              LUXE
-            </span>
+          <span className="whitespace-nowrap font-editorial text-[17px] font-bold leading-none tracking-[0.01em] text-ink sm:text-[24px]">
+            Ramat Essence <span className="italic text-gold">Luxe</span>
           </span>
         </Link>
 
@@ -116,6 +112,7 @@ export const Header: React.FC = () => {
 
         {/* Right icon cluster */}
         <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
+          <ThemeToggle className="hidden sm:flex" />
           <button
             type="button"
             onClick={() => { setSearchOpen((v) => !v); setOpen(false); }}
@@ -283,6 +280,11 @@ export const Header: React.FC = () => {
                     Wholesale
                   </Link>
                 </div>
+              </div>
+
+              <div className="mt-3 flex items-center justify-between px-1">
+                <span className="text-xs font-semibold text-ink">Appearance</span>
+                <ThemeToggle labeled />
               </div>
 
               <div className="mt-3 px-1">

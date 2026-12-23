@@ -131,14 +131,14 @@ export const Footer: React.FC = () => {
       </div>
 
       {/* Compact link & trust columns */}
-      <div className="mx-auto max-w-[1340px] px-4 pt-6 pb-28 sm:px-8 sm:pb-28 lg:px-10">
+      <div className="mx-auto max-w-[1340px] px-4 pt-6 pb-10 sm:px-8 lg:px-10">
         <div className="grid grid-cols-2 gap-x-6 gap-y-6 md:grid-cols-12 md:gap-8">
           <div className="col-span-2 md:col-span-5">
             <div className="flex flex-wrap items-center gap-3">
               <div className="flex items-center gap-2.5">
                 <img src="/assets/brand/medallion.png" alt="" className="h-11 w-11 shrink-0 rounded-full object-contain" />
                 <div>
-                  <p className="font-editorial text-xl font-bold leading-none text-ink">Ramat Essence Luxe</p>
+                  <p className="font-editorial text-xl font-bold leading-none text-ink">Ramat Essence <span className="italic text-gold">Luxe</span></p>
                   <p className="mt-1 text-[11px] italic text-stone-500">{config.brand.tagline || 'Smell Like Luxury. Feel Like Royalty.'}</p>
                 </div>
               </div>
@@ -234,7 +234,7 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[#ece4d4] pt-4 text-[11px] text-stone-500">
+        <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[#ece4d4] pt-4 pr-16 text-[11px] text-stone-500 sm:pr-0">
           <p>© {new Date().getFullYear()} Ramat Essence Luxe — Smell Like Luxury. Feel Like Royalty.</p>
           <div className="flex flex-wrap items-center gap-4">
             <Link to="/privacy" className="hover:text-gold">Privacy</Link>
