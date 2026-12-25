@@ -15,6 +15,12 @@ function mountAuthRoutes(app, ctx) {
     const password = String(b.password || '');
     const fullName = text(b.fullName || b.full_name, 120);
     const phone = text(b.phone, 40);
+    const address = text(b.address, 300);
+    const addressLine2 = text(b.addressLine2 || b.address_line2, 180);
+    const city = text(b.city, 100);
+    const state = text(b.state, 100);
+    const postalCode = text(b.postalCode || b.postal_code, 24);
+    const country = text(b.country, 100) || 'Nigeria';
 
     if (!isEmail(mail)) throw new HttpError(400, 'Please enter a valid email address.');
     if (password.length < 8 || password.length > 120) throw new HttpError(400, 'Your password must be at least 8 characters.');
@@ -25,8 +31,9 @@ function mountAuthRoutes(app, ctx) {
 
     const hash = await bcrypt.hash(password, 12);
     const ins = await db.query(
-      `INSERT INTO app_users(email, password_hash, role, full_name, phone) VALUES ($1, $2, 'customer', $3, $4) RETURNING *`,
-      [mail, hash, fullName, phone || null]
+      `INSERT INTO app_users(email, password_hash, role, full_name, phone, address, address_line2, city, state, postal_code, country)
+       VALUES ($1, $2, 'customer', $3, $4, $5, $6, $7, $8, $9, $10) RETURNING *`,
+      [mail, hash, fullName, phone || null, address, addressLine2, city, state, postalCode, country]
     );
     const user = ins.rows[0];
     const token = auth.signToken(user);
@@ -69,10 +76,14 @@ function mountAuthRoutes(app, ctx) {
     const fullName = b.fullName !== undefined || b.full_name !== undefined ? text(b.fullName || b.full_name, 120) : (req.authUser.full_name || '');
     const phone = b.phone !== undefined ? text(b.phone, 40) : (req.authUser.phone || '');
     const address = b.address !== undefined ? text(b.address, 300) : (req.authUser.address || '');
-    const city = b.city !== undefined ? text(b.city, 80) : (req.authUser.city || '');
+    const addressLine2 = b.addressLine2 !== undefined || b.address_line2 !== undefined ? text(b.addressLine2 || b.address_line2, 180) : (req.authUser.address_line2 || '');
+    const city = b.city !== undefined ? text(b.city, 100) : (req.authUser.city || '');
+    const state = b.state !== undefined ? text(b.state, 100) : (req.authUser.state || '');
+    const postalCode = b.postalCode !== undefined || b.postal_code !== undefined ? text(b.postalCode || b.postal_code, 24) : (req.authUser.postal_code || '');
+    const country = b.country !== undefined ? text(b.country, 100) : (req.authUser.country || 'Nigeria');
     const r = await db.query(
-      `UPDATE app_users SET full_name = $1, phone = $2, address = $3, city = $4, updated_at = now() WHERE id = $5 RETURNING *`,
-      [fullName || null, phone || null, address, city, req.authUser.id]
+      `UPDATE app_users SET full_name = $1, phone = $2, address = $3, address_line2 = $4, city = $5, state = $6, postal_code = $7, country = $8, updated_at = now() WHERE id = $9 RETURNING *`,
+      [fullName || null, phone || null, address, addressLine2, city, state, postalCode, country, req.authUser.id]
     );
     res.json({ user: publicUser(r.rows[0]) });
   }));

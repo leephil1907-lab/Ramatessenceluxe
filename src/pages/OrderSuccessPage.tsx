@@ -363,21 +363,26 @@ export const OrderSuccessPage: React.FC<{ isCallback?: boolean }> = ({ isCallbac
                   <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
                     <div>
                       <p className="text-xs font-bold uppercase tracking-widest text-gold">Purchase Documents</p>
-                      <h2 className="mt-1.5 font-editorial text-2xl font-bold text-ink sm:text-3xl">Your Receipts &amp; Invoice</h2>
+                      <h2 className="mt-1.5 font-editorial text-2xl font-bold text-ink sm:text-3xl">Your Order Documents</h2>
                       <p className="mt-1.5 max-w-xl text-xs leading-relaxed text-stone-600 sm:text-sm">
-                        View, print or save your Ramat Essence Luxe document. Once payment is confirmed, your receipt is officially marked <strong>PAID</strong> in full.
+                        Your invoice lists the amount due. Your receipt is issued separately after payment has been confirmed.
                       </p>
                     </div>
                     <div className="flex flex-wrap gap-2.5">
-                      <button
-                        type="button"
-                        disabled={Boolean(docLoading)}
-                        onClick={() => openDocument('receipt')}
-                        className="btn-gold inline-flex items-center gap-2 px-5 py-3 text-xs font-bold uppercase tracking-wider disabled:opacity-60"
-                      >
-                        {docLoading === 'receipt' ? <Loader2 size={14} className="animate-spin" /> : <Receipt size={15} />}
-                        {order.paymentStatus === 'paid' ? 'View / Print Paid Receipt' : 'View / Print Receipt'}
-                      </button>
+                      {order.paymentStatus === 'paid' ? (
+                        <button
+                          type="button"
+                          disabled={Boolean(docLoading)}
+                          onClick={() => openDocument('receipt')}
+                          className="btn-gold inline-flex items-center gap-2 px-5 py-3 text-xs font-bold uppercase tracking-wider disabled:opacity-60"
+                        >
+                          {docLoading === 'receipt' ? <Loader2 size={14} className="animate-spin" /> : <Receipt size={15} />}
+                          {order.paymentStatus === 'paid' ? 'View / Print Paid Receipt' : 'View / Print Receipt'}
+                        </button>
+  
+                      ) : (
+                        <span className="inline-flex items-center gap-2 border border-[#dfd5c3] bg-cream px-4 py-3 text-xs font-semibold text-stone-500"><Receipt size={14} /> Receipt available after payment</span>
+                      )}
                       <button
                         type="button"
                         disabled={Boolean(docLoading)}

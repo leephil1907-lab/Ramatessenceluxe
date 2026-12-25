@@ -192,6 +192,18 @@ function renderBrandedDocument({ kind, docNumber, dateValue, s, sections, siteUr
   html, body { max-width: 100%; overflow-x: hidden; }
   body { margin: 0; background: #efe9de; font-family: 'Helvetica Neue', Arial, sans-serif; color: #171411; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .sheet { width: 100%; max-width: 800px; margin: 0 auto; background: #fffdfa; border: 1px solid #e5dccb; overflow: hidden; }
+  .invoice-sheet .masthead { background: #211d17; color: #fff; border-bottom: 5px solid #c5a15c; }
+  .invoice-sheet .brand-name, .invoice-sheet .doc-title { color: #fff; }
+  .invoice-sheet .brand-tagline, .invoice-sheet .brand-slogan { color: #d7c6a2; }
+  .invoice-sheet .doc-number { color: #e0c27f; }
+  .receipt-sheet .masthead { background: #f2f7ef; border-bottom: 5px solid #62835e; }
+  .receipt-sheet .doc-title { color: #315b38; }
+  .receipt-sheet .doc-number { color: #52754d; }
+  .receipt-confirmation { display:flex; align-items:center; justify-content:space-between; gap:16px; margin:0 0 24px; padding:18px 20px; background:#edf6eb; border:1px solid #c9ddc4; }
+  .receipt-confirmation strong { display:block; color:#285c34; font-family:Georgia,serif; font-size:20px; }
+  .receipt-confirmation span { display:block; margin-top:4px; color:#527052; font-size:11px; }
+  .receipt-paid-stamp { flex-shrink:0; border:2px solid #43804c; color:#43804c; padding:7px 12px; font-size:12px; font-weight:800; letter-spacing:2px; transform:rotate(-5deg); }
+  .invoice-payment-note { margin:0 0 22px; padding:14px 16px; border-left:3px solid #c5a15c; background:#f8f4eb; color:#65583f; font-size:12px; line-height:1.65; }
   .masthead { background: #fff6dc; color: #1c160d; padding: 26px 34px; border-bottom: 4px solid #f7bf17; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
   .brand-box { display: flex; align-items: center; gap: 14px; min-width: 0; }
   .brand-logo { width: 68px; height: 68px; object-fit: contain; flex-shrink: 0; display: block; }
@@ -240,7 +252,7 @@ function renderBrandedDocument({ kind, docNumber, dateValue, s, sections, siteUr
   }
 </style></head>
 <body>
-  <div class="sheet">
+  <div class="sheet ${isReceipt ? 'receipt-sheet' : 'invoice-sheet'}">
     <div class="masthead">
       <div class="brand-box">
         <img class="brand-logo" src="${escapeHtml(logoUrl)}" alt="${escapeHtml(brandName)} emblem" />
@@ -258,6 +270,7 @@ function renderBrandedDocument({ kind, docNumber, dateValue, s, sections, siteUr
     </div>
 
     <div class="body">
+      ${isReceipt ? `<div class="receipt-confirmation"><div><strong>Payment received. Thank you.</strong><span>This document confirms the payment recorded for your order.</span></div><div class="receipt-paid-stamp">PAID</div></div>` : `<div class="invoice-payment-note"><strong>Payment request</strong><br/>Please review the order details and complete payment using the available payment instructions. Keep your invoice number as your payment reference.</div>`}
       <div class="meta-grid">
         <div class="meta-col">
           <div class="eyebrow">${isReceipt ? 'Customer / Received From' : 'Bill &amp; Deliver To'}</div>
@@ -352,6 +365,9 @@ async function renderPrintableInvoice(db, invoiceId, options = {}) {
 async function renderOrderReceipt(db, orderId, options = {}) {
   const r = await db.query('SELECT * FROM orders WHERE id = $1', [orderId]);
   if (!r.rowCount) throw new HttpError(404, 'Order not found.');
+  if (String(r.rows[0].payment_status || '').toLowerCase() !== 'paid') {
+    throw new HttpError(409, 'A receipt is issued after payment has been confirmed. You can view your invoice while payment is pending.');
+  }
   const [dto] = await attachOrderItems(db, [r.rows[0]]);
   const sections = await getSettingsSections(db);
   const s = {

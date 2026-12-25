@@ -13,7 +13,11 @@ function publicUser(row) {
     fullName: row.full_name || '',
     phone: row.phone || '',
     address: row.address || '',
+    addressLine2: row.address_line2 || '',
     city: row.city || '',
+    state: row.state || '',
+    postalCode: row.postal_code || '',
+    country: row.country || 'Nigeria',
     createdAt: row.created_at,
   };
 }

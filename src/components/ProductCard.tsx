@@ -22,10 +22,12 @@ export const ProductCard: React.FC<{ product: Product; compact?: boolean }> = ({
 
   return (
     <motion.article
+      layout
+      whileHover={{ y: -3 }}
       initial={{ opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-30px' }}
-      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1], layout: { duration: 0.28 } }}
       className="group flex flex-col overflow-hidden rounded-xl sm:rounded-2xl border border-[#ebe3d2] bg-white transition duration-300 hover:-translate-y-0.5 hover:border-gold/50 hover:shadow-[0_18px_38px_-22px_rgba(45,34,16,0.25)]"
     >
       <div className="relative aspect-[5/4] sm:aspect-[4/5] overflow-hidden bg-[#f7f4ee]">
@@ -44,15 +46,16 @@ export const ProductCard: React.FC<{ product: Product; compact?: boolean }> = ({
           </span>
         )}
         <div className="absolute top-2.5 right-2.5 flex flex-col gap-1.5 sm:top-3 sm:right-3">
-          <button
+          <motion.button
             type="button"
+            whileTap={{ scale: 0.88 }}
             onClick={() => toggleWishlist(product.id)}
             aria-label={saved ? 'Remove from wishlist' : 'Save to wishlist'}
             title={saved ? 'Saved to wishlist' : 'Save to wishlist'}
             className="flex h-8 w-8 items-center justify-center rounded-full bg-white/95 text-ink shadow-md transition hover:scale-105 hover:text-gold sm:h-9 sm:w-9"
           >
             <Heart size={15} className={saved ? 'fill-[#b98a2f] text-[#b98a2f]' : ''} />
-          </button>
+          </motion.button>
           <Link
             to={`/product/${encodeURIComponent(product.slug)}`}
             aria-label={`View details for ${product.name}`}
@@ -93,8 +96,9 @@ export const ProductCard: React.FC<{ product: Product; compact?: boolean }> = ({
           </div>
 
           <div className="mt-2.5 text-[16px] font-extrabold tracking-tight text-ink sm:text-xl">{formatNgn(product.priceNgn)}</div>
-          <button
+          <motion.button
             type="button"
+            whileTap={{ scale: 0.97 }}
             disabled={product.stock <= 0 || !product.defaultVariant || product.defaultVariant.stock <= 0}
             onClick={() => addToCart(product.id, product.defaultSize, 1)}
             aria-label={`Add ${product.name} to cart`}
@@ -102,7 +106,7 @@ export const ProductCard: React.FC<{ product: Product; compact?: boolean }> = ({
           >
             <ShoppingBag size={12} className="shrink-0 sm:h-3.5 sm:w-3.5" />
             <span>{product.stock <= 0 ? 'Sold out' : 'Add to cart'}</span>
-          </button>
+          </motion.button>
         </div>
       </div>
     </motion.article>

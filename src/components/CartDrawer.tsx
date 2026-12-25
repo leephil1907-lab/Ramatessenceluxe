@@ -102,9 +102,10 @@ export const CartDrawer: React.FC = () => {
                 </div>
               )}
 
-              <ul className="space-y-5">
+              <motion.ul layout className="space-y-5">
+                <AnimatePresence initial={false}>
                 {resolvedCart.map((item) => (
-                  <li key={`${item.product.id}-${item.size}`} className="flex gap-4 border-b border-sand/80 pb-5">
+                  <motion.li layout key={`${item.product.id}-${item.size}`} initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -12 }} transition={{ duration: 0.2 }} className="flex gap-4 border-b border-sand/80 pb-5">
                     <Link to={`/product/${encodeURIComponent(item.product.slug)}`} onClick={() => setCartOpen(false)} className="h-24 w-20 shrink-0 overflow-hidden bg-cream">
                       <img src={item.product.imageUrl} alt={item.product.name} className="h-full w-full object-cover" />
                     </Link>
@@ -127,7 +128,7 @@ export const CartDrawer: React.FC = () => {
                           >
                             <Minus size={12} />
                           </button>
-                          <span className="w-8 text-center text-xs font-bold">{item.quantity}</span>
+                          <motion.span key={item.quantity} initial={{ scale: 1.18, color: '#b3924d' }} animate={{ scale: 1, color: 'inherit' }} transition={{ duration: 0.2 }} className="w-8 text-center text-xs font-bold">{item.quantity}</motion.span>
                           <button
                             type="button"
                             aria-label="Increase quantity"
@@ -152,9 +153,10 @@ export const CartDrawer: React.FC = () => {
                     >
                       <Trash2 size={16} />
                     </button>
-                  </li>
+                  </motion.li>
                 ))}
-              </ul>
+                </AnimatePresence>
+              </motion.ul>
             </div>
 
             <div className="border-t border-sand bg-white px-6 py-5">

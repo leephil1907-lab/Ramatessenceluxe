@@ -22,7 +22,9 @@ import { BlogPostPage } from './pages/BlogPostPage';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
 import { LegalPage } from './pages/LegalPage';
-import { AuthPage, AccountPage, ResetPasswordPage } from './pages/AuthPages';
+import { ResetPasswordPage } from './pages/AuthPages';
+import { AuthExperience } from './pages/AuthExperience';
+import { AccountExperience } from './pages/AccountExperience';
 import { CheckoutPage } from './pages/CheckoutPage';
 import { OrderSuccessPage } from './pages/OrderSuccessPage';
 import { NotFoundPage } from './pages/NotFoundPage';
@@ -76,9 +78,9 @@ const AppRoutes: React.FC = () => {
   else if (cleanPath === '/auth' || cleanPath === '/login' || cleanPath === '/signin') {
     const next = params.get('next') || params.get('returnTo') || '';
     const safeNext = next.startsWith('/') && !next.startsWith('//') && !next.startsWith('/admin') ? next : undefined;
-    page = <AuthPage returnTo={safeNext} />;
+    page = <AuthExperience returnTo={safeNext} />;
   }
-  else if (cleanPath === '/account') page = <AccountPage />;
+  else if (cleanPath === '/account') page = <AccountExperience />;
   else if (cleanPath === '/reset-password') page = <ResetPasswordPage token={params.get('token') || ''} />;
   else if (cleanPath === '/checkout') page = <CheckoutPage />;
   else if (cleanPath === '/order-success' || cleanPath === '/track-order' || cleanPath === '/order-confirmation') page = <OrderSuccessPage />;

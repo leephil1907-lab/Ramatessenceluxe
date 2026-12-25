@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { Heart, Search, SlidersHorizontal, X } from 'lucide-react';
 import { Link, useRouteLocation } from '../lib/router';
 import { usePageMeta, useStore } from '../lib/store';
@@ -287,9 +288,22 @@ export const ShopPage: React.FC = () => {
           </div>
         ) : filtered.length > 0 ? (
           <>
-            <div className="grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-9 lg:grid-cols-3 xl:grid-cols-4">
-              {filtered.map((p) => <ProductCard key={p.id} product={p} />)}
-            </div>
+            <motion.div layout className="grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-9 lg:grid-cols-3 xl:grid-cols-4">
+              <AnimatePresence mode="popLayout" initial={false}>
+                {filtered.map((p) => (
+                  <motion.div
+                    key={p.id}
+                    layout
+                    initial={{ opacity: 0, y: 14, scale: 0.985 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: 8, scale: 0.985 }}
+                    transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1], layout: { duration: 0.28 } }}
+                  >
+                    <ProductCard product={p} />
+                  </motion.div>
+                ))}
+              </AnimatePresence>
+            </motion.div>
           </>
         ) : (
           <div className="rounded-2xl border border-[#ecd8a6] bg-cream px-6 py-16 text-center">
