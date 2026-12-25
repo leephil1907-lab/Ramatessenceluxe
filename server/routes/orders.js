@@ -267,6 +267,9 @@ function mountOrderRoutes(app, ctx) {
 
   app.get('/api/orders/:idOrNumber/receipt-document', limitCheckout(10 * 60 * 1000, 60), auth.optionalAuth, h(async (req, res) => {
     const order = await findOrderWithDocAccess(req);
+    if (String(order.payment_status || '').toLowerCase() !== 'paid') {
+      throw new HttpError(409, 'Your receipt will be available after payment has been confirmed. You can view your invoice in the meantime.');
+    }
     const { renderOrderReceipt, makeReceiptNumber } = require('../invoices');
     const html = await renderOrderReceipt(db, order.id, { siteUrl: ctx.origin(req) });
     const number = makeReceiptNumber(order.order_number);
