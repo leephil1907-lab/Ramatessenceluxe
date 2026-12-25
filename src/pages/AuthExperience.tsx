@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { ArrowRight, Check, Eye, EyeOff, KeyRound, Mail, MapPin, ShieldCheck, UserRound } from 'lucide-react';
+import { ArrowRight, Eye, EyeOff, KeyRound, Mail, MapPin, ShieldCheck, UserRound } from 'lucide-react';
 import type { User } from '../lib/types';
 import { apiFetch } from '../lib/api';
 import { Link, navigate } from '../lib/router';
