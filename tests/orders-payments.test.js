@@ -119,6 +119,10 @@ describe('Checkout, stock atomicity, settings fees & bank-transfer verification'
     const track = await app.request('GET', `/api/orders?order=${encodeURIComponent(order.orderNumber)}&token=${encodeURIComponent(checkoutToken)}`);
     assert.equal(track.status, 200);
 
+    // A customer receipt must not be issued before payment is confirmed.
+    const earlyReceipt = await app.request('GET', `/api/orders/${order.orderNumber}/receipt-document?token=${encodeURIComponent(checkoutToken)}`);
+    assert.equal(earlyReceipt.status, 409);
+
     // Upload receipt image
     const data = await makePngDataUrl({ r: 30, g: 140, b: 90 });
     const up = await app.request('POST', `/api/orders/${order.orderNumber}/receipt`, { data, filename: 'transfer-proof.png', token: checkoutToken });
@@ -165,6 +169,13 @@ describe('Checkout, stock atomicity, settings fees & bank-transfer verification'
     assert.match(printR.headers.get('content-type') || '', /text\/html/);
     const html = await printR.text();
     assert.ok(html.includes(inv.invoiceNumber));
+
+    const paidReceipt = await app.request('GET', `/api/orders/${order.orderNumber}/receipt-document?token=${encodeURIComponent(checkoutToken)}`);
+    assert.equal(paidReceipt.status, 200);
+    const receiptDoc = await paidReceipt.json();
+    assert.match(receiptDoc.html, /Payment received\. Thank you\./);
+    assert.match(receiptDoc.html, /receipt-paid-stamp/);
+    assert.doesNotMatch(receiptDoc.html, /invoice-payment-note/);
 
     // Custom manual invoice works too
     const manualInv = await app.adminApi('POST', '/api/admin/invoices', {
