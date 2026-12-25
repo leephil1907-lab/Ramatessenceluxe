@@ -13,13 +13,13 @@ function SocialIcon({ name }: { name: 'instagram' | 'tiktok' | 'facebook' }) {
 
 function FooterGroup({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <details className="group border-t border-white/20">
-      <summary className="flex min-h-[62px] cursor-pointer list-none items-center justify-between gap-4 py-4 text-[15px] font-semibold text-white [&::-webkit-details-marker]:hidden">
+    <details className="group border-t border-[#e8dfcd]">
+      <summary className="flex min-h-[62px] cursor-pointer list-none items-center justify-between gap-4 py-4 text-[15px] font-semibold text-ink [&::-webkit-details-marker]:hidden">
         {title}
-        <span className="text-white/55 group-open:hidden" aria-hidden="true"><Plus size={19} strokeWidth={1.5} /></span>
-        <span className="hidden text-white/55 group-open:block" aria-hidden="true"><Minus size={19} strokeWidth={1.5} /></span>
+        <span className="text-gold group-open:hidden" aria-hidden="true"><Plus size={19} strokeWidth={1.5} /></span>
+        <span className="hidden text-gold group-open:block" aria-hidden="true"><Minus size={19} strokeWidth={1.5} /></span>
       </summary>
-      <div className="grid gap-3 pb-5 text-sm text-white/65">{children}</div>
+      <div className="grid gap-3 pb-5 text-sm text-stone-600">{children}</div>
     </details>
   );
 }
@@ -50,39 +50,39 @@ export const Footer: React.FC = () => {
     { key: 'facebook' as const, label: 'Facebook', url: config.social.facebook },
   ].filter((item) => item.url && /^https:\/\//i.test(item.url));
 
-  const linkClass = 'transition hover:text-[#d9bd83]';
+  const linkClass = 'transition hover:text-gold';
   const whatsapp = (message: string) => waLink(whatsappNumber, message);
 
   return (
-    <footer className="bg-[#080808] text-white">
-      <div className="mx-auto max-w-[1440px] px-5 pb-12 pt-14 sm:px-8 sm:pt-16 lg:px-10 lg:pb-14">
+    <footer className="bg-[#fcfbf8] text-ink">
+      <div className="mx-auto max-w-[1440px] px-5 pb-10 pt-12 sm:px-8 sm:pt-14 lg:px-10">
         <div className="max-w-2xl">
           <div className="flex items-center gap-3">
             <img src="/assets/brand/medallion.png" alt="Ramat Essence Luxe emblem" className="h-12 w-12 shrink-0 object-contain" />
             <div>
-              <p className="font-editorial text-[25px] font-semibold leading-none tracking-[.035em] text-white">RAMAT ESSENCE <span className="text-[#d9bd83]">LUXE</span></p>
-              <p className="mt-2 text-[12px] text-white/65">{config.brand.tagline || 'Smell Like Luxury. Feel Like Royalty.'}</p>
+              <p className="font-editorial text-[25px] font-semibold leading-none tracking-[.035em] text-ink">RAMAT ESSENCE <span className="text-gold">LUXE</span></p>
+              <p className="mt-2 text-[12px] text-stone-500">{config.brand.tagline || 'Smell Like Luxury. Feel Like Royalty.'}</p>
             </div>
           </div>
-          <p className="mt-4 max-w-lg text-sm leading-6 text-white/55">Signature fragrances and perfume oils, selected to make every moment memorable. Delivered across Nigeria.</p>
+          <p className="mt-4 max-w-lg text-sm leading-6 text-stone-600">Signature fragrances and perfume oils, selected to make every moment memorable. Delivered across Nigeria.</p>
           <div className="mt-6 flex items-center gap-3">
             {socials.map((item) => (
-              <a key={item.key} href={item.url} target="_blank" rel="noopener noreferrer" aria-label={item.label} title={item.label} className="flex h-11 w-11 items-center justify-center rounded-full bg-[#242424] text-white transition hover:bg-[#3a3327] hover:text-[#e5c987]">
+              <a key={item.key} href={item.url} target="_blank" rel="noopener noreferrer" aria-label={item.label} title={item.label} className="flex h-11 w-11 items-center justify-center rounded-full border border-[#e5dcc9] bg-white text-gold transition hover:border-gold hover:bg-[#f7f3ea]">
                 <SocialIcon name={item.key} />
               </a>
             ))}
           </div>
         </div>
 
-        <form onSubmit={subscribe} className="mt-10 max-w-[900px]">
-          <label htmlFor="footer-newsletter-email" className="mb-4 block text-[15px] font-semibold text-white">Subscribe for exclusive offers</label>
-          <div className="flex min-h-[62px] items-center gap-2 rounded-xl border border-white/10 bg-white p-1.5">
+        <form onSubmit={subscribe} className="mt-10 max-w-[900px] border-t border-[#e8dfcd] bg-[#f7f3ea] px-4 py-6 sm:px-6">
+          <label htmlFor="footer-newsletter-email" className="mb-4 block text-[15px] font-semibold text-ink">Subscribe for exclusive offers</label>
+          <div className="flex min-h-[62px] items-center gap-2 rounded-xl border border-[#d9ccb2] bg-white p-1.5">
             <input id="footer-newsletter-email" type="email" required value={newsEmail} onChange={(e) => setNewsEmail(e.target.value)} placeholder="Email address" className="min-w-0 flex-1 bg-transparent px-3 text-sm text-[#171717] outline-none placeholder:text-[#858585] sm:px-4" />
-            <button type="submit" disabled={newsState.sending} className="inline-flex min-h-[50px] shrink-0 items-center justify-center gap-2 rounded-lg bg-black px-5 text-sm font-semibold text-white transition hover:bg-[#29251e] disabled:opacity-60 sm:px-7">
+            <button type="submit" disabled={newsState.sending} className="inline-flex min-h-[50px] shrink-0 items-center justify-center gap-2 rounded-lg bg-ink px-5 text-sm font-semibold text-white transition hover:bg-[#4a4030] disabled:opacity-60 sm:px-7">
               <Send size={14} /> {newsState.sending ? 'Joining…' : 'Subscribe'}
             </button>
           </div>
-          <p className="mt-3 text-xs leading-5 text-white/50">By subscribing you agree with our <Link to="/privacy" className="underline underline-offset-2 hover:text-white">Privacy Policy</Link>.</p>
+          <p className="mt-3 text-xs leading-5 text-stone-500">By subscribing you agree with our <Link to="/privacy" className="underline underline-offset-2 hover:text-gold">Privacy Policy</Link>.</p>
           {newsState.result && <p role="status" className={`mt-3 text-xs ${newsState.result.ok ? 'text-emerald-300' : 'text-red-300'}`}>{newsState.result.text}</p>}
         </form>
 
@@ -113,18 +113,18 @@ export const Footer: React.FC = () => {
           </FooterGroup>
         </div>
 
-        <div className="mt-12 flex flex-wrap gap-x-5 gap-y-3 text-xs text-white/80">
-          <Link to="/terms" className="underline underline-offset-2 hover:text-[#d9bd83]">Terms &amp; Conditions</Link>
-          <Link to="/privacy" className="underline underline-offset-2 hover:text-[#d9bd83]">Privacy Policy</Link>
-          <Link to="/delivery-returns" className="underline underline-offset-2 hover:text-[#d9bd83]">Delivery &amp; Returns</Link>
+        <div className="mt-12 flex flex-wrap gap-x-5 gap-y-3 text-xs text-stone-600">
+          <Link to="/terms" className="underline underline-offset-2 hover:text-gold">Terms &amp; Conditions</Link>
+          <Link to="/privacy" className="underline underline-offset-2 hover:text-gold">Privacy Policy</Link>
+          <Link to="/delivery-returns" className="underline underline-offset-2 hover:text-gold">Delivery &amp; Returns</Link>
         </div>
 
-        <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-6">
-          <div className="text-xs leading-6 text-white/55">
+        <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-[#e8dfcd] pt-6">
+          <div className="text-xs leading-6 text-stone-500">
             <p>Ramat Essence Luxe</p>
             <p>© {new Date().getFullYear()} Ramat Essence Luxe. All rights reserved.</p>
           </div>
-          <PaymentBadges className="[&_div]:border-white/15" />
+          <PaymentBadges className="[&_div]:border-[#e5dcc9]" />
         </div>
       </div>
     </footer>
