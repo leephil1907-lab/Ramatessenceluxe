@@ -22,7 +22,7 @@ import { BlogPostPage } from './pages/BlogPostPage';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
 import { LegalPage } from './pages/LegalPage';
-import { AuthPage as LegacyAuthPage, ResetPasswordPage } from './pages/AuthPages';
+import { ResetPasswordPage } from './pages/AuthPages';
 import { AuthExperience } from './pages/AuthExperience';
 import { AccountExperience } from './pages/AccountExperience';
 import { CheckoutPage } from './pages/CheckoutPage';
